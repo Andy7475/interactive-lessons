@@ -26,6 +26,48 @@
           "description": "add, remove and set, removing a resource, OWL restrictions and lists, SPARQL Update, and comparing graphs."
         }
       ]
+    },
+    {
+      "id": "data-quality",
+      "title": "gchq-data-quality: measuring data quality",
+      "description": "Measure the quality of pandas DataFrames with rules for the six data quality dimensions, run rules from YAML config files, and manage regular expressions in one file.",
+      "lessons": [
+        {
+          "id": "data-quality/01-pass-rates",
+          "title": "1. Rules, results and pass rates",
+          "description": "What a pass rate measures, which records a rule evaluates, uniqueness, completeness and na_values."
+        },
+        {
+          "id": "data-quality/02-lists-ranges-patterns",
+          "title": "2. Lists, ranges and patterns",
+          "description": "Allowed values, numerical ranges, regular expressions, and values that cannot be converted."
+        },
+        {
+          "id": "data-quality/03-rules-across-columns",
+          "title": "3. Rules across columns",
+          "description": "Consistency expressions, if/then rules, skip_if_null and filters."
+        },
+        {
+          "id": "data-quality/04-dates-and-times",
+          "title": "4. Dates and times",
+          "description": "Fixed and relative time windows, midnight limits, time zones, day-first dates and time delta formats."
+        },
+        {
+          "id": "data-quality/05-configs-and-yaml",
+          "title": "5. Reports and YAML config files",
+          "description": "Run many rules with DataQualityConfig, read the report, and write rules in YAML files."
+        },
+        {
+          "id": "data-quality/06-managing-regex",
+          "title": "6. Managing regular expressions",
+          "description": "A patterns file, how names are replaced, quoting patterns in YAML, and checks for a patterns file."
+        },
+        {
+          "id": "data-quality/07-results-over-time",
+          "title": "7. Reading results over time",
+          "description": "Build a history of reports, combine pass rates, find sudden falls, and read dashboard patterns."
+        }
+      ]
     }
   ]
 }
