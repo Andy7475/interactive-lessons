@@ -9,6 +9,21 @@
           "id": "rdflib/01-graphs-and-terms",
           "title": "1. Graphs, terms and namespaces",
           "description": "What a Graph contains, the three term types, namespaces, and loading and saving a graph."
+        },
+        {
+          "id": "rdflib/02-looking-up-triples",
+          "title": "2. Looking up triples",
+          "description": "Triple patterns, the shortcut methods, single values, the class hierarchy, blank nodes and RDF lists."
+        },
+        {
+          "id": "rdflib/03-sparql",
+          "title": "3. Querying with SPARQL",
+          "description": "SELECT queries and result rows, property paths, OPTIONAL, aggregates, passing values safely, ASK and CONSTRUCT."
+        },
+        {
+          "id": "rdflib/04-changing-a-graph",
+          "title": "4. Changing a graph",
+          "description": "add, remove and set, removing a resource, OWL restrictions and lists, SPARQL Update, and comparing graphs."
         }
       ]
     }
