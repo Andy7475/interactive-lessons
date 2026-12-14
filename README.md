@@ -1,2 +1,46 @@
-# interactive-lessons
-Using AI to teach me things
+# Interactive lessons
+
+Short lessons with multiple-choice questions and small Python exercises. Each exercise is checked by hidden unit tests. Python runs in the browser with [Pyodide](https://pyodide.org/), so the site needs no server.
+
+Progress and your code are saved in the browser's local storage. They are not sent anywhere.
+
+## Courses
+
+- **rdflib: RDF graphs in Python.** Load, query, change and iterate through RDF graphs and OWL ontologies.
+
+## How it works
+
+| Part | File |
+|---|---|
+| Lesson list | `index.html`, `lessons/catalog.json` |
+| Lesson page | `lesson.html`, `js/lesson-app.js` |
+| Lesson file parser | `js/lesson-parser.js` |
+| Python worker (Pyodide) | `js/python-runner.js`, `js/py-worker.js` |
+| Code that runs learner code and tests | `py/harness.py` |
+| Lesson checker | `tools/check-lessons.mjs` |
+
+Python runs in a Web Worker. If code runs for more than 10 seconds, the page stops the worker and starts a new one.
+
+Pyodide is loaded from the jsDelivr CDN. Markdown, CodeMirror and Mermaid are in `vendor/`. Python wheels that are not in the Pyodide distribution are in `wheels/`.
+
+## Writing lessons
+
+See [AUTHORING.md](AUTHORING.md).
+
+## Running locally
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+To check all lessons with local Python:
+
+```bash
+pip install -r requirements.txt
+node tools/check-lessons.mjs
+```
+
+## Publishing
+
+The GitHub Action in `.github/workflows/site.yml` checks the lessons on every push and pull request. On a push to `main`, it also publishes the site to GitHub Pages. In the repository settings, under **Pages**, the source must be **GitHub Actions**.

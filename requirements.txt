@@ -1,0 +1,4 @@
+# Python packages needed to check the lessons locally and in CI.
+# The browser loads the same versions from wheels/.
+rdflib==7.6.0
+pyparsing==3.3.2

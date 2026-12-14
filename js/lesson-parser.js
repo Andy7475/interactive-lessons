@@ -1,0 +1,174 @@
+// Parses a lesson Markdown file into front matter and a list of steps.
+// The format is described in AUTHORING.md.
+// This file has no browser dependencies, so it also runs in Node for tests.
+
+(function (root) {
+  "use strict";
+
+  function parseFrontMatter(text) {
+    const meta = {};
+    if (!text.startsWith("---\n")) return { meta, body: text };
+    const end = text.indexOf("\n---\n", 4);
+    if (end === -1) return { meta, body: text };
+    const lines = text.slice(4, end).split("\n");
+    for (const line of lines) {
+      const m = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
+      if (m) meta[m[1]] = m[2].trim();
+    }
+    return { meta, body: text.slice(end + 5) };
+  }
+
+  function splitList(value) {
+    if (!value) return [];
+    return value.split(",").map((s) => s.trim()).filter(Boolean);
+  }
+
+  // Splits the body into chunks of Markdown and fenced code blocks.
+  // A line that is exactly "---" outside a code block starts a new step.
+  function tokenize(body) {
+    const lines = body.split("\n");
+    const steps = [[]];
+    let md = [];
+    let fence = null; // { marker, info, lines }
+
+    const flushMd = () => {
+      const text = md.join("\n").trim();
+      if (text) steps[steps.length - 1].push({ kind: "md", text });
+      md = [];
+    };
+
+    for (const line of lines) {
+      if (fence) {
+        if (line.trim() === fence.marker) {
+          steps[steps.length - 1].push({ kind: "fence", info: fence.info, text: fence.lines.join("\n") });
+          fence = null;
+        } else {
+          fence.lines.push(line);
+        }
+        continue;
+      }
+      const open = line.match(/^(`{3,}|~{3,})\s*(.*)$/);
+      if (open) {
+        flushMd();
+        fence = { marker: open[1], info: open[2].trim(), lines: [] };
+        continue;
+      }
+      if (line.trim() === "---") {
+        flushMd();
+        steps.push([]);
+        continue;
+      }
+      md.push(line);
+    }
+    if (fence) throw new Error("A code block is not closed: ```" + fence.info);
+    flushMd();
+    return steps.filter((s) => s.length > 0);
+  }
+
+  // Parses a choice block.
+  //   - wrong option text
+  //     : explanation shown when this option is picked
+  //   + correct option text
+  //     : explanation
+  function parseChoice(text) {
+    const options = [];
+    for (const raw of text.split("\n")) {
+      if (!raw.trim()) continue;
+      const opt = raw.match(/^([+-])\s+(.*)$/);
+      if (opt) {
+        options.push({ correct: opt[1] === "+", text: opt[2], why: "" });
+        continue;
+      }
+      const why = raw.match(/^\s+:\s?(.*)$/);
+      if (why && options.length) {
+        const o = options[options.length - 1];
+        o.why = o.why ? o.why + " " + why[1] : why[1];
+        continue;
+      }
+      throw new Error("Cannot read this line in a choice block: " + raw);
+    }
+    if (!options.some((o) => o.correct)) throw new Error("A choice block has no correct option (+).");
+    return { type: "choice", options };
+  }
+
+  function buildSteps(tokenSteps, lessonSetup) {
+    return tokenSteps.map((tokens, index) => {
+      const blocks = [];
+      let exercise = null;
+      let stepSetup = "";
+      for (const t of tokens) {
+        if (t.kind === "md") {
+          blocks.push({ type: "md", text: t.text });
+          continue;
+        }
+        const info = t.info.split(/\s+/);
+        const lang = info[0];
+        const role = info[1] || "";
+        if (lang === "mermaid") {
+          blocks.push({ type: "mermaid", code: t.text });
+        } else if (lang === "choice") {
+          blocks.push(parseChoice(t.text));
+        } else if (lang === "hint") {
+          if (!exercise) throw new Error(`Step ${index + 1}: a hint block must come after an exercise block.`);
+          exercise.hints.push(t.text.trim());
+        } else if (lang === "python" && role === "example") {
+          blocks.push({ type: "example", code: t.text });
+        } else if (lang === "python" && role === "exercise") {
+          exercise = { type: "exercise", starter: t.text, tests: "", solution: "", hints: [] };
+          blocks.push(exercise);
+        } else if (lang === "python" && role === "tests") {
+          if (!exercise) throw new Error(`Step ${index + 1}: a tests block must come after an exercise block.`);
+          exercise.tests = t.text;
+        } else if (lang === "python" && role === "solution") {
+          if (!exercise) throw new Error(`Step ${index + 1}: a solution block must come after an exercise block.`);
+          exercise.solution = t.text;
+        } else if (lang === "python" && role === "setup") {
+          stepSetup += t.text + "\n";
+        } else {
+          // Any other code block is shown as static code.
+          blocks.push({ type: "md", text: "```" + t.info + "\n" + t.text + "\n```" });
+        }
+      }
+      for (const b of blocks) {
+        if (b.type === "exercise" && !b.tests.trim()) {
+          throw new Error(`Step ${index + 1}: an exercise has no tests block.`);
+        }
+      }
+      return {
+        index,
+        blocks,
+        setup: stepSetup,
+        gated: blocks.some((b) => b.type === "choice" || b.type === "exercise"),
+      };
+    });
+  }
+
+  function parseLesson(text) {
+    text = text.replace(/\r\n/g, "\n");
+    const { meta, body } = parseFrontMatter(text);
+    const tokenSteps = tokenize(body);
+
+    // Setup blocks in the first chunk, before any other content, apply to the whole lesson.
+    let lessonSetup = "";
+    if (tokenSteps.length) {
+      const first = tokenSteps[0];
+      while (first.length && first[0].kind === "fence" && /^python\s+setup$/.test(first[0].info)) {
+        lessonSetup += first.shift().text + "\n";
+      }
+      if (!first.length) tokenSteps.shift();
+    }
+
+    return {
+      title: meta.title || "Untitled lesson",
+      description: meta.description || "",
+      packages: splitList(meta.packages),
+      files: splitList(meta.files),
+      setup: lessonSetup,
+      steps: buildSteps(tokenSteps, lessonSetup),
+    };
+  }
+
+  const api = { parseLesson };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.LessonParser = api;
+})(typeof self !== "undefined" ? self : this);

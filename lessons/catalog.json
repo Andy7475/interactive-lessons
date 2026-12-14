@@ -1,0 +1,16 @@
+{
+  "courses": [
+    {
+      "id": "rdflib",
+      "title": "rdflib: RDF graphs in Python",
+      "description": "Load, query, change and iterate through RDF graphs and OWL ontologies with the Python package rdflib.",
+      "lessons": [
+        {
+          "id": "rdflib/01-graphs-and-terms",
+          "title": "1. Graphs, terms and namespaces",
+          "description": "What a Graph contains, the three term types, namespaces, and loading and saving a graph."
+        }
+      ]
+    }
+  ]
+}
