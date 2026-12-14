@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive lessons</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar index">
+    <h1>Interactive lessons</h1>
+    <p class="muted">Short lessons with questions and Python exercises. The code runs in your browser. Your progress is saved in this browser only.</p>
+  </header>
+  <main id="courses"></main>
+  <script src="js/progress.js"></script>
+  <script>
+    (async () => {
+      const catalog = await (await fetch("lessons/catalog.json")).json();
+      const all = Progress.all();
+      const main = document.getElementById("courses");
+      for (const course of catalog.courses) {
+        const sec = document.createElement("section");
+        sec.className = "course";
+        sec.innerHTML = `<h2></h2><p class="muted"></p><ol class="lesson-list"></ol>`;
+        sec.querySelector("h2").textContent = course.title;
+        sec.querySelector("p").textContent = course.description || "";
+        const ol = sec.querySelector("ol");
+        for (const l of course.lessons) {
+          const p = all[l.id];
+          const state = p?.done ? "done" : p ? "started" : "new";
+          const li = document.createElement("li");
+          li.className = state;
+          const a = document.createElement("a");
+          a.href = `lesson.html?l=${l.id}`;
+          a.textContent = l.title;
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = state === "done" ? "✓ Done" : state === "started" ? "In progress" : "";
+          const desc = document.createElement("div");
+          desc.className = "muted";
+          desc.textContent = l.description || "";
+          li.append(a, " ", badge, desc);
+          ol.append(li);
+        }
+        main.append(sec);
+      }
+    })();
+  </script>
+</body>
+</html>

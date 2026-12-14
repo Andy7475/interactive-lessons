@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson · Interactive lessons</title>
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="home">← All lessons</a>
+    <div class="titles">
+      <div id="course-title" class="course-title"></div>
+      <h1 id="lesson-title">Loading…</h1>
+    </div>
+    <div class="topbar-right">
+      <span id="python-status" data-state="loading">Loading Python…</span>
+      <button id="reset-lesson" class="btn link small">Reset lesson</button>
+    </div>
+    <div id="progress-bar"><div></div></div>
+    <div id="progress-text"></div>
+  </header>
+  <main id="steps"></main>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/codemirror/codemirror.js"></script>
+  <script src="vendor/codemirror/python.js"></script>
+  <script src="vendor/codemirror/matchbrackets.js"></script>
+  <script src="js/lesson-parser.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/python-runner.js"></script>
+  <script src="js/lesson-app.js"></script>
+</body>
+</html>

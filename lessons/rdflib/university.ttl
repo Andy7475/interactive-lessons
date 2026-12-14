@@ -1,0 +1,150 @@
+@prefix uni:  <http://example.org/uni#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# A small ontology about a university, used in the rdflib tutorial notebook.
+
+<http://example.org/uni> a owl:Ontology ;
+    rdfs:label "Small university ontology"@en ;
+    owl:versionInfo "1.0" .
+
+# ---------- Classes ----------
+
+uni:Person a owl:Class ;
+    rdfs:label "Person"@en .
+
+uni:Staff a owl:Class ;
+    rdfs:subClassOf uni:Person ;
+    rdfs:label "Staff member"@en .
+
+uni:Lecturer a owl:Class ;
+    rdfs:subClassOf uni:Staff ;
+    rdfs:label "Lecturer"@en .
+
+uni:Professor a owl:Class ;
+    rdfs:subClassOf uni:Lecturer ;
+    rdfs:label "Professor"@en .
+
+uni:Administrator a owl:Class ;
+    rdfs:subClassOf uni:Staff ;
+    rdfs:label "Administrator"@en .
+
+uni:Student a owl:Class ;
+    rdfs:subClassOf uni:Person ;
+    rdfs:label "Student"@en , "Étudiant"@fr .
+
+uni:Member a owl:Class ;
+    rdfs:label "University member"@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( uni:Staff uni:Student )
+    ] .
+
+uni:Course a owl:Class ;
+    rdfs:label "Course"@en .
+
+uni:Department a owl:Class ;
+    rdfs:label "Department"@en .
+
+# ---------- Object properties ----------
+
+uni:teaches a owl:ObjectProperty ;
+    rdfs:label "teaches"@en ;
+    rdfs:domain uni:Lecturer ;
+    rdfs:range uni:Course ;
+    owl:inverseOf uni:taughtBy .
+
+uni:taughtBy a owl:ObjectProperty ;
+    rdfs:label "taught by"@en ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Lecturer .
+
+uni:enrolledIn a owl:ObjectProperty ;
+    rdfs:label "enrolled in"@en ;
+    rdfs:domain uni:Student ;
+    rdfs:range uni:Course .
+
+uni:memberOf a owl:ObjectProperty ;
+    rdfs:label "member of"@en ;
+    rdfs:domain uni:Person ;
+    rdfs:range uni:Department .
+
+uni:offeredBy a owl:ObjectProperty ;
+    rdfs:label "offered by"@en ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Department .
+
+# ---------- Datatype properties ----------
+
+uni:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:range xsd:string .
+
+uni:yearOfStudy a owl:DatatypeProperty ;
+    rdfs:label "year of study"@en ;
+    rdfs:domain uni:Student ;
+    rdfs:range xsd:integer .
+
+uni:credits a owl:DatatypeProperty ;
+    rdfs:label "credits"@en ;
+    rdfs:domain uni:Course ;
+    rdfs:range xsd:integer .
+
+uni:startDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@en ;
+    rdfs:domain uni:Staff ;
+    rdfs:range xsd:date .
+
+# ---------- Individuals ----------
+
+uni:physics a uni:Department ; uni:name "Physics" .
+uni:maths   a uni:Department ; uni:name "Mathematics" .
+
+uni:qm101    a uni:Course ; uni:name "Quantum Mechanics I" ; uni:credits 20 ; uni:offeredBy uni:physics .
+uni:em201    a uni:Course ; uni:name "Electromagnetism"    ; uni:credits 20 ; uni:offeredBy uni:physics .
+uni:la101    a uni:Course ; uni:name "Linear Algebra"      ; uni:credits 15 ; uni:offeredBy uni:maths .
+uni:stats201 a uni:Course ; uni:name "Statistics"          ; uni:credits 15 ; uni:offeredBy uni:maths .
+
+uni:ada a uni:Professor ;
+    uni:name "Ada Byrne" ;
+    uni:memberOf uni:maths ;
+    uni:teaches uni:la101 , uni:stats201 ;
+    uni:startDate "2009-09-01"^^xsd:date .
+
+uni:ben a uni:Lecturer ;
+    uni:name "Ben Okafor" ;
+    uni:memberOf uni:physics ;
+    uni:teaches uni:qm101 ;
+    uni:startDate "2018-01-15"^^xsd:date .
+
+uni:carla a uni:Lecturer ;
+    uni:name "Carla Ruiz" ;
+    uni:memberOf uni:physics ;
+    uni:teaches uni:em201 ;
+    uni:startDate "2021-09-01"^^xsd:date .
+
+uni:dev a uni:Administrator ;
+    uni:name "Dev Patel" ;
+    uni:memberOf uni:maths ;
+    uni:startDate "2015-03-02"^^xsd:date .
+
+uni:erin a uni:Student ;
+    uni:name "Erin Walsh" ;
+    uni:yearOfStudy 1 ;
+    uni:enrolledIn uni:la101 , uni:qm101 .
+
+uni:farid a uni:Student ;
+    uni:name "Farid Haddad" ;
+    uni:yearOfStudy 2 ;
+    uni:enrolledIn uni:stats201 , uni:em201 , uni:la101 .
+
+uni:gwen a uni:Student ;
+    uni:name "Gwen Lee" ;
+    uni:yearOfStudy 2 ;
+    uni:enrolledIn uni:em201 .
+
+uni:hugo a uni:Student ;
+    uni:name "Hugo Martin" ;
+    uni:yearOfStudy 3 .
