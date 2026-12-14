@@ -1,4 +1,10 @@
 # Python packages needed to check the lessons locally and in CI.
-# The browser loads the same versions from wheels/.
+# The browser loads the same versions from wheels/ or from the Pyodide distribution.
 rdflib==7.6.0
 pyparsing==3.3.2
+gchq-data-quality==1.2.2
+# Versions in Pyodide 314.0.8:
+numpy==2.4.6
+pandas==3.0.2
+pydantic==2.12.5
+pyyaml==6.0.3

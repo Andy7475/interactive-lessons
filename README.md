@@ -7,6 +7,7 @@ Progress and your code are saved in the browser's local storage. They are not se
 ## Courses
 
 - **rdflib: RDF graphs in Python.** Load, query, change and iterate through RDF graphs and OWL ontologies.
+- **gchq-data-quality: measuring data quality.** Measure pandas DataFrames with rules for the six data quality dimensions, load rules from YAML files, and manage regular expressions in one file.
 
 ## How it works
 
