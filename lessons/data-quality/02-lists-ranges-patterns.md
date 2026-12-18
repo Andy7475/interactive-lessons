@@ -216,7 +216,7 @@ What is a safe way to also detect `"abc"`?
 `str.match` matches from the **start** of the string. It does not require the match to reach the **end**. So a pattern without `$` passes values that have extra text at the end.
 
 ```python example
-emails = pd.DataFrame({"email": ["x@y.com", "x@y.com.evil", " x@y.com"]})
+emails = pd.DataFrame({"email": ["x@y.com", "x@y.com.evil"]})
 
 loose = ValuesMatchRegex(field="email", regex_pattern=r"[a-z]+@[a-z]+\.com")
 print("no anchors:", loose.evaluate(emails).records_failed_sample)
@@ -224,6 +224,8 @@ print("no anchors:", loose.evaluate(emails).records_failed_sample)
 strict = ValuesMatchRegex(field="email", regex_pattern=r"^[a-z]+@[a-z]+\.com$")
 print("^ and $:   ", strict.evaluate(emails).records_failed_sample)
 ```
+
+Without `$`, `"x@y.com.evil"` passes, because the pattern matches its first 7 characters. With `$`, it fails.
 
 ---
 
@@ -288,7 +290,7 @@ print(r.pass_rate, r.records_failed_ids)
 
 ## Scenario: branch codes all fail
 
-Branch codes are 4 digits, for example `0042` or `1234`. You load a CSV file and check the codes:
+Branch codes are 4 digits, for example `0042` or `1234`. One row in the CSV file has no branch code. You load the file and check the codes:
 
 ```python
 branches = pd.read_csv("branches.csv")

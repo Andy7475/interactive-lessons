@@ -423,7 +423,16 @@ The package checks the patterns file when it loads it:
 
 It does **not** check that a pattern is a valid regular expression. An invalid pattern, such as `'[a-z'`, raises an error only when the rule runs.
 
+The first part of the example loads a patterns file with an integer value. The second part loads an invalid pattern, which raises an error only when the rule runs.
+
 ```python example
+write("rules.yaml", "rules:\n  - field: email\n    function: values_match_regex\n    regex_pattern: ZIP\n")
+write("patterns.yaml", "ZIP: 12345\n")
+try:
+    DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
+except ValueError as e:
+    print("error when the file loads:", e)
+
 write("rules.yaml", "rules:\n  - field: email\n    function: values_match_regex\n    regex_pattern: BAD\n")
 write("patterns.yaml", "BAD: '[a-z'\n")
 config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")

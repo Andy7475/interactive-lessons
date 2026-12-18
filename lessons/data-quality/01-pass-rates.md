@@ -30,7 +30,7 @@ df = make_members()
 
 This course teaches the Python package [gchq-data-quality](https://gchq.github.io/gchq-data-quality/). The package measures the quality of a pandas DataFrame with rules. Each rule gives a number from 0 to 1.
 
-Here is a small table of sports club members. It has some problems on purpose.
+Here is a small table of sports club members. It has some problems on purpose. This lesson uses the `id`, `name` and `score` columns. Later lessons use the other columns.
 
 Every code cell in this lesson runs these lines first:
 

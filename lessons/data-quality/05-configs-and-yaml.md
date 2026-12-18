@@ -378,6 +378,25 @@ print(config.execute(consent).results[0].pass_rate)
 | a required parameter is missing, for example no `regex_pattern` | error: field required |
 | unknown key inside a rule, for example `na_value:` | **no error**: the key is ignored |
 
+The example loads one file for each of the first three mistakes and prints the first error message:
+
+```python example
+mistakes = {
+    "unknown top-level key": "datasetname: Members\nrules:\n  - field: name\n    function: values_are_complete\n",
+    "unknown function": "rules:\n  - field: name\n    function: values_are_uniq\n",
+    "missing regex_pattern": "rules:\n  - field: email\n    function: values_match_regex\n",
+}
+for mistake, text in mistakes.items():
+    write("mistake.yaml", text)
+    try:
+        DataQualityConfig.from_yaml("mistake.yaml")
+        print(mistake, "-> no error")
+    except Exception as e:
+        print(mistake, "->", type(e).__name__ + ":", e.errors()[0]["msg"][:60])
+```
+
+The fourth mistake loads with no error. The rule has `na_value` instead of `na_values`, so the package ignores the key and `"Missing"` counts as present:
+
 ```python example
 write("typo.yaml", r"""
 rules:
