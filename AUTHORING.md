@@ -126,6 +126,31 @@ credits = Literal(20)
 - `hint` blocks are optional. They are shown one at a time.
 - `solution` is shown after two failed checks.
 
+### Capstone exercise
+
+A capstone is a larger exercise at the end of a course that uses ideas from most of its lessons. Write it as a code exercise, with `report` after `tests`:
+
+````markdown
+```python tests report
+def test_1_complete():
+    "1. order_id complete: 7/8"
+    ...
+```
+````
+
+With `report`:
+
+- Every check runs, not only the checks before the first failure. The page lists each check with ✓ or ✗ and shows the message of each failed check, and a line such as "12 of 17 checks passed".
+- The learner can press **Show the checks** to read the test code.
+- **Show solution** appears after three failed checks instead of two.
+
+Guidelines for a capstone lesson (see `lessons/*/NN-capstone.md`):
+
+- Step 1 states the task and the data, with a diagram. Step 2 shows the setup and explains how the checks work. Step 3 lists numbered requirements, and the exercise. Then a table that maps each check to its lesson, a scenario, and a recap.
+- The starter code is a first version that has the mistakes the lessons described, not empty functions, so the first Check shows useful messages.
+- Number the checks to match the requirements, and write each message so that it shows what was found, what was expected, and the setting or function to change.
+- One mistake should fail as few checks as possible. Catch errors in a helper and give a short message, instead of the same long error under every check.
+
 Rules for tests:
 
 - Tests must give the same result every time. Do not depend on the order of items from a set or from an rdflib graph. Compare sets or sorted lists.

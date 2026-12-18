@@ -607,3 +607,5 @@ What is the cause, and what is the best change?
 - `importlib` mode does not change `sys.path`. The pytest documentation recommends it for new projects.
 - A recommended setup: the src layout, a `tests` folder beside `src`, and either an editable install or `pythonpath = ["src"]` with `addopts = "--import-mode=importlib"` in `[tool.pytest.ini_options]`.
 - Do not change `sys.path` in `conftest.py` or in test files.
+
+The last lesson is a capstone challenge that uses ideas from the whole course.

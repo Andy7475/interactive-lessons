@@ -586,3 +586,5 @@ print(tokenize("Don't stop, l’été NAÏVE!"))
 - Chinese, Japanese and Thai need a word segmentation library. A regular expression cannot find their word boundaries.
 - `split()` without an argument splits on all Unicode spaces. The zero width space is not whitespace.
 - Right-to-left text is stored in reading order. Check input for bidirectional override characters.
+
+The last lesson is a capstone challenge that uses ideas from the whole course.

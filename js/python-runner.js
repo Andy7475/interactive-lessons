@@ -63,9 +63,9 @@ class PythonRunner {
     });
   }
 
-  async run({ setup, code, tests, mode }) {
+  async run({ setup, code, tests, mode, report }) {
     await this.ready;
-    return this.send({ type: "run", setup, code, tests, mode }, this.timeLimitMs);
+    return this.send({ type: "run", setup, code, tests, mode, report: !!report }, this.timeLimitMs);
   }
 }
 

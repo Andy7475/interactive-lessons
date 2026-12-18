@@ -22,6 +22,7 @@
   const mdInline = (text) => marked.parseInline(text);
 
   const FAILS_BEFORE_SOLUTION = 2;
+  const FAILS_BEFORE_SOLUTION_CAPSTONE = 3;
 
   // ---------- Editor ----------
 
@@ -89,12 +90,14 @@
 
   // ---------- Output ----------
 
-  function renderOutput(outEl, result, mode) {
+  function renderOutput(outEl, result, mode, report) {
     outEl.replaceChildren();
     outEl.hidden = false;
     if (result.stdout) outEl.append(h("pre", { class: "stdout" }, result.stdout));
     if (result.error) outEl.append(h("pre", { class: "error" }, result.error));
-    if (mode === "check" && !result.error) {
+    if (mode === "check" && !result.error && report) {
+      renderReport(outEl, result.tests);
+    } else if (mode === "check" && !result.error) {
       const failed = result.tests.find((t) => !t.passed);
       const passedCount = result.tests.filter((t) => t.passed).length;
       if (!failed) {
@@ -115,13 +118,39 @@
     }
   }
 
+  // Capstone exercises list every check: a summary line, then one row for each check.
+  function renderReport(outEl, tests) {
+    const passedCount = tests.filter((t) => t.passed).length;
+    const allPassed = passedCount === tests.length && tests.length > 0;
+    outEl.append(
+      h(
+        "div",
+        { class: "feedback " + (allPassed ? "ok" : "bad") },
+        allPassed ? `✓ Capstone complete. All ${tests.length} checks passed.` : `${passedCount} of ${tests.length} checks passed.`
+      )
+    );
+    const list = h("ul", { class: "report" });
+    for (const t of tests) {
+      list.append(
+        h(
+          "li",
+          { class: t.passed ? "pass" : "fail" },
+          h("span", { class: "report-mark" }, t.passed ? "✓" : "✗"),
+          h("span", { class: "report-name" }, t.name),
+          t.passed ? null : h("pre", {}, t.message)
+        )
+      );
+    }
+    outEl.append(list);
+  }
+
   async function execute(button, outEl, payload) {
     const label = button.textContent;
     button.disabled = true;
     button.textContent = runner && document.body.classList.contains("python-ready") ? "Running…" : "Waiting for Python…";
     try {
       const result = await runner.run(payload);
-      renderOutput(outEl, result, payload.mode);
+      renderOutput(outEl, result, payload.mode, payload.report);
       return result;
     } catch (err) {
       renderOutput(outEl, { stdout: "", error: err.message, tests: [] }, "run");
@@ -233,7 +262,8 @@
 
     const updateHelpButtons = () => {
       hintBtn.hidden = fails < 1 || hintsShown >= block.hints.length;
-      solBtn.hidden = !block.solution || fails < FAILS_BEFORE_SOLUTION || !solutionEl.hidden;
+      const needed = block.report ? FAILS_BEFORE_SOLUTION_CAPSTONE : FAILS_BEFORE_SOLUTION;
+      solBtn.hidden = !block.solution || fails < needed || !solutionEl.hidden;
     };
 
     hintBtn.addEventListener("click", () => {
@@ -257,6 +287,7 @@
         code: editor.get(),
         tests: block.tests,
         mode: "check",
+        report: block.report,
       });
       if (!result) return;
       const ok = !result.error && result.tests.length > 0 && result.tests.every((t) => t.passed);
@@ -278,11 +309,38 @@
     const checkBtn = h("button", { class: "btn", onclick: check }, "Check");
     const resetBtn = h("button", { class: "btn link", onclick: () => editor.set(block.starter) }, "Reset code");
 
+    // Capstone exercises can show the test code, so the learner can read exactly what each check does.
+    const testsEl = h("div", { class: "tests-code", hidden: true });
+    const testsBtn = block.report
+      ? h(
+          "button",
+          {
+            class: "btn link",
+            onclick: () => {
+              if (!testsEl.childElementCount) {
+                testsEl.append(h("div", { class: "block-label" }, "The checks"), h("pre", {}, h("code", {}, block.tests)));
+              }
+              testsEl.hidden = !testsEl.hidden;
+              testsBtn.textContent = testsEl.hidden ? "Show the checks" : "Hide the checks";
+            },
+          },
+          "Show the checks"
+        )
+      : null;
+
+    if (block.report) wrap.classList.add("capstone");
     wrap.append(
-      h("div", { class: "block-label" }, "Exercise: change the code, then press Check (Ctrl+Enter)"),
+      h(
+        "div",
+        { class: "block-label" },
+        block.report
+          ? "Capstone: write the code, then press Check (Ctrl+Enter). Every check is listed with its result."
+          : "Exercise: change the code, then press Check (Ctrl+Enter)"
+      ),
       editorEl,
-      h("div", { class: "actions" }, checkBtn, runBtn, resetBtn, hintBtn, solBtn),
+      h("div", { class: "actions" }, checkBtn, runBtn, resetBtn, testsBtn, hintBtn, solBtn),
       out,
+      testsEl,
       hintsEl,
       solutionEl
     );

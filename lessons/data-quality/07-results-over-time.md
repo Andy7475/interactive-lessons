@@ -318,3 +318,5 @@ print(flag_drops(history))
 - `DataQualityConfig` runs many rules. Write the rules in YAML, quote values that must be text, and check the loaded rules for ignored keys.
 - Keep patterns in one file. Use single quotes or `|-`. Check that every name exists and every pattern compiles.
 - Combine pass rates by adding the counts. Compare each rule with its own history, and read several dimensions together.
+
+The last lesson is a capstone challenge that uses ideas from the whole course.

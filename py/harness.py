@@ -16,7 +16,8 @@ def _format_user_error(exc, filename):
     lines.extend(tb.format_exception_only())
     return "".join(lines).rstrip()
 
-def run_cell(setup, code, tests, mode):
+def run_cell(setup, code, tests, mode, report=False):
+    # report=True runs every test, for capstone exercises. Otherwise the run stops at the first failing test.
     out = io.StringIO()
     ns = {"__name__": "__main__"}
     result = {"stdout": "", "error": None, "tests": []}
@@ -58,7 +59,7 @@ def run_cell(setup, code, tests, mode):
             except Exception as e:
                 entry["message"] = _format_user_error(e, "<your code>") or (type(e).__name__ + ": " + str(e))
             result["tests"].append(entry)
-            if not entry["passed"]:
+            if not entry["passed"] and not report:
                 break  # Show only the first failing test.
         return result
     finally:
