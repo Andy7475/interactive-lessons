@@ -38,6 +38,9 @@ g.add((UNI.iris, UNI.name, Literal("Iris Novak")))
 g.add((UNI.iris, UNI.yearOfStudy, Literal(1)))
 print(len(g) - before, "triples added")
 
+g.set((UNI.iris, UNI.yearOfStudy, Literal(2)))
+print("year of study after set:", [y.toPython() for y in g.objects(UNI.iris, UNI.yearOfStudy)])
+
 g.remove((UNI.iris, None, None))
 print(len(g) - before, "after remove")
 ```
@@ -322,7 +325,13 @@ The Turtle output writes blank nodes as `[ ... ]` and RDF lists as `( ... )` whe
 
 In a `DELETE/INSERT ... WHERE` request, the WHERE part finds the solutions first. Then rdflib deletes the DELETE triples and inserts the INSERT triples for each solution.
 
+The example uses `INSERT DATA` to add one triple, then `DELETE/INSERT ... WHERE` to add a `uni:taughtBy` triple for each `uni:teaches` triple.
+
 ```python example
+before = len(g)
+g.update("INSERT DATA { uni:iris a uni:Student }")
+print("INSERT DATA added", len(g) - before, "triple")
+
 print("taughtBy before:", len(list(g.triples((None, UNI.taughtBy, None)))))
 g.update("""
 INSERT { ?course uni:taughtBy ?lecturer }
