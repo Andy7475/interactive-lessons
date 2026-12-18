@@ -95,6 +95,38 @@
           "description": "pytest against python -m pytest, what pytest adds to sys.path, conftest.py and fixtures, import modes, the src layout, pythonpath and editable installs."
         }
       ]
+    },
+    {
+      "id": "unicode",
+      "title": "Unicode, character encodings and text in many languages",
+      "description": "How text is stored as bytes, UTF-8 and other encodings, the unicodedata module, emoji, and regular expressions for text in any language.",
+      "lessons": [
+        {
+          "id": "unicode/01-code-points-and-bytes",
+          "title": "1. Bits, bytes, ASCII and code points",
+          "description": "How text is stored as numbers, ASCII, code pages, Unicode code points, and the difference between str and bytes."
+        },
+        {
+          "id": "unicode/02-utf8-and-decoding-errors",
+          "title": "2. UTF-8, UTF-16 and decoding errors",
+          "description": "The UTF-8 bit layout, ASCII compatibility, decoding errors, mojibake, error handlers, the BOM, and UTF-16 surrogate pairs."
+        },
+        {
+          "id": "unicode/03-unicodedata",
+          "title": "3. unicodedata: names, categories and normalization",
+          "description": "Names and categories, combining marks, NFC, NFD, NFKC and NFKD, removing accents, case folding, numeric characters and look-alike letters."
+        },
+        {
+          "id": "unicode/04-emoji-and-graphemes",
+          "title": "4. Emoji and grapheme clusters",
+          "description": "Skin tones, variation selectors, ZWJ sequences and flags, grapheme clusters with regex, safe slicing, four ways to count length, and finding emoji."
+        },
+        {
+          "id": "unicode/05-regex-across-languages",
+          "title": "5. Regular expressions for text in any language",
+          "description": "What the word, digit and space classes match, ranges that miss letters, combining marks, Unicode properties and scripts, full case folding, languages without spaces, and right-to-left text."
+        }
+      ]
     }
   ]
 }
