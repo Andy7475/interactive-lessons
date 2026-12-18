@@ -38,11 +38,20 @@ A start date of 2024-05-10 is valid. An end date of 2024-05-01 is valid. In the 
 
 `ValuesMatchExpression` checks an expression for each row. The expression uses the syntax of pandas `DataFrame.eval`. Its default dimension is Consistency.
 
+This table of bookings has the start and end dates from the example above in row 1:
+
 ```python example
-rule = ValuesMatchExpression(field="age", expression="`score` < `age`")
-r = rule.evaluate(df)
-print(r.pass_rate, r.records_failed_sample)
+bookings = pd.DataFrame({
+    "start": [datetime(2024, 5, 1), datetime(2024, 5, 10), datetime(2024, 5, 20)],
+    "end": [datetime(2024, 5, 3), datetime(2024, 5, 1), datetime(2024, 5, 20)],
+})
+
+rule = ValuesMatchExpression(field="end", expression="`end` >= `start`")
+r = rule.evaluate(bookings)
+print(r.pass_rate, r.records_failed_ids)
 ```
+
+Row 1 fails, because its end date is before its start date. Row 2 passes, because the expression uses `>=` and the two dates are equal.
 
 Two rules for expressions:
 
@@ -227,9 +236,9 @@ for skip in ["all", "any", "never"]:
 
 ---
 
-## Exercise: do not count missing dates twice
+## Exercise: do not count missing values twice
 
-Your team decided: a missing start or end is a completeness problem, and completeness rules already report it. The consistency rule must check only rows where both values are present.
+Your team decided: a missing `start` or `end` value is a completeness problem, and completeness rules already report it. The consistency rule must check only rows where both values are present.
 
 Change the rule.
 
