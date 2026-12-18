@@ -35,6 +35,12 @@ from rdflib.namespace import RDF, RDFS, OWL, XSD
 UNI = Namespace("http://example.org/uni#")
 ```
 
+The example creates an empty graph and adds the two triples from the diagram:
+
+- `Graph()` creates an empty graph.
+- `g.add((s, p, o))` adds one triple. The method takes one argument, a tuple, so the call has two pairs of brackets.
+- `len(g)` gives the number of triples in the graph.
+
 Press **Run** to run the example. You can change the code and run it again.
 
 ```python example
@@ -69,6 +75,18 @@ What does `print(len(g))` print?
   : The third triple is the same as the first. A graph is a set, so it stores that triple once.
 - 1
   : The first and second triples have different predicates and objects, so they are different triples.
+```
+
+`(s, p, o) in g` returns `True` if the triple is in the graph. Run the code to check the answer, and to check which triples the graph contains:
+
+```python example
+g = Graph()
+g.add((UNI.ada, RDF.type, UNI.Professor))
+g.add((UNI.ada, UNI.teaches, UNI.la101))
+g.add((UNI.ada, RDF.type, UNI.Professor))
+print(len(g))
+print((UNI.ada, UNI.teaches, UNI.la101) in g)
+print((UNI.ada, UNI.teaches, UNI.stats201) in g)
 ```
 
 ---
@@ -445,6 +463,9 @@ small.add((UNI.Lecturer, RDFS.subClassOf, UNI.Staff))
 
 print(small.serialize(format="turtle"))
 print(small.serialize(format="nt"))
+
+small.serialize(destination="small.ttl")
+print(len(Graph().parse("small.ttl")), "triples read back from small.ttl")
 ```
 
 In N-Triples format, each line is one triple. A graph has 5 triples. You serialize it with `format="nt"`. How many lines that contain a triple does the result have?
