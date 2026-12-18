@@ -8,6 +8,8 @@ Progress and your code are saved in the browser's local storage. They are not se
 
 - **rdflib: RDF graphs in Python.** Load, query, change and iterate through RDF graphs and OWL ontologies.
 - **gchq-data-quality: measuring data quality.** Measure pandas DataFrames with rules for the six data quality dimensions, load rules from YAML files, and manage regular expressions in one file.
+- **Python imports, paths and pytest.** What Python does when it imports a module, the working folder, relative imports, project layout, and how pytest finds your code.
+- **Unicode, character encodings and text in many languages.** Bits, bytes and code points, UTF-8 and UTF-16, decoding errors and mojibake, the `unicodedata` module, emoji and grapheme clusters, and regular expressions for any language.
 
 ## How it works
 
