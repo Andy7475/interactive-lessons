@@ -68,6 +68,33 @@
           "description": "Build a history of reports, combine pass rates, find sudden falls, and read dashboard patterns."
         }
       ]
+    },
+    {
+      "id": "python-imports",
+      "title": "Python imports, paths and pytest",
+      "description": "What Python does when it imports a module, where the working folder is, relative imports, project layout, and how pytest and conftest.py find your code.",
+      "lessons": [
+        {
+          "id": "python-imports/01-how-import-finds-modules",
+          "title": "1. How import finds a module",
+          "description": "sys.path and sys.modules, what sets sys.path[0], python file.py against python -m, name clashes, __name__ and circular imports."
+        },
+        {
+          "id": "python-imports/02-working-folder-and-file-paths",
+          "title": "2. Where \"here\" is: the working folder and __file__",
+          "description": "Relative file paths, the working folder, __file__ and pathlib, who sets the working folder, os.chdir, notebooks and data files in packages."
+        },
+        {
+          "id": "python-imports/03-packages-and-relative-imports",
+          "title": "3. Packages, absolute and relative imports",
+          "description": "__init__.py, __package__, absolute against relative imports, the \"no known parent package\" error, python -m with packages, __main__.py and namespace packages."
+        },
+        {
+          "id": "python-imports/04-project-layout-and-pytest",
+          "title": "4. Project layout, pytest and conftest.py",
+          "description": "pytest against python -m pytest, what pytest adds to sys.path, conftest.py and fixtures, import modes, the src layout, pythonpath and editable installs."
+        }
+      ]
     }
   ]
 }
