@@ -40,6 +40,11 @@ Iterating over the graph itself, `for s, p, o in g`, gives every triple. The ord
 ```python example
 for s, p, o in g.triples((UNI.ada, None, None)):
     print(short(s), short(p), short(o))
+
+count = 0
+for s, p, o in g:
+    count += 1
+print(count, "triples in the whole graph")
 ```
 
 ---
@@ -130,6 +135,7 @@ They all return generators. A generator gives its items once. Wrap a call in `li
 print(sorted(short(s) for s in g.subjects(RDF.type, UNI.Student)))
 print(sorted(short(o) for o in g.objects(UNI.ada, UNI.teaches)))
 print([short(p) for p in g.predicates(UNI.ada, UNI.maths)])
+print(sorted((short(p), short(o)) for p, o in g.predicate_objects(UNI.ada)))
 ```
 
 You want the courses that `uni:farid` is enrolled in. Which call gives them?
