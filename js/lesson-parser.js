@@ -114,11 +114,13 @@
         } else if (lang === "python" && role === "example") {
           blocks.push({ type: "example", code: t.text });
         } else if (lang === "python" && role === "exercise") {
-          exercise = { type: "exercise", starter: t.text, tests: "", solution: "", hints: [] };
+          exercise = { type: "exercise", starter: t.text, tests: "", solution: "", hints: [], report: false };
           blocks.push(exercise);
         } else if (lang === "python" && role === "tests") {
           if (!exercise) throw new Error(`Step ${index + 1}: a tests block must come after an exercise block.`);
           exercise.tests = t.text;
+          // "python tests report" runs every test and lists each result. Used for capstone exercises.
+          exercise.report = info.includes("report");
         } else if (lang === "python" && role === "solution") {
           if (!exercise) throw new Error(`Step ${index + 1}: a solution block must come after an exercise block.`);
           exercise.solution = t.text;

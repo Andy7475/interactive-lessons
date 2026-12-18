@@ -40,8 +40,8 @@ for (const course of catalog.courses) {
           problems.push(`${where}: a choice block must have exactly one correct option`);
         if (b.type === "exercise") {
           if (!b.solution.trim()) problems.push(`${where}: exercise has no solution block`);
-          jobs.push({ where: `${where} solution`, expect: "passes", dir, setup, code: b.solution, tests: b.tests, mode: "check" });
-          jobs.push({ where: `${where} starter`, expect: "fails", dir, setup, code: b.starter, tests: b.tests, mode: "check" });
+          jobs.push({ where: `${where} solution`, expect: "passes", dir, setup, code: b.solution, tests: b.tests, mode: "check", report: b.report });
+          jobs.push({ where: `${where} starter`, expect: "fails", dir, setup, code: b.starter, tests: b.tests, mode: "check", report: b.report });
         }
       });
     });

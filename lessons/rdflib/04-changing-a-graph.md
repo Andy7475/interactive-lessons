@@ -444,4 +444,4 @@ print("Isomorphic:", isomorphic(g, reloaded))
 | SPARQL Update | `g.update("DELETE { } INSERT { } WHERE { }")` |
 | Compare graphs with blank nodes | `rdflib.compare.isomorphic(g1, g2)` |
 
-This is the end of the rdflib course.
+The last lesson is a capstone challenge that uses ideas from the whole course.
