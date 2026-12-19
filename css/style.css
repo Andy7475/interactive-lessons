@@ -44,6 +44,9 @@ th, td { border: 1px solid var(--border); padding: 0.3em 0.6em; text-align: left
 
 main { max-width: 760px; margin: 0 auto; padding: 1em 1em 40vh; }
 .step, .complete, .course { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25em 1.5em; margin: 1.25em 0; scroll-margin-top: 110px; }
+.contents { padding: 0.5em 0 0; }
+.contents h2 { font-size: 1.1em; margin: 0 0 0.3em; }
+.contents ol { margin: 0; padding-left: 1.5em; }
 .step-number { font-size: 0.8em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .step.skipped { border-style: dashed; }
 .skipped-note { background: var(--hint-bg); padding: 0.4em 0.8em; border-radius: 6px; font-size: 0.9em; }

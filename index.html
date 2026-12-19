@@ -11,16 +11,24 @@
     <h1>Interactive lessons</h1>
     <p class="muted">Short lessons with questions and Python exercises. The code runs in your browser. Your progress is saved in this browser only.</p>
   </header>
-  <main id="courses"></main>
+  <main>
+    <nav id="contents" class="contents" aria-labelledby="contents-heading">
+      <h2 id="contents-heading">Contents</h2>
+      <ol></ol>
+    </nav>
+    <div id="courses"></div>
+  </main>
   <script src="js/progress.js"></script>
   <script>
     (async () => {
       const catalog = await (await fetch("lessons/catalog.json")).json();
       const all = Progress.all();
       const main = document.getElementById("courses");
+      const toc = document.querySelector("#contents ol");
       for (const course of catalog.courses) {
         const sec = document.createElement("section");
         sec.className = "course";
+        sec.id = course.id;
         sec.innerHTML = `<h2></h2><p class="muted"></p><ol class="lesson-list"></ol>`;
         sec.querySelector("h2").textContent = course.title;
         sec.querySelector("p").textContent = course.description || "";
@@ -43,7 +51,21 @@
           ol.append(li);
         }
         main.append(sec);
+
+        const done = course.lessons.filter(l => all[l.id]?.done).length;
+        const tocItem = document.createElement("li");
+        const tocLink = document.createElement("a");
+        tocLink.href = `#${course.id}`;
+        tocLink.textContent = course.title;
+        const count = document.createElement("span");
+        count.className = "muted";
+        count.textContent = ` (${done} of ${course.lessons.length} lessons done)`;
+        tocItem.append(tocLink, count);
+        toc.append(tocItem);
       }
+      // The sections are built after the page loads, so the browser cannot
+      // scroll to a #course link by itself. Scroll to it once they exist.
+      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     })();
   </script>
 </body>
