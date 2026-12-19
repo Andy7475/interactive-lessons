@@ -21,6 +21,9 @@ async function init({ packages, files }) {
     const data = new Uint8Array(await resp.arrayBuffer());
     pyodide.FS.writeFile(f.name, data);
   }
+  // py/tables.py goes in site-packages, so every lesson can import it and it is not in the working folder.
+  const tables = await (await fetch(new URL("../py/tables.py", self.location.href))).text();
+  pyodide.FS.writeFile(pyodide.runPython("import sysconfig; sysconfig.get_paths()['purelib']") + "/tables.py", tables);
   const harness = await (await fetch(new URL("../py/harness.py", self.location.href))).text();
   pyodide.runPython(harness);
   runCell = pyodide.globals.get("run_cell");

@@ -5,6 +5,7 @@ packages: numpy, pandas, pydantic, pyyaml, wheels/gchq_data_quality-1.2.2-py3-no
 ---
 
 ```python setup
+from tables import print_table
 import warnings
 warnings.simplefilter("always", UserWarning)
 warnings.formatwarning = lambda message, category, *args, **kwargs: f"{category.__name__}: {message}\n"
@@ -107,7 +108,7 @@ print("without the patterns file:", without.rules[0].regex_pattern)
 
 config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
 print("with the patterns file:   ", config.rules[0].regex_pattern)
-print(config.execute(contacts).to_dataframe()[["field", "pass_rate", "records_failed_sample"]])
+print_table(config.execute(contacts).to_dataframe()[["field", "pass_rate", "records_failed_sample"]])
 ```
 
 ---
@@ -154,7 +155,7 @@ rules:
 config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
 for rule in config.rules:
     print(rule.field, repr(rule.regex_pattern))
-print(config.execute(contacts).to_dataframe()[["field", "pass_rate"]])
+print_table(config.execute(contacts).to_dataframe()[["field", "pass_rate"]])
 ```
 
 The patterns file has `PHONE`, but the rule uses `PHONE_REGEX`. The phone rule checks for the text `PHONE_REGEX`, so every phone number fails. The same happens if the case is different: `email_regex` does not match `EMAIL_REGEX`.
@@ -373,7 +374,7 @@ PHONE_REGEX: '^\d{5} \d{6}$'
 
 ```python run
 config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
-print(config.execute(contacts).to_dataframe()[["field", "pass_rate", "records_failed_sample"]])
+print_table(config.execute(contacts).to_dataframe()[["field", "pass_rate", "records_failed_sample"]])
 ```
 
 ```python tests

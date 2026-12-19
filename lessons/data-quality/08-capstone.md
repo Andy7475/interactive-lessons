@@ -5,6 +5,7 @@ packages: numpy, pandas, pydantic, pyyaml, wheels/gchq_data_quality-1.2.2-py3-no
 ---
 
 ```python setup
+from tables import print_table
 import warnings
 warnings.simplefilter("ignore", UserWarning)
 import os, re, tempfile
@@ -41,7 +42,7 @@ def show_report():
         print("The files could not be loaded or run.")
         print(type(e).__name__ + ":", e)
         return None
-    print(report.to_dataframe()[["field", "data_quality_dimension", "records_evaluated", "records_passed", "pass_rate"]])
+    print_table(report.to_dataframe()[["field", "data_quality_dimension", "records_evaluated", "records_passed", "pass_rate"]])
     return report
 
 deliveries = make_deliveries()

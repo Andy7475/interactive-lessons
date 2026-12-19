@@ -93,16 +93,10 @@ def connect(sql_file, keep_types=True):
 
 def show_table(sql_file, query):
     """Print the rows of an SQL query as a table, with the values as SQLite stores them."""
+    from tables import print_table
     con = connect(sql_file, keep_types=False)
     cur = con.execute(query)
-    names = [d[0] for d in cur.description]
-    rows = [["NULL" if v is None else str(v) for v in row] for row in cur.fetchall()]
-    widths = [max(len(n), *(len(r[i]) for r in rows)) if rows else len(n) for i, n in enumerate(names)]
-    line = lambda cells: " | ".join(c.ljust(w) for c, w in zip(cells, widths)).rstrip()
-    print(line(names))
-    print("-+-".join("-" * w for w in widths))
-    for r in rows:
-        print(line(r))
+    print_table(cur.fetchall(), [d[0] for d in cur.description], none="NULL")
 
 
 # ---------- Reading the mapping ----------

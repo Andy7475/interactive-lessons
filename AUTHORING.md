@@ -232,6 +232,20 @@ Rules for tests:
 - If a test needs fresh data, create it in the test function. The learner's code can change shared variables.
 - The starter code must fail at least one test. `check-lessons.mjs` reports a starter that passes.
 
+## Printing tables
+
+Do not print tables with `print(dataframe)` or with padded columns. The page wraps long lines, so the columns stop lining up. Use `print_table` from `py/tables.py`. Every lesson can import it:
+
+```python
+from tables import print_table
+
+print_table([[1, "Ada"], [2, None]], columns=["id", "name"], none="NULL")
+print_table(df)                      # a pandas DataFrame; the index is left out
+print_table([{"id": 1, "name": "Ada"}])  # dicts: the keys are the column names
+```
+
+`print_table` prints a Markdown table. The page shows each Markdown table in the output as an HTML table (`js/output-tables.js`). Text printed before and after the table stays as text. Put the import in the lesson's `python setup` block, and say once in the course's first lesson that `print_table` is a helper of this site. A course helper that prints rows, such as `show_table` in `lessons/r2rml-shacl/r2rml.py`, should call `print_table`.
+
 ## Writing style
 
 Use plain words and short sentences. Describe what the code does in literal terms. Do not use metaphors.
