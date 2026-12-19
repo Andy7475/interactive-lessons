@@ -133,7 +133,7 @@ emp:3 a ex:Employee ; ex:salary 900 .
   : `sh:minInclusive` compares numbers of any numeric datatype. `900` is less than `1000`, so it fails.
 ```
 
-This often happens with data from R2RML: a `TEXT` column gives strings, and every range check on them fails. The last steps of this lesson show this.
+This often happens with data from R2RML: a `TEXT` column gives strings, and every range check on them fails. The last steps of this lesson show the same problem with dates.
 
 ---
 
@@ -588,9 +588,9 @@ Add `; rr:datatype xsd:date` to the `hired` object map. For `ex:email`, use `rr:
 | Text format | `sh:pattern "^...$"`, with `^` and `$` for the whole value. `sh:flags "i"` ignores case. |
 | Allowed values | `sh:in ( "lead" "analyst" )`. Terms must match exactly. |
 | Length and range | `sh:minLength`, `sh:maxLength`, `sh:minInclusive`, `sh:maxExclusive`. Strings and numbers cannot be compared. |
-| Two properties | `sh:lessThan`, `sh:lessThanOrEquals`, `sh:equals`, `sh:disjoint` |
+| Two properties | `sh:lessThan ex:end` (see the table in that step for the others) |
 | Each value conforms to a shape | `sh:node ex:Shape` |
-| Combine shapes | `sh:or`, `sh:and`, `sh:xone`, `sh:not` |
+| One of several shapes | `sh:or ( [ ... ] [ ... ] )` |
 | No other properties | `sh:closed true ; sh:ignoredProperties ( rdf:type )` |
 | Links to the focus node | `sh:path [ sh:inversePath ex:p ]` |
 | Rules that need other nodes | `sh:sparql [ sh:select "...$this..." ]`. The query selects the problems. |

@@ -702,7 +702,7 @@ ex:DepartmentShape a sh:NodeShape ;
 | Which nodes to check | `sh:targetClass`, `sh:targetNode`, `sh:targetSubjectsOf`, `sh:targetObjectsOf` |
 | Which values to check | `sh:property [ sh:path ex:p ; ... ]` |
 | How many values | `sh:minCount`, `sh:maxCount` |
-| What kind of value | `sh:datatype`, `sh:class`, `sh:nodeKind` |
+| What kind of value | `sh:datatype`, `sh:class` |
 | How serious | `sh:severity sh:Warning` |
 | Run it | `conforms, report, text = validate(data, shacl_graph=shapes)` |
 

@@ -212,12 +212,12 @@ def test_person():
     "every employee is an ex:Person"
     g = run_mapping()
     people = set(g.subjects(RDF.type, EX.Person))
-    assert people == {EMP["1"], EMP["2"], EMP["3"]}, f"These subjects have rdf:type ex:Person: {sorted(str(p) for p in people) or 'none'}. Expected emp/1, emp/2 and emp/3. Add `rr:class ex:Person` to the subject map."
+    assert people == {EMP["1"], EMP["2"], EMP["3"]}, f"These subjects have rdf:type ex:Person: {sorted(str(p) for p in people) or 'none'}. Expected emp/1, emp/2 and emp/3. Add rr:class ex:Person to the subject map."
 
 def test_employee_kept():
     "every employee is still an ex:Employee"
     g = run_mapping()
-    assert set(g.subjects(RDF.type, EX.Employee)) == {EMP["1"], EMP["2"], EMP["3"]}, "Keep `rr:class ex:Employee`. A subject map can have more than one rr:class."
+    assert set(g.subjects(RDF.type, EX.Employee)) == {EMP["1"], EMP["2"], EMP["3"]}, "Keep rr:class ex:Employee. A subject map can have more than one rr:class."
 
 def test_no_extra_subjects():
     "the subjects are still emp/1, emp/2 and emp/3"
