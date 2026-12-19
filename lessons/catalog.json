@@ -147,6 +147,18 @@
           "description": "Write eight functions that read, repair, compare, shorten and validate names in many languages. 22 checks cover all five lessons."
         }
       ]
+    },
+    {
+      "id": "r2rml-shacl",
+      "title": "R2RML and SHACL: from tables to checked RDF",
+      "description": "Turn relational tables into RDF with R2RML mappings, then check the RDF with SHACL shapes and read the validation reports.",
+      "lessons": [
+        {
+          "id": "r2rml-shacl/01-tables-to-triples",
+          "title": "1. Tables to triples with R2RML",
+          "description": "Triples maps, logical tables, subject maps, rr:class, predicate-object maps, column, template and constant, NULL values and percent-encoding."
+        }
+      ]
     }
   ]
 }

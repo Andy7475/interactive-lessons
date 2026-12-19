@@ -4,6 +4,8 @@
 //  - every exercise solution passes all its tests
 //  - every exercise starter code fails at least one test
 //  - every choice block has exactly one correct option
+// Each run happens in a new temporary folder that contains only the lesson's files
+// (front matter "files") and the step's file blocks, as in the browser.
 // Usage: node tools/check-lessons.mjs   (needs python3 with the lesson packages installed)
 
 import { readFileSync } from "node:fs";
@@ -14,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const { parseLesson } = require(join(root, "js/lesson-parser.js"));
+const { parseLesson, exerciseRun, stepFiles } = require(join(root, "js/lesson-parser.js"));
 
 const catalog = JSON.parse(readFileSync(join(root, "lessons/catalog.json"), "utf8"));
 const jobs = [];
@@ -31,17 +33,24 @@ for (const course of catalog.courses) {
       continue;
     }
     const dir = dirname(file);
+    const lessonFiles = lesson.files.map((f) => join(dir, f));
     lesson.steps.forEach((step, i) => {
       const setup = lesson.setup + step.setup;
       const where = `${entry.id} step ${i + 1}`;
       step.blocks.forEach((b) => {
-        if (b.type === "example") jobs.push({ where: `${where} example`, expect: "runs", dir, setup, code: b.code, mode: "run" });
+        const job = { dir, lessonFiles, setup, mode: "run" };
+        if (b.type === "example") jobs.push({ ...job, where: `${where} example`, expect: "runs", code: b.code, files: stepFiles(step) });
         if (b.type === "choice" && b.options.filter((o) => o.correct).length !== 1)
           problems.push(`${where}: a choice block must have exactly one correct option`);
         if (b.type === "exercise") {
-          if (!b.solution.trim()) problems.push(`${where}: exercise has no solution block`);
-          jobs.push({ where: `${where} solution`, expect: "passes", dir, setup, code: b.solution, tests: b.tests, mode: "check", report: b.report });
-          jobs.push({ where: `${where} starter`, expect: "fails", dir, setup, code: b.starter, tests: b.tests, mode: "check", report: b.report });
+          b.parts.forEach((p) => {
+            if (!p.solution.trim()) problems.push(`${where}: exercise part ${p.file || "(Python code)"} has no solution block`);
+          });
+          const check = { ...job, tests: b.tests, mode: "check", report: b.report };
+          const solution = exerciseRun(step, b, b.parts.map((p) => p.solution));
+          const starter = exerciseRun(step, b, b.parts.map((p) => p.starter));
+          jobs.push({ ...check, where: `${where} solution`, expect: "passes", ...solution });
+          jobs.push({ ...check, where: `${where} starter`, expect: "fails", ...starter });
         }
       });
     });

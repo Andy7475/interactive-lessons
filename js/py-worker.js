@@ -33,7 +33,9 @@ self.onmessage = async (event) => {
       await init(msg);
       self.postMessage({ id: msg.id, ok: true });
     } else if (msg.type === "run") {
-      const proxy = runCell(msg.setup, msg.code, msg.tests || "", msg.mode, !!msg.report);
+      const files = pyodide.toPy(msg.files || {});
+      const proxy = runCell(msg.setup, msg.code, msg.tests || "", msg.mode, !!msg.report, files);
+      files.destroy();
       const result = proxy.toJs({ dict_converter: Object.fromEntries });
       proxy.destroy();
       self.postMessage({ id: msg.id, ok: true, result });

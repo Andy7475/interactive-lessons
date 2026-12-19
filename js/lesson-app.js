@@ -26,11 +26,13 @@
 
   // ---------- Editor ----------
 
-  function createEditor(parent, code, { onChange, onCtrlEnter }) {
+  // lang is a language name from js/languages.js, for example "python" or "turtle".
+  function createEditor(parent, code, { lang = "python", readOnly = false, onChange = () => {}, onCtrlEnter = () => {} }) {
     if (window.CodeMirror) {
       const cm = CodeMirror(parent, {
         value: code,
-        mode: "python",
+        mode: Languages.language(lang).mode,
+        readOnly,
         lineNumbers: true,
         indentUnit: 4,
         tabSize: 4,
@@ -46,7 +48,7 @@
       cm.on("change", () => onChange(cm.getValue()));
       return { get: () => cm.getValue(), set: (v) => cm.setValue(v), refresh: () => cm.refresh() };
     }
-    const ta = h("textarea", { class: "fallback-editor", spellcheck: "false" });
+    const ta = h("textarea", { class: "fallback-editor", spellcheck: "false", readonly: readOnly });
     ta.value = code;
     ta.rows = Math.max(3, code.split("\n").length + 1);
     ta.addEventListener("input", () => onChange(ta.value));
@@ -194,13 +196,53 @@
 
   // ---------- Blocks ----------
 
-  function renderExample(step, block, key) {
+  // Static code, highlighted if the language is known.
+  function renderCode(block) {
+    const code = h("code", {});
+    const { mode } = Languages.language(block.lang);
+    if (mode && window.CodeMirror && CodeMirror.runMode) CodeMirror.runMode(block.code, mode, code);
+    else code.textContent = block.code;
+    return { el: h("pre", { class: "block static-code cm-s-default" }, code) };
+  }
+
+  // An editable file. Every run in the step writes its current text to the working folder.
+  function renderFile(step, block, key, stepFiles) {
+    const wrap = h("div", { class: "block file" });
+    const editorEl = h("div", { class: "editor" });
+    const label = Languages.language(block.lang).label;
+    const resetBtn = block.readonly ? null : h("button", { class: "btn link", onclick: () => editor.set(block.code) }, "Reset file");
+    wrap.append(
+      h(
+        "div",
+        { class: "block-label" },
+        h("span", { class: "file-name" }, block.file),
+        ` · ${label} file${block.readonly ? "" : " · you can edit it"}. Code in this step reads it from the working folder.`
+      ),
+      editorEl,
+      resetBtn ? h("div", { class: "actions" }, resetBtn) : null
+    );
+    const editor = createEditor(editorEl, (!block.readonly && progress.code[key]) || block.code, {
+      lang: block.lang,
+      readOnly: block.readonly,
+      onChange: (v) => {
+        if (block.readonly) return;
+        progress.code[key] = v;
+        saveProgress();
+      },
+    });
+    stepFiles[block.file] = () => editor.get();
+    return { el: wrap, refresh: () => editor.refresh() };
+  }
+
+  const currentFiles = (stepFiles) => Object.fromEntries(Object.entries(stepFiles).map(([name, get]) => [name, get()]));
+
+  function renderExample(step, block, key, stepFiles) {
     const wrap = h("div", { class: "block example" });
     const editorEl = h("div", { class: "editor" });
     const out = h("div", { class: "output", hidden: true });
     const saved = progress.code[key];
     let editor;
-    const run = () => execute(runBtn, out, { setup: setupFor(step), code: editor.get(), mode: "run" });
+    const run = () => execute(runBtn, out, { setup: setupFor(step), code: editor.get(), mode: "run", files: currentFiles(stepFiles) });
     const runBtn = h("button", { class: "btn", onclick: run }, "Run");
     const resetBtn = h("button", { class: "btn link", onclick: () => editor.set(block.code) }, "Reset code");
     wrap.append(h("div", { class: "block-label" }, "Example: edit and run this code"), editorEl, h("div", { class: "actions" }, runBtn, resetBtn), out);
@@ -246,24 +288,28 @@
     return { el: wrap, isDone: () => solved };
   }
 
-  function renderExercise(step, block, key, onPassed, alreadyPassed) {
+  // An exercise has one or more parts. A part is Python code, or a file (part.file is its name).
+  function renderExercise(step, block, key, onPassed, alreadyPassed, stepFiles) {
     const wrap = h("div", { class: "block exercise" });
-    const editorEl = h("div", { class: "editor" });
     const out = h("div", { class: "output", hidden: true });
     const hintsEl = h("div", { class: "hints" });
     const solutionEl = h("div", { class: "solution", hidden: true });
     let fails = 0;
     let hintsShown = 0;
     let solved = alreadyPassed;
-    let editor;
+    const partKey = (p) => (p === 0 ? key : `${key}-${p}`);
+    const editors = [];
+    const texts = () => editors.map((e) => e.get());
+    const setAll = (field) => block.parts.forEach((part, p) => editors[p].set(part[field]));
 
     const hintBtn = h("button", { class: "btn link", hidden: true }, "Show a hint");
     const solBtn = h("button", { class: "btn link", hidden: true }, "Show solution");
+    const hasSolution = block.parts.every((part) => part.solution);
 
     const updateHelpButtons = () => {
       hintBtn.hidden = fails < 1 || hintsShown >= block.hints.length;
       const needed = block.report ? FAILS_BEFORE_SOLUTION_CAPSTONE : FAILS_BEFORE_SOLUTION;
-      solBtn.hidden = !block.solution || fails < needed || !solutionEl.hidden;
+      solBtn.hidden = !hasSolution || fails < needed || !solutionEl.hidden;
     };
 
     hintBtn.addEventListener("click", () => {
@@ -273,22 +319,23 @@
     });
 
     solBtn.addEventListener("click", () => {
-      const pre = h("pre", {}, h("code", {}, block.solution));
-      const useBtn = h("button", { class: "btn link", onclick: () => editor.set(block.solution) }, "Copy the solution into the editor");
-      solutionEl.replaceChildren(h("div", { class: "block-label" }, "Solution"), pre, useBtn);
+      const shown = block.parts.map((part) => [
+        block.parts.length > 1 && part.file ? h("div", { class: "file-name" }, part.file) : null,
+        renderCode({ lang: part.lang, code: part.solution }).el,
+      ]);
+      const useBtn = h("button", { class: "btn link", onclick: () => setAll("solution") }, "Copy the solution into the editor");
+      solutionEl.replaceChildren(h("div", { class: "block-label" }, "Solution"), ...shown.flat(), useBtn);
       solutionEl.hidden = false;
       updateHelpButtons();
     });
 
-    const run = () => execute(runBtn, out, { setup: setupFor(step), code: editor.get(), mode: "run" });
+    const payload = (mode) => {
+      const { code, files } = LessonParser.exerciseRun(step, block, texts(), currentFiles(stepFiles));
+      return { setup: setupFor(step), code, files, tests: block.tests, mode, report: block.report };
+    };
+    const run = () => execute(runBtn, out, payload("run"));
     const check = async () => {
-      const result = await execute(checkBtn, out, {
-        setup: setupFor(step),
-        code: editor.get(),
-        tests: block.tests,
-        mode: "check",
-        report: block.report,
-      });
+      const result = await execute(checkBtn, out, payload("check"));
       if (!result) return;
       const ok = !result.error && result.tests.length > 0 && result.tests.every((t) => t.passed);
       if (ok) {
@@ -307,7 +354,7 @@
 
     const runBtn = h("button", { class: "btn secondary", onclick: run }, "Run");
     const checkBtn = h("button", { class: "btn", onclick: check }, "Check");
-    const resetBtn = h("button", { class: "btn link", onclick: () => editor.set(block.starter) }, "Reset code");
+    const resetBtn = h("button", { class: "btn link", onclick: () => setAll("starter") }, block.parts.some((p) => p.file) ? "Reset" : "Reset code");
 
     // Capstone exercises can show the test code, so the learner can read exactly what each check does.
     const testsEl = h("div", { class: "tests-code", hidden: true });
@@ -318,7 +365,7 @@
             class: "btn link",
             onclick: () => {
               if (!testsEl.childElementCount) {
-                testsEl.append(h("div", { class: "block-label" }, "The checks"), h("pre", {}, h("code", {}, block.tests)));
+                testsEl.append(h("div", { class: "block-label" }, "The checks"), renderCode({ lang: "python", code: block.tests }).el);
               }
               testsEl.hidden = !testsEl.hidden;
               testsBtn.textContent = testsEl.hidden ? "Show the checks" : "Hide the checks";
@@ -328,16 +375,39 @@
         )
       : null;
 
+    const onlyFiles = block.parts.every((p) => p.file);
+    const what = onlyFiles ? (block.parts.length > 1 ? "the files" : "the file") : "the code";
     if (block.report) wrap.classList.add("capstone");
     wrap.append(
       h(
         "div",
         { class: "block-label" },
         block.report
-          ? "Capstone: write the code, then press Check (Ctrl+Enter). Every check is listed with its result."
-          : "Exercise: change the code, then press Check (Ctrl+Enter)"
-      ),
-      editorEl,
+          ? `Capstone: change ${what}, then press Check (Ctrl+Enter). Every check is listed with its result.`
+          : `Exercise: change ${what}, then press Check (Ctrl+Enter)`
+      )
+    );
+    block.parts.forEach((part, p) => {
+      const editorEl = h("div", { class: "editor" });
+      if (part.file) {
+        wrap.append(h("div", { class: "part-label" }, h("span", { class: "file-name" }, part.file), ` · ${Languages.language(part.lang).label} file`));
+      }
+      wrap.append(editorEl);
+      editors.push(
+        createEditor(editorEl, progress.code[partKey(p)] ?? part.starter, {
+          lang: part.lang,
+          onChange: (v) => {
+            progress.code[partKey(p)] = v;
+            saveProgress();
+          },
+          onCtrlEnter: check,
+        })
+      );
+    });
+    if (block.run) {
+      wrap.append(h("div", { class: "part-label" }, "Run and Check run this Python code:"), renderCode({ lang: "python", code: block.run }).el);
+    }
+    wrap.append(
       h("div", { class: "actions" }, checkBtn, runBtn, resetBtn, testsBtn, hintBtn, solBtn),
       out,
       testsEl,
@@ -345,14 +415,7 @@
       solutionEl
     );
     if (alreadyPassed) wrap.classList.add("solved");
-    editor = createEditor(editorEl, progress.code[key] ?? block.starter, {
-      onChange: (v) => {
-        progress.code[key] = v;
-        saveProgress();
-      },
-      onCtrlEnter: check,
-    });
-    return { el: wrap, isDone: () => solved, refresh: () => editor.refresh() };
+    return { el: wrap, isDone: () => solved, refresh: () => editors.forEach((e) => e.refresh()) };
   }
 
   // ---------- Steps ----------
@@ -366,6 +429,8 @@
 
     const gates = [];
     const refreshers = [];
+    // { file name: function that returns the current text } for the editable files of this step.
+    const stepFiles = {};
     const footer = h("div", { class: "step-footer" });
 
     const onGatePassed = () => {
@@ -386,13 +451,17 @@
         return;
       } else if (block.type === "mermaid") {
         r = renderMermaid(block);
+      } else if (block.type === "code") {
+        r = renderCode(block);
+      } else if (block.type === "file") {
+        r = renderFile(step, block, key, stepFiles);
       } else if (block.type === "example") {
-        r = renderExample(step, block, key);
+        r = renderExample(step, block, key, stepFiles);
       } else if (block.type === "choice") {
         r = renderChoice(step, block, key, onGatePassed, passed);
         gates.push(r);
       } else if (block.type === "exercise") {
-        r = renderExercise(step, block, key, onGatePassed, passed);
+        r = renderExercise(step, block, key, onGatePassed, passed, stepFiles);
         gates.push(r);
       }
       section.append(r.el);
