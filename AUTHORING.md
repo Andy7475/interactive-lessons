@@ -3,7 +3,7 @@
 A lesson is one Markdown file in `lessons/<course>/`. To add a lesson:
 
 1. Write the file, for example `lessons/rdflib/02-looking-up-triples.md`.
-2. Add an entry for it to `lessons/catalog.json`. The `id` is the path without `lessons/` and without `.md`.
+2. Add an entry for it to `lessons/catalog.json`. The `id` is the path without `lessons/` and without `.md`. A new course also needs its own entry in `courses`, with an `id` (the course folder name), a `title` and a `description`. The home page builds its contents list from these entries and links each one to `#<course id>`, so check that the new course appears in the contents list and that its link scrolls to it.
 3. Run `node tools/check-lessons.mjs`. It checks that every solution passes its tests and that every starter code fails them. Each run uses a new temporary folder that contains only the lesson files and the step's file blocks, as in the browser.
 4. Push to `main`. The GitHub Action checks the lessons again and publishes the site.
 
