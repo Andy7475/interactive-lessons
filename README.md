@@ -9,6 +9,7 @@ Progress and your code are saved in the browser's local storage. They are not se
 - **rdflib: RDF graphs in Python.** Load, query, change and iterate through RDF graphs and OWL ontologies.
 - **gchq-data-quality: measuring data quality.** Measure pandas DataFrames with rules for the six data quality dimensions, load rules from YAML files, and manage regular expressions in one file.
 - **Python imports, paths and pytest.** What Python does when it imports a module, the working folder, relative imports, project layout, and how pytest finds your code.
+- **R2RML and SHACL: from tables to checked RDF.** Map relational tables to RDF with R2RML, check the RDF with SHACL shapes, and read validation reports. The mapping and shapes files are edited in boxes with syntax highlighting.
 - **Unicode, character encodings and text in many languages.** Bits, bytes and code points, UTF-8 and UTF-16, decoding errors and mojibake, the `unicodedata` module, emoji and grapheme clusters, and regular expressions for any language.
 
 ## How it works
@@ -17,7 +18,8 @@ Progress and your code are saved in the browser's local storage. They are not se
 |---|---|
 | Lesson list | `index.html`, `lessons/catalog.json` |
 | Lesson page | `lesson.html`, `js/lesson-app.js` |
-| Lesson file parser | `js/lesson-parser.js` |
+| Lesson file parser | `js/lesson-parser.js` (tests: `node --test tools/test-parser.mjs`) |
+| Languages for highlighting | `js/languages.js` |
 | Python worker (Pyodide) | `js/python-runner.js`, `js/py-worker.js` |
 | Code that runs learner code and tests | `py/harness.py` |
 | Lesson checker | `tools/check-lessons.mjs` |
@@ -42,7 +44,11 @@ To check all lessons with local Python:
 ```bash
 pip install -r requirements.txt
 node tools/check-lessons.mjs
+node --test tools/test-parser.mjs
+python -m pytest tools/tests
 ```
+
+`tools/tests` tests helper code that lessons load, such as the R2RML processor in `lessons/r2rml-shacl/r2rml.py`.
 
 ## Publishing
 

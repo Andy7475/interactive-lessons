@@ -29,9 +29,6 @@ def make_members():
         "date": [datetime(2023, 1, 1), datetime(2023, 2, 1), datetime(2023, 3, 1), datetime(2021, 1, 1), datetime(2023, 5, 1)],
     })
 
-import os, tempfile
-os.chdir(tempfile.mkdtemp())
-
 def write(path, text):
     with open(path, "w") as f:
         f.write(text)
@@ -52,15 +49,12 @@ from gchq_data_quality import (
     ValuesAreUnique, ValuesAreComplete, ValuesMatchList, ValuesMatchRegex,
 )
 
-import os, tempfile
-os.chdir(tempfile.mkdtemp())
-
 def write(path, text):
     with open(path, "w") as f:
         f.write(text)
 ```
 
-The two `os` lines make Python work in a new empty folder. `write` saves text to a file in that folder. This lesson uses it to create YAML files.
+`write` saves text to a file in the working folder. One step of this lesson uses it to create several YAML files from Python.
 
 A `DataQualityConfig` holds a list of rules and information about the measurement. `config.execute(df)` runs every rule and returns a `DataQualityReport`.
 
@@ -183,8 +177,9 @@ In the file:
 - `function` gives the rule class in snake case: `values_match_regex` is `ValuesMatchRegex`.
 - The other keys are the parameters of that class.
 
-```python example
-RULES = r"""
+The box below is the file `rules.yaml`. You can edit it. When you run code in this step, the page saves the current text of the box as `rules.yaml` in Python's working folder, so `from_yaml` reads your version.
+
+```yaml file=rules.yaml
 dataset_name: Members
 rules:
   - field: id
@@ -192,16 +187,16 @@ rules:
   - field: name
     function: values_are_complete
     na_values: Missing
-"""
-write("rules.yaml", RULES)
+```
 
+```python example
 config = DataQualityConfig.from_yaml("rules.yaml")
 print(config.dataset_name, len(config))
 print(config.rules[1])
 print(config.execute(df).to_dataframe()[["field", "pass_rate"]])
 ```
 
-The YAML is in a Python raw string, `r"""..."""`. In a raw string, Python keeps every backslash. Lesson 6 explains why this matters for regular expressions.
+Try a change: remove the line `na_values: Missing` and run the code again.
 
 ---
 
@@ -212,8 +207,7 @@ Add two rules to the file:
 - `values_match_regex` on `email`, with the pattern `'^[^@\s]+@[^@\s]+\.[a-z]{2,}$'` (keep the single quotes)
 - `values_match_list` on `category`, with the valid values A, B, C and D
 
-```python exercise
-RULES = r"""
+```yaml exercise file=rules.yaml
 dataset_name: Members
 rules:
   - field: id
@@ -221,8 +215,9 @@ rules:
   - field: name
     function: values_are_complete
     na_values: Missing
-"""
-write("rules.yaml", RULES)
+```
+
+```python run
 config = DataQualityConfig.from_yaml("rules.yaml")
 print(config.execute(df).to_dataframe()[["field", "data_quality_dimension", "pass_rate"]])
 ```
@@ -259,8 +254,7 @@ Copy the shape of the existing rules. Each rule starts with `  - field: ...` and
 A list can be written as `valid_values: [A, B, C, D]`.
 ```
 
-```python solution
-RULES = r"""
+```yaml solution
 dataset_name: Members
 rules:
   - field: id
@@ -274,10 +268,6 @@ rules:
   - field: category
     function: values_match_list
     valid_values: [A, B, C, D]
-"""
-write("rules.yaml", RULES)
-config = DataQualityConfig.from_yaml("rules.yaml")
-print(config.execute(df).to_dataframe()[["field", "data_quality_dimension", "pass_rate"]])
 ```
 
 ---
@@ -318,14 +308,14 @@ What pass rate does the rule give for `["yes", "no", "yes"]`?
 
 Fix the YAML so that `valid_values` holds the text `"yes"` and `"no"`.
 
-```python exercise
-RULES = r"""
+```yaml exercise file=consent.yaml
 rules:
   - field: consent
     function: values_match_list
     valid_values: [yes, no]
-"""
-write("consent.yaml", RULES)
+```
+
+```python run
 config = DataQualityConfig.from_yaml("consent.yaml")
 print(config.rules[0].valid_values)
 
@@ -350,19 +340,11 @@ def test_rate():
 Quotes make YAML load a value as text.
 ```
 
-```python solution
-RULES = r"""
+```yaml solution
 rules:
   - field: consent
     function: values_match_list
     valid_values: ['yes', 'no']
-"""
-write("consent.yaml", RULES)
-config = DataQualityConfig.from_yaml("consent.yaml")
-print(config.rules[0].valid_values)
-
-consent = pd.DataFrame({"consent": ["yes", "no", "unknown", "yes"]})
-print(config.execute(consent).results[0].pass_rate)
 ```
 
 ---
@@ -395,15 +377,18 @@ for mistake, text in mistakes.items():
         print(mistake, "->", type(e).__name__ + ":", e.errors()[0]["msg"][:60])
 ```
 
-The fourth mistake loads with no error. The rule has `na_value` instead of `na_values`, so the package ignores the key and `"Missing"` counts as present:
+This example creates the files with `write`, because the code makes three files in a loop.
 
-```python example
-write("typo.yaml", r"""
+The fourth mistake loads with no error. This file has `na_value` instead of `na_values`, so the package ignores the key and `"Missing"` counts as present:
+
+```yaml file=typo.yaml
 rules:
   - field: name
     function: values_are_complete
     na_value: Missing
-""")
+```
+
+```python example
 rule = DataQualityConfig.from_yaml("typo.yaml").rules[0]
 print("na_values is", rule.na_values)
 print("pass rate:", rule.evaluate(df).pass_rate)
@@ -446,10 +431,21 @@ In YAML, a value cannot start with a backtick unless it is in quotes. Put expres
 
 `from_yaml` also accepts a list of files, for example one file of date rules and one of name rules. The package joins the rules from all files.
 
-```python example
-write("a.yaml", "dataset_name: First\nrules:\n  - field: id\n    function: values_are_unique\n")
-write("b.yaml", "dataset_name: Second\nrules:\n  - field: name\n    function: values_are_complete\n")
+```yaml file=a.yaml
+dataset_name: First
+rules:
+  - field: id
+    function: values_are_unique
+```
 
+```yaml file=b.yaml
+dataset_name: Second
+rules:
+  - field: name
+    function: values_are_complete
+```
+
+```python example
 config = DataQualityConfig.from_yaml(["a.yaml", "b.yaml"])
 print(config.dataset_name, len(config))
 ```
@@ -512,8 +508,7 @@ Fix and complete the file. The report must have these 4 results, in this order:
 
 Every result must have `dataset_name` `"Members"`.
 
-```python exercise
-RULES = r"""
+```yaml exercise file=members.yaml
 dataset_name: Members
 lifecycle_stage: 01 ingest
 rules:
@@ -529,8 +524,9 @@ rules:
     expression:
       if: '`age` < 18'
       then: '`category` == "D"'
-"""
-write("members.yaml", RULES)
+```
+
+```python run
 report = DataQualityConfig.from_yaml("members.yaml").execute(df)
 print(report.to_dataframe()[["dataset_name", "field", "data_quality_dimension", "pass_rate"]])
 ```
@@ -568,8 +564,7 @@ One key in the first rule is misspelled, and the file has no rule for `date`.
 The date rule is `function: values_match_static_time_bounds` with `start_date: '2023-01-01'`.
 ```
 
-```python solution
-RULES = r"""
+```yaml solution
 dataset_name: Members
 lifecycle_stage: 01 ingest
 rules:
@@ -588,10 +583,6 @@ rules:
   - field: date
     function: values_match_static_time_bounds
     start_date: '2023-01-01'
-"""
-write("members.yaml", RULES)
-report = DataQualityConfig.from_yaml("members.yaml").execute(df)
-print(report.to_dataframe()[["dataset_name", "field", "data_quality_dimension", "pass_rate"]])
 ```
 
 ---

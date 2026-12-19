@@ -147,6 +147,38 @@
           "description": "Write eight functions that read, repair, compare, shorten and validate names in many languages. 22 checks cover all five lessons."
         }
       ]
+    },
+    {
+      "id": "r2rml-shacl",
+      "title": "R2RML and SHACL: from tables to checked RDF",
+      "description": "Turn relational tables into RDF with R2RML mappings, then check the RDF with SHACL shapes and read the validation reports.",
+      "lessons": [
+        {
+          "id": "r2rml-shacl/01-tables-to-triples",
+          "title": "1. Tables to triples with R2RML",
+          "description": "Triples maps, logical tables, subject maps, rr:class, predicate-object maps, column, template and constant, NULL values and percent-encoding."
+        },
+        {
+          "id": "r2rml-shacl/02-datatypes-joins-views",
+          "title": "2. Datatypes, joins and SQL views",
+          "description": "Natural datatypes, rr:datatype and rr:language, IRIs from columns, joins with rr:parentTriplesMap, links within one table, SQL queries as logical tables, and link tables."
+        },
+        {
+          "id": "r2rml-shacl/03-shacl-shapes-and-reports",
+          "title": "3. SHACL shapes and validation reports",
+          "description": "Why OWL does not report missing data, node shapes and targets, property shapes, counts, datatypes and classes, reading the report, subclasses, other targets and severity."
+        },
+        {
+          "id": "r2rml-shacl/04-more-shacl",
+          "title": "4. More SHACL, and checking R2RML output",
+          "description": "Patterns, lists of values, ranges, comparing two properties, sh:node, sh:or, closed shapes, paths, SPARQL constraints, and validating the output of a mapping."
+        },
+        {
+          "id": "r2rml-shacl/05-capstone",
+          "title": "5. Capstone: map and check a web shop",
+          "description": "Write an R2RML mapping and SHACL shapes for a web shop database. 12 checks cover all four lessons."
+        }
+      ]
     }
   ]
 }

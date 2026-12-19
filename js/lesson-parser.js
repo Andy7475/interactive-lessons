@@ -91,50 +91,108 @@
     return { type: "choice", options };
   }
 
-  function buildSteps(tokenSteps, lessonSetup) {
+  // Reads a code block's info string, for example "turtle exercise file=shapes.ttl".
+  // Returns { lang, role, attrs }. A word with "=" is an attribute. A known role (see ROLES) is the role.
+  // Any other word is a flag, stored as attrs[word] = true.
+  function parseInfo(info) {
+    const words = info.split(/\s+/).filter(Boolean);
+    const lang = (words.shift() || "").toLowerCase();
+    let role = "";
+    const attrs = {};
+    for (const w of words) {
+      const eq = w.indexOf("=");
+      if (eq > 0) attrs[w.slice(0, eq)] = w.slice(eq + 1);
+      else if (!role && ROLES.has(w)) role = w;
+      else attrs[w] = true;
+    }
+    return { lang, role, attrs };
+  }
+
+  const ROLES = new Set(["example", "exercise", "tests", "solution", "setup", "run"]);
+  const FLAGS = new Set(["report", "readonly"]);
+
+  function checkFileName(name, where) {
+    if (!name || name === true) throw new Error(`${where}: file= needs a file name, for example file=mapping.ttl.`);
+    if (name.startsWith("/") || name.split("/").includes("..")) {
+      throw new Error(`${where}: the file name ${name} must be a relative path inside the working folder.`);
+    }
+    return name;
+  }
+
+  function buildSteps(tokenSteps) {
     return tokenSteps.map((tokens, index) => {
+      const where = `Step ${index + 1}`;
       const blocks = [];
       let exercise = null;
       let stepSetup = "";
+      const fileNames = new Set();
+      const addFileName = (name) => {
+        if (fileNames.has(name)) throw new Error(`${where}: two blocks in this step use file=${name}.`);
+        fileNames.add(name);
+      };
       for (const t of tokens) {
         if (t.kind === "md") {
           blocks.push({ type: "md", text: t.text });
           continue;
         }
-        const info = t.info.split(/\s+/);
-        const lang = info[0];
-        const role = info[1] || "";
+        const { lang, role, attrs } = parseInfo(t.info);
+        const unknown = Object.keys(attrs).filter((k) => attrs[k] === true && !FLAGS.has(k));
+        if (lang === "python" && unknown.length) throw new Error(`${where}: unknown word "${unknown[0]}" in \`\`\`${t.info}.`);
+        const file = attrs.file !== undefined ? checkFileName(attrs.file, where) : null;
+
         if (lang === "mermaid") {
           blocks.push({ type: "mermaid", code: t.text });
         } else if (lang === "choice") {
           blocks.push(parseChoice(t.text));
         } else if (lang === "hint") {
-          if (!exercise) throw new Error(`Step ${index + 1}: a hint block must come after an exercise block.`);
+          if (!exercise) throw new Error(`${where}: a hint block must come after an exercise block.`);
           exercise.hints.push(t.text.trim());
-        } else if (lang === "python" && role === "example") {
-          blocks.push({ type: "example", code: t.text });
-        } else if (lang === "python" && role === "exercise") {
-          exercise = { type: "exercise", starter: t.text, tests: "", solution: "", hints: [], report: false };
-          blocks.push(exercise);
-        } else if (lang === "python" && role === "tests") {
-          if (!exercise) throw new Error(`Step ${index + 1}: a tests block must come after an exercise block.`);
+        } else if (role === "exercise") {
+          if (lang !== "python" && !file) {
+            throw new Error(`${where}: a ${lang} exercise needs a file name, for example \`\`\`${lang} exercise file=data.${lang}.`);
+          }
+          // Exercise blocks that follow each other, before the tests block, are parts of one exercise.
+          if (!exercise || exercise.tests) {
+            exercise = { type: "exercise", parts: [], run: "", tests: "", hints: [], report: false };
+            blocks.push(exercise);
+          }
+          if (!file && exercise.parts.some((p) => !p.file)) throw new Error(`${where}: an exercise can have only one Python part without file=.`);
+          if (file) addFileName(file);
+          exercise.parts.push({ lang, file, starter: t.text, solution: "" });
+        } else if (role === "tests") {
+          if (!exercise) throw new Error(`${where}: a tests block must come after an exercise block.`);
           exercise.tests = t.text;
           // "python tests report" runs every test and lists each result. Used for capstone exercises.
-          exercise.report = info.includes("report");
-        } else if (lang === "python" && role === "solution") {
-          if (!exercise) throw new Error(`Step ${index + 1}: a solution block must come after an exercise block.`);
-          exercise.solution = t.text;
+          exercise.report = !!attrs.report;
+        } else if (role === "run") {
+          if (!exercise) throw new Error(`${where}: a run block must come after an exercise block.`);
+          exercise.run = t.text;
+        } else if (role === "solution") {
+          if (!exercise) throw new Error(`${where}: a solution block must come after an exercise block.`);
+          const part =
+            exercise.parts.length === 1 && !file
+              ? exercise.parts[0]
+              : exercise.parts.find((p) => (p.file || null) === file);
+          if (!part) throw new Error(`${where}: the solution block ${t.info} does not match a part of the exercise.`);
+          part.solution = t.text;
+        } else if (lang === "python" && role === "example") {
+          blocks.push({ type: "example", code: t.text });
         } else if (lang === "python" && role === "setup") {
           stepSetup += t.text + "\n";
+        } else if (file) {
+          // An editable file. Its text is written to the working folder before each run in this step.
+          addFileName(file);
+          blocks.push({ type: "file", lang, file, code: t.text, readonly: !!attrs.readonly });
         } else {
-          // Any other code block is shown as static code.
-          blocks.push({ type: "md", text: "```" + t.info + "\n" + t.text + "\n```" });
+          // Any other code block is shown as static code, highlighted if the language is known.
+          blocks.push({ type: "code", lang, code: t.text });
         }
       }
       for (const b of blocks) {
-        if (b.type === "exercise" && !b.tests.trim()) {
-          throw new Error(`Step ${index + 1}: an exercise has no tests block.`);
-        }
+        if (b.type !== "exercise") continue;
+        if (!b.tests.trim()) throw new Error(`${where}: an exercise has no tests block.`);
+        const hasCode = b.parts.some((p) => !p.file);
+        if (hasCode && b.run) throw new Error(`${where}: an exercise with a Python part cannot also have a run block.`);
       }
       return {
         index,
@@ -143,6 +201,31 @@
         gated: blocks.some((b) => b.type === "choice" || b.type === "exercise"),
       };
     });
+  }
+
+  // Builds what one run of an exercise sends to Python.
+  //   step:      the step that contains the exercise
+  //   exercise:  the exercise block
+  //   partTexts: the current text of each part, in order
+  //   fileTexts: { name: text } for the file blocks of the step (their default text if not given)
+  // Returns { code, files }. Files of the exercise replace file blocks with the same name.
+  function exerciseRun(step, exercise, partTexts, fileTexts = {}) {
+    const files = stepFiles(step, fileTexts);
+    let code = exercise.run;
+    exercise.parts.forEach((p, i) => {
+      if (p.file) files[p.file] = partTexts[i];
+      else code = partTexts[i];
+    });
+    return { code, files };
+  }
+
+  // The file blocks of a step as { name: text }.
+  function stepFiles(step, fileTexts = {}) {
+    const files = {};
+    for (const b of step.blocks) {
+      if (b.type === "file") files[b.file] = fileTexts[b.file] ?? b.code;
+    }
+    return files;
   }
 
   function parseLesson(text) {
@@ -166,11 +249,11 @@
       packages: splitList(meta.packages),
       files: splitList(meta.files),
       setup: lessonSetup,
-      steps: buildSteps(tokenSteps, lessonSetup),
+      steps: buildSteps(tokenSteps),
     };
   }
 
-  const api = { parseLesson };
+  const api = { parseLesson, parseInfo, exerciseRun, stepFiles };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LessonParser = api;
 })(typeof self !== "undefined" ? self : this);

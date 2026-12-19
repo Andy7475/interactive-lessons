@@ -1,6 +1,6 @@
 # Runs learner code and the hidden tests for one exercise.
 # Used by js/py-worker.js in the browser and by tools/check-lessons.mjs.
-import sys, io, traceback, linecache
+import sys, io, os, traceback, linecache
 
 def _register(name, source):
     linecache.cache[name] = (len(source), None, source.splitlines(True), name)
@@ -16,8 +16,48 @@ def _format_user_error(exc, filename):
     lines.extend(tb.format_exception_only())
     return "".join(lines).rstrip()
 
-def run_cell(setup, code, tests, mode, report=False):
+class _StepFiles:
+    """Writes the files of a step to the working folder for one run, then puts back what was there before.
+
+    So a file from one step is not left behind for a later step.
+    """
+
+    def __init__(self, files):
+        self.files = dict(files or {})
+        self.saved = {}
+
+    def __enter__(self):
+        for name, text in self.files.items():
+            path = os.path.abspath(name)
+            self.saved[path] = open(path, "rb").read() if os.path.isfile(path) else None
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+        return self
+
+    def __exit__(self, *exc):
+        for path, data in self.saved.items():
+            try:
+                if data is None:
+                    os.remove(path)
+                else:
+                    with open(path, "wb") as f:
+                        f.write(data)
+            except OSError:
+                pass
+        return False
+
+
+def run_cell(setup, code, tests, mode, report=False, files=None):
     # report=True runs every test, for capstone exercises. Otherwise the run stops at the first failing test.
+    # files is {name: text}: the editable files of the step, written to the working folder during the run.
+    if hasattr(files, "to_py"):
+        files = files.to_py()
+    with _StepFiles(files):
+        return _run_cell(setup, code, tests, mode, report)
+
+
+def _run_cell(setup, code, tests, mode, report):
     out = io.StringIO()
     ns = {"__name__": "__main__"}
     result = {"stdout": "", "error": None, "tests": []}

@@ -109,3 +109,13 @@ main { max-width: 760px; margin: 0 auto; padding: 1em 1em 40vh; }
 }
 .diagram { text-align: center; }
 .diagram pre.mermaid { background: transparent; }
+.static-code { margin: 1em 0; }
+.file-name { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; color: var(--fg); }
+.part-label { font-size: 0.8em; color: var(--muted); margin: 0.6em 0 0.3em; }
+.file .editor .CodeMirror { border-left: 3px solid var(--accent); }
+.cm-s-default .cm-atom { color: #2f5fd0; }
+@media (prefers-color-scheme: dark) {
+  .cm-s-default .cm-atom, .cm-s-default .cm-variable-3, .cm-s-default .cm-type { color: #89ddff; }
+  .cm-s-default .cm-meta, .cm-s-default .cm-qualifier { color: #ffcb6b; }
+  .cm-s-default .cm-tag { color: #f07178; }
+}

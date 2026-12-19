@@ -63,9 +63,10 @@ class PythonRunner {
     });
   }
 
-  async run({ setup, code, tests, mode, report }) {
+  // files is { name: text }: the editable files of the step, written to the working folder for this run.
+  async run({ setup, code, tests, mode, report, files }) {
     await this.ready;
-    return this.send({ type: "run", setup, code, tests, mode, report: !!report }, this.timeLimitMs);
+    return this.send({ type: "run", setup, code, tests, mode, report: !!report, files: files || {} }, this.timeLimitMs);
   }
 }
 

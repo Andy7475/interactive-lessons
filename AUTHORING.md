@@ -4,7 +4,7 @@ A lesson is one Markdown file in `lessons/<course>/`. To add a lesson:
 
 1. Write the file, for example `lessons/rdflib/02-looking-up-triples.md`.
 2. Add an entry for it to `lessons/catalog.json`. The `id` is the path without `lessons/` and without `.md`.
-3. Run `node tools/check-lessons.mjs`. It checks that every solution passes its tests and that every starter code fails them.
+3. Run `node tools/check-lessons.mjs`. It checks that every solution passes its tests and that every starter code fails them. Each run uses a new temporary folder that contains only the lesson files and the step's file blocks, as in the browser.
 4. Push to `main`. The GitHub Action checks the lessons again and publishes the site.
 
 ## File structure
@@ -80,7 +80,82 @@ The learner can edit and run it. It does not need an answer.
 
 ### Static code
 
-A code block with any other info string, for example ```` ```python ````, is shown as code that cannot be run.
+A code block with any other info string, for example ```` ```python ```` or ```` ```turtle ````, is shown as code that cannot be run. It is highlighted if its language is in `js/languages.js`: `python`, `turtle` (or `ttl`), `sparql` (or `rq`), `sql` and `yaml` (or `yml`).
+
+### Editable file
+
+````markdown
+```turtle file=mapping.ttl
+@prefix ex: <http://example.com/ns#> .
+...
+```
+````
+
+A code block with `file=<name>` is a file that the learner can edit, with syntax highlighting. Before each run in the same step (an example, an exercise's Run or Check), the page writes the current text of the box to the working folder with that name. After the run, the file is removed again, or the earlier version is put back, so a file from one step is not left for a later step. Use this for data and configuration that the lesson is about (Turtle, SQL, YAML), instead of Python strings.
+
+- Add `readonly` to show a file that the learner must not change: ```` ```turtle file=shapes.ttl readonly ````.
+- The name is a relative path. Two blocks in one step cannot use the same name.
+- A file block can have the same name as a lesson file from the front matter. In that step, the block replaces the lesson file.
+
+### File exercise
+
+An exercise can ask the learner to change a file instead of Python code:
+
+````markdown
+```turtle exercise file=shapes.ttl
+(starter text of the file)
+```
+
+```python run
+conforms, report, text = validate(Graph().parse("data.ttl"), shacl_graph=Graph().parse("shapes.ttl"))
+print(text)
+```
+
+```python tests
+def test_results():
+    "the report has one result"
+    ...
+```
+
+```turtle solution
+(solution text of the file)
+```
+````
+
+- `run` is the Python code that **Run** and **Check** execute after writing the files. The page shows it under the editor. It is optional, and not allowed when the exercise has a Python part.
+- The tests read the file, for example by calling the same functions as `run`.
+- The other file blocks of the step are also written, so an exercise can use a data file from the same step.
+
+Exercise blocks that follow each other before the `tests` block are parts of **one** exercise. Each part has its own editor. A part is a file (`file=`) or Python code (no `file=`, at most one). Give one `solution` block for each part, with the same `file=`:
+
+````markdown
+```turtle exercise file=mapping.ttl
+...
+```
+
+```turtle exercise file=shapes.ttl
+...
+```
+
+```python tests report
+...
+```
+
+```turtle solution file=mapping.ttl
+...
+```
+
+```turtle solution file=shapes.ttl
+...
+```
+````
+
+**Reset**, **Show solution** and **Copy the solution into the editor** work on all parts together.
+
+### Adding a language
+
+1. Copy the CodeMirror 5 mode file into `vendor/codemirror/` (same version as `codemirror.js`) and load it in `lesson.html`.
+2. Add an entry to `js/languages.js`: the word used after ```` ``` ```` in lesson files, the CodeMirror mode and a label.
 
 ### Multiple choice
 
