@@ -5,7 +5,7 @@
 """
 import logging
 
-from rdflib import BNode, Graph, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import RDF, SH, XSD
 
@@ -16,9 +16,11 @@ EX = Namespace("http://example.com/ns#")
 EMP = Namespace("http://example.com/emp/")
 DEPT = Namespace("http://example.com/dept/")
 PROJ = Namespace("http://example.com/project/")
+CUSTOMER = Namespace("http://example.com/customer/")
+ORDER = Namespace("http://example.com/order/")
 
 _names = Graph()
-for _p, _n in [("ex", EX), ("emp", EMP), ("dept", DEPT), ("project", PROJ), ("sh", SH), ("xsd", XSD), ("rdf", RDF)]:
+for _p, _n in [("ex", EX), ("emp", EMP), ("dept", DEPT), ("project", PROJ), ("customer", CUSTOMER), ("order", ORDER), ("sh", SH), ("xsd", XSD), ("rdf", RDF)]:
     _names.bind(_p, _n)
 
 
@@ -30,7 +32,7 @@ def short(term, graph=None):
     """
     if term is None:
         return "-"
-    if isinstance(term, URIRef):
+    if isinstance(term, (URIRef, Literal)):
         return term.n3(_names.namespace_manager)
     if isinstance(term, BNode) and graph is not None:
         inverse = graph.value(term, SH.inversePath)

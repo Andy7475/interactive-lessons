@@ -413,27 +413,16 @@ def materialize(mapping="mapping.ttl", database="db.sql", base=DEFAULT_BASE):
         raise MappingError("The mapping has no triples maps. A triples map has an rr:logicalTable.")
     maps = {n: _TriplesMap(mg, n) for n in nodes}
 
-    out = Dataset(default_union=True)
-    used_graphs = False
-    # Use the prefixes of the mapping file, except the R2RML ones.
-    for prefix, ns in mg.namespaces():
-        if str(ns) != str(RR):
-            out.bind(prefix, ns, replace=True)
+    quads = []  # (s, p, o, graph IRI or None for the default graph)
 
     def emit(s, p, o, graphs):
-        nonlocal used_graphs
         if s is None or p is None or o is None:
             return
         if not graphs:
-            out.add((s, p, o))
+            quads.append((s, p, o, None))
         for gt in graphs:
-            if gt is None:
-                continue
-            if gt == RR.defaultGraph:
-                out.add((s, p, o))
-            else:
-                used_graphs = True
-                out.graph(gt).add((s, p, o))
+            if gt is not None:
+                quads.append((s, p, o, None if gt == RR.defaultGraph else gt))
 
     for tm in sorted(maps.values(), key=lambda m: str(m.node)):
         names, rows = _rows(con, tm.sql, tm.label)
@@ -483,14 +472,19 @@ def materialize(mapping="mapping.ttl", database="db.sql", base=DEFAULT_BASE):
                     for pm in preds:
                         emit(s, pm.generate(crow, base), o, graphs)
 
-    if used_graphs:
-        return out
-    g = Graph()
-    for prefix, ns in out.namespaces():
-        g.bind(prefix, ns, replace=True)
-    for t in out.triples((None, None, None)):
-        g.add(t)
-    return g
+    # A Graph, or a Dataset if any triple is in a named graph.
+    named = any(q[3] is not None for q in quads)
+    out = Dataset() if named else Graph()
+    # Use the prefixes of the mapping file, except the R2RML ones.
+    for prefix, ns in mg.namespaces():
+        if str(ns) != str(RR):
+            out.bind(prefix, ns, replace=True)
+    for s_, p_, o_, g_ in quads:
+        if named:
+            (out.graph(g_) if g_ is not None else out.default_graph).add((s_, p_, o_))
+        else:
+            out.add((s_, p_, o_))
+    return out
 
 
 def show(graph):

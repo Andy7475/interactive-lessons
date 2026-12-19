@@ -167,6 +167,16 @@
           "id": "r2rml-shacl/03-shacl-shapes-and-reports",
           "title": "3. SHACL shapes and validation reports",
           "description": "Why OWL does not report missing data, node shapes and targets, property shapes, counts, datatypes and classes, reading the report, subclasses, other targets and severity."
+        },
+        {
+          "id": "r2rml-shacl/04-more-shacl",
+          "title": "4. More SHACL, and checking R2RML output",
+          "description": "Patterns, lists of values, ranges, comparing two properties, sh:node, sh:or, closed shapes, paths, SPARQL constraints, and validating the output of a mapping."
+        },
+        {
+          "id": "r2rml-shacl/05-capstone",
+          "title": "5. Capstone: map and check a web shop",
+          "description": "Write an R2RML mapping and SHACL shapes for a web shop database. 12 checks cover all four lessons."
         }
       ]
     }
