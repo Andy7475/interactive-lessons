@@ -157,6 +157,16 @@
           "id": "r2rml-shacl/01-tables-to-triples",
           "title": "1. Tables to triples with R2RML",
           "description": "Triples maps, logical tables, subject maps, rr:class, predicate-object maps, column, template and constant, NULL values and percent-encoding."
+        },
+        {
+          "id": "r2rml-shacl/02-datatypes-joins-views",
+          "title": "2. Datatypes, joins and SQL views",
+          "description": "Natural datatypes, rr:datatype and rr:language, IRIs from columns, joins with rr:parentTriplesMap, links within one table, SQL queries as logical tables, and link tables."
+        },
+        {
+          "id": "r2rml-shacl/03-shacl-shapes-and-reports",
+          "title": "3. SHACL shapes and validation reports",
+          "description": "Why OWL does not report missing data, node shapes and targets, property shapes, counts, datatypes and classes, reading the report, subclasses, other targets and severity."
         }
       ]
     }

@@ -17,6 +17,7 @@ test("parseInfo reads the language, the role, attributes and flags", () => {
   });
   assert.deepEqual(parseInfo("python tests report"), { lang: "python", role: "tests", attrs: { report: true } });
   assert.deepEqual(parseInfo("sql file=db.sql"), { lang: "sql", role: "", attrs: { file: "db.sql" } });
+  assert.deepEqual(parseInfo("turtle file=shapes.ttl readonly"), { lang: "turtle", role: "", attrs: { file: "shapes.ttl", readonly: true } });
 });
 
 test("a Python exercise has one part with no file", () => {
@@ -101,5 +102,5 @@ test("mistakes in a lesson file give clear errors", () => {
     () => parseLesson(lesson(fence("turtle exercise file=a.ttl", "x"), fence("python tests", "def test_a(): pass"), fence("turtle solution file=b.ttl", "y"))),
     /does not match/
   );
-  assert.throws(() => parseLesson(lesson(fence("python exampel", "x"))), /unknown role/);
+  assert.throws(() => parseLesson(lesson(fence("python exampel", "x"))), /unknown word/);
 });

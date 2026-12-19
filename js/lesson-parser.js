@@ -92,7 +92,8 @@
   }
 
   // Reads a code block's info string, for example "turtle exercise file=shapes.ttl".
-  // Returns { lang, role, attrs }. A word with "=" is an attribute; a word without "=" after the role is a flag.
+  // Returns { lang, role, attrs }. A word with "=" is an attribute. A known role (see ROLES) is the role.
+  // Any other word is a flag, stored as attrs[word] = true.
   function parseInfo(info) {
     const words = info.split(/\s+/).filter(Boolean);
     const lang = (words.shift() || "").toLowerCase();
@@ -101,13 +102,14 @@
     for (const w of words) {
       const eq = w.indexOf("=");
       if (eq > 0) attrs[w.slice(0, eq)] = w.slice(eq + 1);
-      else if (!role) role = w;
+      else if (!role && ROLES.has(w)) role = w;
       else attrs[w] = true;
     }
     return { lang, role, attrs };
   }
 
-  const ROLES = new Set(["", "example", "exercise", "tests", "solution", "setup", "run"]);
+  const ROLES = new Set(["example", "exercise", "tests", "solution", "setup", "run"]);
+  const FLAGS = new Set(["report", "readonly"]);
 
   function checkFileName(name, where) {
     if (!name || name === true) throw new Error(`${where}: file= needs a file name, for example file=mapping.ttl.`);
@@ -134,7 +136,8 @@
           continue;
         }
         const { lang, role, attrs } = parseInfo(t.info);
-        if (lang === "python" && !ROLES.has(role)) throw new Error(`${where}: unknown role "${role}" in \`\`\`${t.info}.`);
+        const unknown = Object.keys(attrs).filter((k) => attrs[k] === true && !FLAGS.has(k));
+        if (lang === "python" && unknown.length) throw new Error(`${where}: unknown word "${unknown[0]}" in \`\`\`${t.info}.`);
         const file = attrs.file !== undefined ? checkFileName(attrs.file, where) : null;
 
         if (lang === "mermaid") {

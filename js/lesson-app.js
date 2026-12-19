@@ -324,7 +324,7 @@
         renderCode({ lang: part.lang, code: part.solution }).el,
       ]);
       const useBtn = h("button", { class: "btn link", onclick: () => setAll("solution") }, "Copy the solution into the editor");
-      solutionEl.replaceChildren(h("div", { class: "block-label" }, "Solution"), ...shown.flat(), useBtn);
+      solutionEl.replaceChildren(h("div", { class: "block-label" }, "Solution"), ...shown.flat().filter(Boolean), useBtn);
       solutionEl.hidden = false;
       updateHelpButtons();
     });

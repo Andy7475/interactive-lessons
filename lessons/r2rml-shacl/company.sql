@@ -42,5 +42,6 @@ CREATE TABLE assignment (
 );
 INSERT INTO assignment VALUES
     (1, 'P-1', 'lead'),
+    (1, 'P-2', 'analyst'),
     (3, 'P-1', 'analyst'),
     (2, 'P-2', 'lead');
