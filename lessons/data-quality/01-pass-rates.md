@@ -5,6 +5,7 @@ packages: numpy, pandas, pydantic, pyyaml, wheels/gchq_data_quality-1.2.2-py3-no
 ---
 
 ```python setup
+from tables import print_table
 import warnings
 warnings.simplefilter("always", UserWarning)
 warnings.formatwarning = lambda message, category, *args, **kwargs: f"{category.__name__}: {message}\n"
@@ -58,8 +59,10 @@ df = make_members()
 
 The three `warnings` lines make each warning from the package print as one short line, every time it occurs.
 
+`print_table(df)` prints a DataFrame as a table. It is a helper from this site, not part of pandas. These lessons use it in place of `print(df)` so that the columns line up on the page.
+
 ```python example
-print(df)
+print_table(df)
 ```
 
 ---

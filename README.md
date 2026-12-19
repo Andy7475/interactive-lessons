@@ -19,6 +19,7 @@ Progress and your code are saved in the browser's local storage. They are not se
 | Lesson list | `index.html`, `lessons/catalog.json` |
 | Lesson page | `lesson.html`, `js/lesson-app.js` |
 | Lesson file parser | `js/lesson-parser.js` (tests: `node --test tools/test-parser.mjs`) |
+| Tables in output | `py/tables.py` prints Markdown tables; `js/output-tables.js` shows them as HTML tables (tests: `node --test tools/test-output-tables.mjs`) |
 | Languages for highlighting | `js/languages.js` |
 | Python worker (Pyodide) | `js/python-runner.js`, `js/py-worker.js` |
 | Code that runs learner code and tests | `py/harness.py` |
@@ -44,7 +45,7 @@ To check all lessons with local Python:
 ```bash
 pip install -r requirements.txt
 node tools/check-lessons.mjs
-node --test tools/test-parser.mjs
+node --test tools/test-parser.mjs tools/test-output-tables.mjs
 python -m pytest tools/tests
 ```
 

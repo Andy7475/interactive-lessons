@@ -5,6 +5,7 @@ packages: numpy, pandas, pydantic, pyyaml, wheels/gchq_data_quality-1.2.2-py3-no
 ---
 
 ```python setup
+from tables import print_table
 import warnings
 warnings.simplefilter("always", UserWarning)
 warnings.formatwarning = lambda message, category, *args, **kwargs: f"{category.__name__}: {message}\n"
@@ -68,7 +69,7 @@ for day, batch in batches.items():
     tables.append(config.execute(batch).to_dataframe(measurement_time_format="%Y-%m-%d"))
 
 history_from_reports = pd.concat(tables, ignore_index=True)
-print(history_from_reports[["measurement_time", "field", "data_quality_dimension", "records_evaluated", "records_passed", "pass_rate"]])
+print_table(history_from_reports[["measurement_time", "field", "data_quality_dimension", "records_evaluated", "records_passed", "pass_rate"]])
 ```
 
 On 2025-03-05 both pass rates fall to 0.5. The batch has each order twice.

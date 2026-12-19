@@ -95,7 +95,7 @@
   function renderOutput(outEl, result, mode, report) {
     outEl.replaceChildren();
     outEl.hidden = false;
-    if (result.stdout) outEl.append(h("pre", { class: "stdout" }, result.stdout));
+    if (result.stdout) renderStdout(outEl, result.stdout);
     if (result.error) outEl.append(h("pre", { class: "error" }, result.error));
     if (mode === "check" && !result.error && report) {
       renderReport(outEl, result.tests);
@@ -117,6 +117,29 @@
     }
     if (mode === "run" && !result.stdout && !result.error) {
       outEl.append(h("div", { class: "muted" }, "The code ran and printed nothing."));
+    }
+  }
+
+  // Printed text goes in a <pre>. Markdown tables in it (see py/tables.py) become HTML tables.
+  function renderStdout(outEl, stdout) {
+    for (const part of OutputTables.splitOutput(stdout)) {
+      if (part.type === "text") {
+        outEl.append(h("pre", { class: "stdout" }, part.text));
+        continue;
+      }
+      const cell = (tag, text, i) => h(tag, part.align[i] ? { style: `text-align: ${part.align[i]}` } : {}, text);
+      outEl.append(
+        h(
+          "div",
+          { class: "table-wrap" },
+          h(
+            "table",
+            { class: "out-table" },
+            h("thead", {}, h("tr", {}, ...part.header.map((t, i) => cell("th", t, i)))),
+            h("tbody", {}, ...part.rows.map((r) => h("tr", {}, ...r.map((t, i) => cell("td", t, i)))))
+          )
+        )
+      );
     }
   }
 

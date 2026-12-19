@@ -5,6 +5,7 @@ packages: numpy, pandas, pydantic, pyyaml, wheels/gchq_data_quality-1.2.2-py3-no
 ---
 
 ```python setup
+from tables import print_table
 import warnings
 warnings.simplefilter("always", UserWarning)
 warnings.formatwarning = lambda message, category, *args, **kwargs: f"{category.__name__}: {message}\n"
@@ -72,7 +73,7 @@ config = DataQualityConfig(
 )
 report = config.execute(df)
 print(len(config), "rules,", len(report), "results")
-print(report.to_dataframe()[["dataset_name", "field", "data_quality_dimension", "pass_rate", "records_evaluated", "records_failed_ids"]])
+print_table(report.to_dataframe()[["dataset_name", "field", "data_quality_dimension", "pass_rate", "records_evaluated", "records_failed_ids"]])
 ```
 
 ---
@@ -119,7 +120,7 @@ config = DataQualityConfig(
 )
 report = config.execute(df)
 table = report.to_dataframe(decimals=2, measurement_time_format="%Y-%m-%d %H:%M", records_failed_ids_shift=2)
-print(table[["measurement_time", "field", "pass_rate", "records_failed_ids"]])
+print_table(table[["measurement_time", "field", "pass_rate", "records_failed_ids"]])
 print(table.columns.tolist())
 ```
 
@@ -193,7 +194,7 @@ rules:
 config = DataQualityConfig.from_yaml("rules.yaml")
 print(config.dataset_name, len(config))
 print(config.rules[1])
-print(config.execute(df).to_dataframe()[["field", "pass_rate"]])
+print_table(config.execute(df).to_dataframe()[["field", "pass_rate"]])
 ```
 
 Try a change: remove the line `na_values: Missing` and run the code again.
@@ -219,7 +220,7 @@ rules:
 
 ```python run
 config = DataQualityConfig.from_yaml("rules.yaml")
-print(config.execute(df).to_dataframe()[["field", "data_quality_dimension", "pass_rate"]])
+print_table(config.execute(df).to_dataframe()[["field", "data_quality_dimension", "pass_rate"]])
 ```
 
 ```python tests
@@ -528,7 +529,7 @@ rules:
 
 ```python run
 report = DataQualityConfig.from_yaml("members.yaml").execute(df)
-print(report.to_dataframe()[["dataset_name", "field", "data_quality_dimension", "pass_rate"]])
+print_table(report.to_dataframe()[["dataset_name", "field", "data_quality_dimension", "pass_rate"]])
 ```
 
 ```python tests

@@ -7,6 +7,7 @@ Each job runs in a new temporary folder that contains only the lesson files, as 
 import json, os, shutil, signal, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(here, "..", "py"))  # tables.py, as in the browser
 ns = {}
 exec(open(os.path.join(here, "..", "py", "harness.py")).read(), ns)
 run_cell = ns["run_cell"]

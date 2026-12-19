@@ -68,6 +68,11 @@ main { max-width: 760px; margin: 0 auto; padding: 1em 1em 40vh; }
 .btn.small { font-size: 0.85em; }
 
 .output pre { margin: 0.5em 0 0; white-space: pre-wrap; }
+.output pre.stdout { white-space: pre; overflow-x: auto; }
+.output .table-wrap { margin: 0.5em 0 0; overflow-x: auto; }
+.out-table { border-collapse: collapse; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+.out-table th, .out-table td { border: 1px solid #d0d7de; padding: 0.2em 0.6em; text-align: left; white-space: nowrap; }
+.out-table th { background: #f3f4f6; }
 .output pre.error { background: var(--bad-bg); color: var(--bad); }
 .feedback { margin-top: 0.5em; padding: 0.5em 0.8em; border-radius: 6px; }
 .feedback.ok { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
