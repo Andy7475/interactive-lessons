@@ -16,11 +16,6 @@ from gchq_data_quality import (
     DataQualityConfig, DataQualityReport,
     ValuesAreUnique, ValuesAreComplete, ValuesMatchRegex,
 )
-os.chdir(tempfile.mkdtemp())
-
-def write(path, text):
-    with open(path, "w") as f:
-        f.write(text)
 
 def make_deliveries():
     return pd.DataFrame({
@@ -35,15 +30,13 @@ def make_deliveries():
         "consent": ["yes", "no", "yes", "no", "yes", "yes", "no", "maybe"],
     })
 
-def build_report(rules_text, patterns_text):
-    write("patterns.yaml", patterns_text)
-    write("deliveries.yaml", rules_text)
+def build_report():
     config = DataQualityConfig.from_yaml("deliveries.yaml", regex_yaml_path="patterns.yaml")
     return config.execute(make_deliveries())
 
-def show_report(rules_text, patterns_text):
+def show_report():
     try:
-        report = build_report(rules_text, patterns_text)
+        report = build_report()
     except Exception as e:
         print("The files could not be loaded or run.")
         print(type(e).__name__ + ":", e)
@@ -58,8 +51,8 @@ deliveries = make_deliveries()
 
 A courier company sends you a table of deliveries every day. Your team wants to measure its quality each day with the same rules. Your task is to write three things:
 
-1. `PATTERNS`: the text of a patterns file with two named regular expressions.
-2. `RULES`: the text of a rules file with ten rules.
+1. `patterns.yaml`: a patterns file with two named regular expressions.
+2. `deliveries.yaml`: a rules file with ten rules.
 3. `field_pass_rates(report)`: a function that combines the results of a report into one pass rate for each field.
 
 The task uses ideas from all seven lessons: pass rates and `na_values` (lesson 1), lists, ranges and patterns (lesson 2), expressions with if/then (lesson 3), time windows (lesson 4), YAML files (lesson 5), patterns files (lesson 6) and combined pass rates (lesson 7).
@@ -67,8 +60,8 @@ The task uses ideas from all seven lessons: pass rates and `na_values` (lesson 1
 ```mermaid
 flowchart LR
     data[(deliveries table)] --> run[DataQualityConfig.execute]
-    rules[RULES text<br/>deliveries.yaml] --> load[from_yaml]
-    patterns[PATTERNS text<br/>patterns.yaml] --> load
+    rules[deliveries.yaml] --> load[from_yaml]
+    patterns[patterns.yaml] --> load
     load --> run
     run --> report[DataQualityReport]
     report --> combine["field_pass_rates(report)"]
@@ -107,22 +100,17 @@ from gchq_data_quality import (
     DataQualityConfig, DataQualityReport,
     ValuesAreUnique, ValuesAreComplete, ValuesMatchRegex,
 )
-os.chdir(tempfile.mkdtemp())
 
-def write(path, text):
-    with open(path, "w") as f:
-        f.write(text)
-
-def build_report(rules_text, patterns_text):
-    write("patterns.yaml", patterns_text)
-    write("deliveries.yaml", rules_text)
+def build_report():
     config = DataQualityConfig.from_yaml("deliveries.yaml", regex_yaml_path="patterns.yaml")
     return config.execute(make_deliveries())
 ```
 
 `make_deliveries()` returns the table from the previous step, and `deliveries` holds one copy of it. The setup hides the package's warnings, so that the output shows only the report.
 
-`show_report(RULES, PATTERNS)` calls `build_report`. It prints the report table, or the error if the files cannot be loaded.
+`build_report()` loads the two files that you edit, `deliveries.yaml` and `patterns.yaml`, and runs the rules. `show_report()` calls `build_report`. It prints the report table, or the error if the files cannot be loaded.
+
+The exercise has three editors: the two YAML files and the Python code. When you press Run or Check, the page saves both YAML files first.
 
 The capstone is one exercise. When you press **Check**, the page runs all the checks and lists each one with ✓ or ✗. Each failed check says what it found and what it expected. **Show the checks** shows the test code. Work on one failed check at a time, in any order.
 
@@ -158,14 +146,13 @@ Write the files so that the report has exactly these 10 results, with these pass
 
 Then finish `field_pass_rates(report)`. It returns a dictionary from each field in the report to the sum of `records_passed` divided by the sum of `records_evaluated` for that field.
 
-```python exercise
-PATTERNS = r"""
+```yaml exercise file=patterns.yaml
 ORDER_ID: "^ORD-\d{4}"
 EMAIL: |
   ^[^@\s]+@[^@\s]+\.[a-z]{2,}$
-"""
+```
 
-RULES = r"""
+```yaml exercise file=deliveries.yaml
 dataset_name: Deliveries
 rules:
   - field: order_id
@@ -180,16 +167,16 @@ rules:
   - field: consent
     function: values_match_list
     valid_values: [yes, no]
-"""
+```
 
-
+```python exercise
 def field_pass_rates(report):
     """Return {field: combined pass rate} for a DataQualityReport."""
     table = report.to_dataframe()
     return table.groupby("field")["pass_rate"].mean().to_dict()
 
 
-report = show_report(RULES, PATTERNS)
+report = show_report()
 if report is not None:
     print(field_pass_rates(report))
 ```
@@ -199,10 +186,10 @@ from fractions import Fraction
 
 def _patterns():
     try:
-        loaded = yaml.safe_load(PATTERNS)
+        loaded = yaml.safe_load(open("patterns.yaml").read())
     except yaml.YAMLError as e:
-        raise AssertionError(f"PATTERNS is not valid YAML:\n{e}")
-    assert isinstance(loaded, dict), f"PATTERNS must load as a dictionary of name: pattern. It loads as {type(loaded).__name__}."
+        raise AssertionError(f"patterns.yaml is not valid YAML:\n{e}")
+    assert isinstance(loaded, dict), f"patterns.yaml must load as a dictionary of name: pattern. It loads as {type(loaded).__name__}."
     return loaded
 
 _cache = {}
@@ -211,7 +198,7 @@ def _load():
     # Load the files once for all checks. Keep the error, if there is one.
     if "report" not in _cache:
         try:
-            _cache["report"] = build_report(RULES, PATTERNS)
+            _cache["report"] = build_report()
         except Exception as e:
             _cache["report"] = None
             _cache["error"] = f"{type(e).__name__}: {e}"
@@ -237,9 +224,9 @@ def _expect(field, dimension, passed, evaluated, advice):
     )
 
 def test_patterns_yaml():
-    "PATTERNS is valid YAML with the names ORDER_ID and EMAIL"
+    "patterns.yaml is valid YAML with the names ORDER_ID and EMAIL"
     names = sorted(_patterns())
-    assert names == ["EMAIL", "ORDER_ID"], f"The names in PATTERNS are {names}. Expected ['EMAIL', 'ORDER_ID'] (case matters)."
+    assert names == ["EMAIL", "ORDER_ID"], f"The names in patterns.yaml are {names}. Expected ['EMAIL', 'ORDER_ID'] (case matters)."
 
 def test_patterns_exact():
     "each pattern compiles, ends with $ and has no newline character"
@@ -280,7 +267,7 @@ def test_3_order_pattern():
     "3. order_id matches ORDER_ID: 5/7"
     _expect("order_id", "Validity", 5, 7,
             "ORD-12 and ORD-00071 must fail, and UNKNOWN must be skipped. 0/8 means the name was not replaced: "
-            "the value of regex_pattern must equal a name in PATTERNS exactly, including case. "
+            "the value of regex_pattern must equal a name in patterns.yaml exactly, including case. "
             "6/7 means the pattern has no $ at the end. 5/8 means UNKNOWN was not skipped.")
 
 def test_4_email():
@@ -353,7 +340,7 @@ Start with the first failed check in the list. The message under it names the ru
 ```
 
 ```hint
-In `PATTERNS`, use single quotes: `ORDER_ID: '^ORD-\d{4}$'`. For `EMAIL`, use single quotes too, or `|-` instead of `|`. In `RULES`, `regex_pattern` must be `ORDER_ID`, in capitals.
+In `patterns.yaml`, use single quotes: `ORDER_ID: '^ORD-\d{4}$'`. For `EMAIL`, use single quotes too, or `|-` instead of `|`. In `deliveries.yaml`, `regex_pattern` must be `ORDER_ID`, in capitals.
 ```
 
 ```hint
@@ -364,13 +351,12 @@ The function names are `values_are_unique`, `values_match_list`, `values_match_n
 In `field_pass_rates`, group by `field` and sum the columns `records_passed` and `records_evaluated`, then divide one sum by the other.
 ```
 
-```python solution
-PATTERNS = r"""
+```yaml solution file=patterns.yaml
 ORDER_ID: '^ORD-\d{4}$'
 EMAIL: '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'
-"""
+```
 
-RULES = r"""
+```yaml solution file=deliveries.yaml
 dataset_name: Deliveries
 rules:
   - field: order_id
@@ -410,9 +396,9 @@ rules:
     function: values_match_static_time_bounds
     start_date: '2024-01-01'
     end_date: '2024-12-31 23:59:59.999999'
-"""
+```
 
-
+```python solution
 def field_pass_rates(report):
     """Return {field: combined pass rate} for a DataQualityReport."""
     table = report.to_dataframe()
@@ -420,7 +406,7 @@ def field_pass_rates(report):
     return (totals["records_passed"] / totals["records_evaluated"]).to_dict()
 
 
-report = show_report(RULES, PATTERNS)
+report = show_report()
 if report is not None:
     print(field_pass_rates(report))
 ```

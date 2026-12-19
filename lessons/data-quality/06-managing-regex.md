@@ -14,7 +14,6 @@ pd.set_option("display.width", 200)
 pd.set_option("display.max_colwidth", 70)
 import yaml
 from gchq_data_quality import DataQualityConfig, ValuesMatchRegex
-os.chdir(tempfile.mkdtemp())
 
 def write(path, text):
     with open(path, "w") as f:
@@ -54,7 +53,6 @@ pd.set_option("display.width", 200)
 pd.set_option("display.max_colwidth", 70)
 import yaml
 from gchq_data_quality import DataQualityConfig, ValuesMatchRegex
-os.chdir(tempfile.mkdtemp())
 
 def write(path, text):
     with open(path, "w") as f:
@@ -80,22 +78,30 @@ rules:
 """
 ```
 
-An email pattern can appear in 20 rules across 5 rules files. If the pattern changes, you must change 20 lines. Instead, you can keep each pattern once, in a separate YAML file, under a name:
+`RULES` holds the text of a rules file. The exercises later in this lesson use it. In this step, the same rules are in the box `rules.yaml`.
 
-```yaml
+An email pattern can appear in 20 rules across 5 rules files. If the pattern changes, you must change 20 lines. Instead, you can keep each pattern once, in a separate YAML file, under a name. This is the file `patterns.yaml`:
+
+```yaml file=patterns.yaml
 EMAIL_REGEX: '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'
 PHONE_REGEX: '^\d{5} \d{6}$'
 ```
 
-In the rules file, `regex_pattern` holds the name. `from_yaml(..., regex_yaml_path=...)` replaces each name with its pattern.
+In the rules file, `regex_pattern` holds the name:
+
+```yaml file=rules.yaml
+rules:
+  - field: email
+    function: values_match_regex
+    regex_pattern: EMAIL_REGEX
+  - field: phone
+    function: values_match_regex
+    regex_pattern: PHONE_REGEX
+```
+
+`from_yaml(..., regex_yaml_path=...)` replaces each name with its pattern. When you run code in this step, the page saves both boxes as files.
 
 ```python example
-write("rules.yaml", RULES)
-write("patterns.yaml", r"""
-EMAIL_REGEX: '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'
-PHONE_REGEX: '^\d{5} \d{6}$'
-""")
-
 without = DataQualityConfig.from_yaml("rules.yaml")
 print("without the patterns file:", without.rules[0].regex_pattern)
 
@@ -127,12 +133,24 @@ A rule has `regex_pattern: '^EMAIL_REGEX$'`. The patterns file has the key `EMAI
 
 A name that is not in the patterns file stays as it is, with no error and no warning. The rule then uses the name as a regular expression.
 
-```python example
-write("rules.yaml", RULES)
-write("patterns.yaml", r"""
+The rules file is the same as in the first step. In this patterns file, the second name is `PHONE`:
+
+```yaml file=patterns.yaml
 EMAIL_REGEX: '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'
 PHONE: '^\d{5} \d{6}$'
-""")
+```
+
+```yaml file=rules.yaml readonly
+rules:
+  - field: email
+    function: values_match_regex
+    regex_pattern: EMAIL_REGEX
+  - field: phone
+    function: values_match_regex
+    regex_pattern: PHONE_REGEX
+```
+
+```python example
 config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
 for rule in config.rules:
     print(rule.field, repr(rule.regex_pattern))
@@ -235,7 +253,7 @@ Regular expressions use characters that also mean something in YAML: `\`, `'`, `
 
 The package documentation recommends single quotes. Use them unless the pattern has many `'` characters.
 
-In a Python raw string (`r"""..."""`), Python does not change backslashes, so the YAML file gets the text exactly as you see it.
+The YAML boxes in these lessons save the text exactly as you see it. When YAML is in a Python string instead, use a raw string (`r"""..."""`), so that Python does not change the backslashes.
 
 ---
 
@@ -309,14 +327,15 @@ What pass rate does this rule give for `["john@example.com", "x@y.org"]`?
   : `str.match` allows extra text in the **value** after the match. Every part of the **pattern** must still match.
 ```
 
-```python example
-write("block.yaml", r"""
+```yaml file=block.yaml
 rules:
   - field: email
     function: values_match_regex
     regex_pattern: |
       ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
-""")
+```
+
+```python example
 rule = DataQualityConfig.from_yaml("block.yaml").rules[0]
 print(repr(rule.regex_pattern))
 print(rule.evaluate(pd.DataFrame({"email": ["john@example.com", "x@y.org"]})).pass_rate)
@@ -333,8 +352,7 @@ The rules file uses three names: `EMAIL_REGEX`, `SURNAME_REGEX` and `PHONE_REGEX
 1. Fix `EMAIL_REGEX`, so that `bob@example` is the only email that fails.
 2. Add `SURNAME_REGEX` with the pattern `^[A-Za-z' -]+$` (letters, apostrophe, space and hyphen). Use single quotes.
 
-```python exercise
-RULES_3 = r"""
+```yaml file=rules.yaml readonly
 rules:
   - field: email
     function: values_match_regex
@@ -345,14 +363,15 @@ rules:
   - field: phone
     function: values_match_regex
     regex_pattern: PHONE_REGEX
-"""
-PATTERNS = r"""
+```
+
+```yaml exercise file=patterns.yaml
 EMAIL_REGEX: |
   ^[^@\s]+@[^@\s]+\.[a-z]{2,}$
 PHONE_REGEX: '^\d{5} \d{6}$'
-"""
-write("rules.yaml", RULES_3)
-write("patterns.yaml", PATTERNS)
+```
+
+```python run
 config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
 print(config.execute(contacts).to_dataframe()[["field", "pass_rate", "records_failed_sample"]])
 ```
@@ -369,7 +388,7 @@ def test_email():
 
 def test_surname_pattern():
     "SURNAME_REGEX is in the file"
-    p = yaml.safe_load(PATTERNS)
+    p = yaml.safe_load(open("patterns.yaml").read())
     assert "SURNAME_REGEX" in p, "The patterns file has no key SURNAME_REGEX."
     assert p["SURNAME_REGEX"] == "^[A-Za-z' -]+$", f"SURNAME_REGEX is {p['SURNAME_REGEX']!r}. Expected \"^[A-Za-z' -]+$\"."
 
@@ -387,29 +406,11 @@ For the email pattern, change `|` to `|-`, or put the pattern on one line in sin
 Inside single quotes, write the apostrophe as two apostrophes: `SURNAME_REGEX: '^[A-Za-z'' -]+$'`.
 ```
 
-```python solution
-RULES_3 = r"""
-rules:
-  - field: email
-    function: values_match_regex
-    regex_pattern: EMAIL_REGEX
-  - field: surname
-    function: values_match_regex
-    regex_pattern: SURNAME_REGEX
-  - field: phone
-    function: values_match_regex
-    regex_pattern: PHONE_REGEX
-"""
-PATTERNS = r"""
+```yaml solution
 EMAIL_REGEX: |-
   ^[^@\s]+@[^@\s]+\.[a-z]{2,}$
 SURNAME_REGEX: '^[A-Za-z'' -]+$'
 PHONE_REGEX: '^\d{5} \d{6}$'
-"""
-write("rules.yaml", RULES_3)
-write("patterns.yaml", PATTERNS)
-config = DataQualityConfig.from_yaml("rules.yaml", regex_yaml_path="patterns.yaml")
-print(config.execute(contacts).to_dataframe()[["field", "pass_rate", "records_failed_sample"]])
 ```
 
 ---
@@ -423,7 +424,7 @@ The package checks the patterns file when it loads it:
 
 It does **not** check that a pattern is a valid regular expression. An invalid pattern, such as `'[a-z'`, raises an error only when the rule runs.
 
-The first part of the example loads a patterns file with an integer value. The second part loads an invalid pattern, which raises an error only when the rule runs.
+The first part of the example loads a patterns file with an integer value. The second part loads an invalid pattern, which raises an error only when the rule runs. The example writes the four small files with `write`, because it needs two versions of each file.
 
 ```python example
 write("rules.yaml", "rules:\n  - field: email\n    function: values_match_regex\n    regex_pattern: ZIP\n")
