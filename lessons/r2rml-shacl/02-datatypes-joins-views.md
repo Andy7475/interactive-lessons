@@ -9,7 +9,7 @@ files: r2rml.py, company.sql
 import os, sys
 if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
-from r2rml import materialize, show, show_table, MappingError, DataError
+from r2rml import materialize, show, show_mapping, show_table, MappingError, DataError
 from rdflib import Graph, URIRef, Literal, Namespace
 from rdflib.namespace import RDF, XSD
 
@@ -270,23 +270,39 @@ rr:objectMap [
 ]
 ```
 
-```mermaid
-flowchart LR
-    subgraph child ["child: &lt;#EmployeeMap&gt;, table employee"]
-        E["emp_id = 1<br/>dept_id = 10"]
-    end
-    subgraph parent ["parent: &lt;#DepartmentMap&gt;, table department"]
-        D["dept_id = 10<br/>name = Research"]
-    end
-    E -- "rr:child dept_id = rr:parent dept_id" --> D
-    D -. "subject map of the parent gives the object" .-> O["&lt;http://example.com/dept/Research&gt;"]
-```
-
 - `rr:parentTriplesMap` names the triples map whose subjects are the objects of the new triples.
 - `rr:child` is a column of the logical table of the map that contains the object map.
 - `rr:parent` is a column of the logical table of the parent triples map.
 
 For each pair of rows where the child value equals the parent value, the processor creates one triple. Rows with NULL in a join column give no triple.
+
+`show_mapping` shows both tables of a join. The matching values are green. `first="EmployeeMap"` selects the triples map to show first.
+
+```turtle file=mapping.ttl
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+
+<#DepartmentMap>
+    rr:logicalTable [ rr:tableName "department" ] ;
+    rr:subjectMap [ rr:template "http://example.com/dept/{name}" ] .
+
+<#EmployeeMap>
+    rr:logicalTable [ rr:tableName "employee" ] ;
+    rr:subjectMap [ rr:template "http://example.com/emp/{emp_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ex:department ;
+        rr:objectMap [
+            rr:parentTriplesMap <#DepartmentMap> ;
+            rr:joinCondition [ rr:child "dept_id" ; rr:parent "dept_id" ]
+        ]
+    ] .
+```
+
+```python example
+show_mapping("mapping.ttl", "company.sql", first="EmployeeMap")
+```
+
+Choose each employee. For Ada, the processor finds the `department` row with `dept_id` 10. Its `name` is `Research`, so the object is `<http://example.com/dept/Research>`.
 
 ---
 
@@ -404,7 +420,7 @@ rr:objectMap [
 
 The child row is the employee. The parent row is the manager, whose `emp_id` equals the child's `manager_id`.
 
-Add `ex:reportsTo` to the mapping. Bo and Åsa report to Ada. Ada has no manager.
+The mapping below has `ex:reportsTo`, but its links are wrong. Bo and Åsa report to Ada. Ada has no manager. Press **Run**, then **Next**, to see which rows match. Then fix the join condition.
 
 ```turtle exercise file=mapping.ttl
 @prefix rr: <http://www.w3.org/ns/r2rml#> .
@@ -423,7 +439,7 @@ Add `ex:reportsTo` to the mapping. Bo and Åsa report to Ada. Ada has no manager
 ```
 
 ```python run
-show(materialize("mapping.ttl", "company.sql"))
+show_mapping("mapping.ttl", "company.sql")
 ```
 
 ```python tests

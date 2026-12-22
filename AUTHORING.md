@@ -246,6 +246,25 @@ print_table([{"id": 1, "name": "Ada"}])  # dicts: the keys are the column names
 
 `print_table` prints a Markdown table. The page shows each Markdown table in the output as an HTML table (`js/output-tables.js`). Text printed before and after the table stays as text. Put the import in the lesson's `python setup` block, and say once in the course's first lesson that `print_table` is a helper of this site. A course helper that prints rows, such as `show_table` in `lessons/r2rml-shacl/r2rml.py`, should call `print_table`.
 
+## Interactive pictures
+
+A lesson can show an interactive picture as the output of a code cell. Python prints the data, and a JavaScript function draws it. Add a picture only where it shows something that text or a table does not show.
+
+`show_mapping` in `lessons/r2rml-shacl/r2rml.py` draws an R2RML mapping: the table rows, and the subject, predicate and object that each row gives, with lines from the cells. It reads the mapping file that the learner edits, so the picture changes with the mapping:
+
+```python
+show_mapping("mapping.ttl", "company.sql")
+show_mapping("mapping.ttl", "company.sql", first="EmployeeMap")  # the triples map to show first
+```
+
+To add another kind of picture:
+
+1. Print three lines from Python: ```` ```visual <kind> ````, the data as one line of JSON, and ```` ``` ````.
+2. Write a JavaScript file that calls `OutputVisuals.register("<kind>", draw)`. `draw(data)` returns an HTML element. Add text with text nodes, not `innerHTML`, because the data can contain text that the learner wrote.
+3. Load the file in `lesson.html`, after `js/output-visuals.js`.
+
+When you add a block to a published lesson, put it after the step's existing editors, and do not insert a new step before existing ones. Saved progress and code are stored by step number and block number.
+
 ## Writing style
 
 Use plain words and short sentences. Describe what the code does in literal terms. Do not use metaphors.

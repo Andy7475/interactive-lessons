@@ -23,7 +23,7 @@ jobs:
       - name: Install the Python packages that the lessons use
         run: pip install -r requirements.txt
       - name: Test the lesson file parser
-        run: node --test tools/test-parser.mjs tools/test-output-tables.mjs
+        run: node --test tools/test-parser.mjs tools/test-output-tables.mjs tools/test-output-visuals.mjs
       - name: Test the helper code that lessons load
         run: python -m pytest -q tools/tests
       - name: Check that every solution passes and every starter fails

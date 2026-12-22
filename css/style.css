@@ -127,3 +127,55 @@ main { max-width: 760px; margin: 0 auto; padding: 1em 1em 40vh; }
   .cm-s-default .cm-meta, .cm-s-default .cm-qualifier { color: #ffcb6b; }
   .cm-s-default .cm-tag { color: #f07178; }
 }
+
+/* The picture of an R2RML mapping (js/mapping-view.js). s, p, o: subject, predicate, object. j: join columns. */
+.mv { --s: #2358c4; --s-bg: #e3ebfb; --p: #7a3fb0; --p-bg: #f1e7fa; --o: #a84a00; --o-bg: #fdebd9; --j: #1f7a3d; --j-bg: #dff3e6;
+  border: 1px solid var(--border); border-radius: 8px; padding: 0.8em; margin: 0.5em 0 0; font-size: 14px; }
+@media (prefers-color-scheme: dark) {
+  .mv { --s: #8fb0ff; --s-bg: #22315a; --p: #d0a2f5; --p-bg: #3d2a52; --o: #ffb074; --o-bg: #4d3017; --j: #6fd28f; --j-bg: #1c4029; }
+}
+.mv-tabs { display: flex; flex-wrap: wrap; gap: 0.4em; margin-bottom: 0.7em; }
+.mv-tab { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 0.3em 0.7em; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--fg); cursor: pointer; }
+.mv-tab[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+.mv-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; margin-bottom: 0.7em; }
+.mv-nav .btn:disabled { opacity: 0.35; cursor: default; }
+.mv-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mv-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3em; align-items: start; }
+.mv-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mv-lines path { fill: none; stroke-width: 2; }
+.mv-lines path.mv-s { stroke: var(--s); } .mv-lines path.mv-p { stroke: var(--p); } .mv-lines path.mv-o { stroke: var(--o); }
+.mv-lines circle.mv-s { fill: var(--s); } .mv-lines circle.mv-p { fill: var(--p); } .mv-lines circle.mv-o { fill: var(--o); }
+.mv-caption, .mv-note, .mv-all { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.mv-caption code, .mv-note code { font-size: 12px; color: var(--fg); }
+.mv-join-caption { margin-top: 1.1em; }
+.mv-all { display: block; margin-top: 0.5em; cursor: pointer; }
+.mv-scroll { overflow-x: auto; margin-top: 0.3em; padding-bottom: 8px; }
+.mv table { margin: 0; font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.mv th, .mv td { white-space: nowrap; padding: 0.35em 0.6em; }
+.mv th { background: var(--code-bg); }
+.mv-pick { cursor: pointer; }
+.mv-pick:hover td { background: var(--code-bg); }
+.mv-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mv tr:not(.mv-selected) td { color: var(--muted); }
+.mv .mv-selected td { font-weight: 600; }
+.mv .mv-selected td.mv-j { background: var(--j-bg); color: var(--j); }
+.mv .mv-selected td.mv-p { background: var(--p-bg); color: var(--p); }
+.mv .mv-selected td.mv-o { background: var(--o-bg); color: var(--o); }
+.mv .mv-selected td.mv-s { background: var(--s-bg); color: var(--s); }
+.mv .mv-selected td.mv-j { box-shadow: inset 0 0 0 2px var(--j); }
+.mv-null { color: var(--muted); font-style: italic; font-weight: 400; }
+.mv-right { display: grid; gap: 0.6em; }
+.mv-box { border: 1px solid var(--c); border-radius: 6px; padding: 0.45em 0.7em; background: var(--card); min-width: 0; }
+.mv-box.mv-s { --c: var(--s); --c-bg: var(--s-bg); } .mv-box.mv-p { --c: var(--p); --c-bg: var(--p-bg); } .mv-box.mv-o { --c: var(--o); --c-bg: var(--o-bg); }
+.mv-box.mv-empty { border-style: dashed; }
+.mv-role { font-size: 12px; font-weight: 600; color: var(--c); }
+.mv-term, .mv-rule, .mv-triple { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; line-height: 1.5; }
+.mv-term { font-weight: 600; }
+.mv-term mark { background: var(--c-bg); color: var(--c); border-radius: 3px; padding: 0 2px; }
+.mv-rule { font-size: 12px; color: var(--muted); }
+.mv-triple { margin-top: 0.8em; padding-top: 0.6em; border-top: 1px solid var(--border); }
+.mv-triple .mv-s { color: var(--s); } .mv-triple .mv-p { color: var(--p); } .mv-triple .mv-o { color: var(--o); }
+.mv-caption .mv-j { color: var(--j); font-weight: 600; }
+@media (max-width: 640px) {
+  .mv-body { grid-template-columns: minmax(0, 1fr); gap: 1em; }
+}

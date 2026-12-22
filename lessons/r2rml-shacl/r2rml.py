@@ -20,12 +20,15 @@ Supported:
 
 The database is SQLite, created from a file of SQL statements.
 
-Main function:
+Main functions:
     graph = materialize("mapping.ttl", "db.sql")
+    show_mapping("mapping.ttl", "db.sql")   # an interactive picture of rows and triples
 """
+import json
 import re
 import sqlite3
 from decimal import Decimal
+from typing import NamedTuple
 
 from rdflib import BNode, Dataset, Graph, Literal, URIRef
 from rdflib.namespace import RDF, XSD, Namespace
@@ -306,8 +309,10 @@ class _TriplesMap:
             if not re.fullmatch(r'"[^"]+"|[A-Za-z_][A-Za-z0-9_]*', ident):
                 raise MappingError(f"{where}: rr:tableName {ident!r} is not a table name. To use SQL, write rr:sqlQuery instead.")
             self.sql = f"SELECT * FROM {ident}"
+            self.table_name = ident.strip('"')
         else:
             self.sql = str(query).strip().rstrip(";")
+            self.table_name = None  # the logical table is an SQL query
 
         subject_nodes = list(g.objects(node, RR.subjectMap))
         subject_consts = list(g.objects(node, RR.subject))
@@ -392,54 +397,60 @@ def _check_columns(term_map, names, label):
             )
 
 
-def materialize(mapping="mapping.ttl", database="db.sql", base=DEFAULT_BASE):
-    """Run an R2RML mapping on a database and return the RDF as an rdflib Graph.
+class _Step(NamedTuple):
+    """One attempt to make a triple from one row. A term is None if it could not be made."""
+    tm: _TriplesMap
+    row_no: int
+    s: object
+    p: object = None
+    o: object = None
+    p_map: object = None
+    o_map: object = None        # None for rr:class and for joins
+    order: int = -1             # the position of the predicate-object map. -1 for rr:class
+    graphs: tuple = ()          # graph IRIs. Empty for the default graph
+    parent: object = None       # joins only: the parent triples map
+    parent_row_no: object = None  # joins only: None if no parent row matches
+    joins: tuple = ()           # joins only: (child column, parent column) pairs
 
-    mapping:  the path of an R2RML mapping file in Turtle.
-    database: the path of a file of SQL statements that create the tables.
-    base:     the base IRI for templates that do not make an absolute IRI.
-    """
+
+def _read(mapping, database):
+    """Read a mapping file and the logical table of each triples map in it."""
     mg = Graph().parse(mapping, format="turtle")
     con = connect(database)
     nodes = (set(mg.subjects(RR.logicalTable, None)) | set(mg.subjects(RDF.type, RR.TriplesMap))
              | set(mg.subjects(RR.subjectMap, None)) | set(mg.subjects(RR.subject, None)))
     if not nodes:
         raise MappingError("The mapping has no triples maps. A triples map has an rr:logicalTable.")
-    maps = {n: _TriplesMap(mg, n) for n in nodes}
+    maps = {n: _TriplesMap(mg, n) for n in sorted(nodes, key=str)}
+    tables = {n: _rows(con, tm.sql, tm.label) for n, tm in maps.items()}
+    return mg, maps, tables
 
-    quads = []  # (s, p, o, graph IRI or None for the default graph)
 
-    def emit(s, p, o, graphs):
-        if s is None or p is None or o is None:
-            return
-        if not graphs:
-            quads.append((s, p, o, None))
-        for gt in graphs:
-            if gt is not None:
-                quads.append((s, p, o, None if gt == RR.defaultGraph else gt))
-
-    for tm in sorted(maps.values(), key=lambda m: str(m.node)):
-        names, rows = _rows(con, tm.sql, tm.label)
+def _steps(mg, maps, tables, base):
+    """Apply every triples map to every row, and yield one _Step for each triple, made or not made."""
+    for tm in maps.values():
+        names, rows = tables[tm.node]
         _check_columns(tm.subject, names, tm.label)
-        for preds, objs, refs, gms in tm.poms:
+        for preds, objs, _refs, gms in tm.poms:
             for m in preds + objs + gms:
                 _check_columns(m, names, tm.label)
-        for row in rows:
+        for row_no, row in enumerate(rows):
             s = tm.subject.generate(row, base)
             if s is None:
+                yield _Step(tm, row_no, None)
                 continue
             sgraphs = [m.generate(row, base) for m in tm.subject_graphs]
             for c in tm.classes:
-                emit(s, RDF.type, c, sgraphs)
-            for preds, objs, _refs, gms in tm.poms:
-                graphs = sgraphs + [m.generate(row, base) for m in gms]
+                yield _Step(tm, row_no, s, RDF.type, c, graphs=tuple(sgraphs))
+            for order, (preds, objs, _refs, gms) in enumerate(tm.poms):
+                graphs = tuple(sgraphs + [m.generate(row, base) for m in gms])
                 for pm in preds:
                     p = pm.generate(row, base)
                     for om in objs:
-                        emit(s, p, om.generate(row, base), graphs)
+                        yield _Step(tm, row_no, s, p, om.generate(row, base), pm, om, order, graphs)
 
         # Referencing object maps: join the child rows with the parent rows.
-        for preds, _objs, refs, gms in tm.poms:
+        for order, (preds, _objs, refs, gms) in enumerate(tm.poms):
             for parent_node, joins in refs:
                 if parent_node not in maps:
                     raise MappingError(f"{tm.label} has rr:parentTriplesMap {_name(mg, parent_node)}, which is not a triples map in this file.")
@@ -449,22 +460,48 @@ def materialize(mapping="mapping.ttl", database="db.sql", base=DEFAULT_BASE):
                         f"{tm.label} refers to {parent.label} with rr:parentTriplesMap, but has no rr:joinCondition. "
                         "The two logical tables are different, so a join condition is required."
                     )
-                pnames, prows = _rows(con, parent.sql, parent.label)
+                pnames, prows = tables[parent_node]
+                _check_columns(parent.subject, pnames, parent.label)
                 for child_col, parent_col in joins:
                     if child_col not in names:
                         raise MappingError(f"The rr:child column {child_col!r} is not in the logical table of {tm.label} (the map that contains the join). Its columns are: {', '.join(names)}.")
                     if parent_col not in pnames:
                         raise MappingError(f"The rr:parent column {parent_col!r} is not in the logical table of {parent.label} (the rr:parentTriplesMap). Its columns are: {', '.join(pnames)}.")
-                pairs = zip(rows, rows) if not joins else (
-                    (c, p) for c in rows for p in prows
-                    if all(c[cc] is not None and p[pc] is not None and str(c[cc]) == str(p[pc]) for cc, pc in joins)
-                )
-                for crow, prow in pairs:
+                for row_no, crow in enumerate(rows):
                     s = tm.subject.generate(crow, base)
-                    o = parent.subject.generate(prow, base)
-                    graphs = [m.generate(crow, base) for m in tm.subject_graphs + gms]
+                    if s is None:
+                        continue
+                    graphs = tuple(m.generate(crow, base) for m in tm.subject_graphs + gms)
+                    if joins:
+                        matches = [k for k, prow in enumerate(prows)
+                                   if all(crow[cc] is not None and prow[pc] is not None and str(crow[cc]) == str(prow[pc])
+                                          for cc, pc in joins)]
+                    else:
+                        matches = [row_no]
                     for pm in preds:
-                        emit(s, pm.generate(crow, base), o, graphs)
+                        p = pm.generate(crow, base)
+                        for k in matches or [None]:
+                            o = None if k is None else parent.subject.generate(prows[k], base)
+                            yield _Step(tm, row_no, s, p, o, pm, None, order, graphs, parent, k, tuple(joins))
+
+
+def materialize(mapping="mapping.ttl", database="db.sql", base=DEFAULT_BASE):
+    """Run an R2RML mapping on a database and return the RDF as an rdflib Graph.
+
+    mapping:  the path of an R2RML mapping file in Turtle.
+    database: the path of a file of SQL statements that create the tables.
+    base:     the base IRI for templates that do not make an absolute IRI.
+    """
+    mg, maps, tables = _read(mapping, database)
+    quads = []  # (s, p, o, graph IRI or None for the default graph)
+    for step in _steps(mg, maps, tables, base):
+        if step.s is None or step.p is None or step.o is None:
+            continue
+        if not step.graphs:
+            quads.append((step.s, step.p, step.o, None))
+        for gt in step.graphs:
+            if gt is not None:
+                quads.append((step.s, step.p, step.o, None if gt == RR.defaultGraph else gt))
 
     # A Graph, or a Dataset if any triple is in a named graph.
     named = any(q[3] is not None for q in quads)
@@ -485,3 +522,131 @@ def show(graph):
     """Print a graph as Turtle, with the triples in a fixed order."""
     text = graph.serialize(format="turtle")
     print(text.strip() if text.strip() else "(no triples)")
+
+
+# ---------- The picture of a mapping ----------
+
+def _short(mg, term):
+    """A term from the mapping file, as it is written in Turtle."""
+    if isinstance(term, URIRef):
+        for prefix, ns in mg.namespaces():
+            local = term[len(ns):]
+            if prefix and term.startswith(ns) and re.fullmatch(r"[A-Za-z_][\w-]*", local):
+                return f"{prefix}:{local}"
+        return term.n3()
+    if isinstance(term, Literal) and term.datatype is not None:
+        return Literal(str(term)).n3() + "^^" + _short(mg, term.datatype)
+    return term.n3()
+
+
+def _rule(mg, term_map, short_form):
+    """The text of a term map in the mapping file, for example rr:column "email"."""
+    if isinstance(term_map, _ConstantMap):
+        return f"{short_form} {_short(mg, term_map.constant)}"
+    if term_map.constant is not None:
+        return f"rr:constant {_short(mg, term_map.constant)}"
+    kind = "column" if term_map.column is not None else "template"
+    text = f"rr:{kind} {Literal(str(getattr(term_map, kind))).n3()}"
+    if term_map.datatype is not None:
+        text += f" ; rr:datatype {_short(mg, term_map.datatype)}"
+    if term_map.language is not None:
+        text += f" ; rr:language {Literal(str(term_map.language)).n3()}"
+    default = _TermMap._term_type(term_map, None)
+    if term_map.term_type != default:
+        text += f" ; rr:termType rr:{str(term_map.term_type).split('#')[1]}"
+    return text
+
+
+def _term_view(mg, term, term_map, row, short_form):
+    """Describe one term: its text, the rule in the mapping, and the cells it was made from.
+
+    "pieces" splits the text into parts. A part with "column" came from that cell. Other parts are fixed text.
+    """
+    columns = list(dict.fromkeys(term_map.columns()))
+    view = {"rule": _rule(mg, term_map, short_form), "columns": columns,
+            "nulls": [c for c in columns if row[c] is None], "text": None, "pieces": [], "encoded": []}
+    if term is None:
+        return view
+    if not columns:
+        view["text"] = _short(mg, term)
+        view["pieces"] = [{"text": view["text"]}]
+        return view
+    text = term.n3() if not (isinstance(term, Literal) and term.datatype) else (
+        Literal(str(term)).n3() + "^^" + _short(mg, term.datatype))
+    parts = term_map.parts if term_map.template is not None else [("column", columns[0])]
+    middle = []
+    for kind, part in parts:
+        if kind == "text":
+            middle.append({"text": part})
+            continue
+        raw = _natural_text(row[part])
+        used = _iri_safe(raw) if term_map.template is not None and isinstance(term, URIRef) else raw
+        if used != raw:
+            view["encoded"].append([raw, used])
+        middle.append({"text": used, "column": part})
+    # The text around the parts: < >, quotes, a datatype or language, or the base IRI.
+    joined = "".join(m["text"] for m in middle)
+    before, found, after = text.partition(joined)
+    if joined and found:
+        pieces = [{"text": before}, *middle, {"text": after}]
+    else:  # for example a literal with escaped characters
+        pieces = [{"text": text, "column": columns[0]}]
+    view["text"] = text
+    view["pieces"] = [x for x in pieces if x["text"]]
+    return view
+
+
+def _table_view(tm, table):
+    names, rows = table
+    return {"name": tm.table_name, "columns": names,
+            "rows": [[None if v is None else _natural_text(v) for v in row.values()] for row in rows]}
+
+
+def mapping_view(mapping="mapping.ttl", database="db.sql", base=DEFAULT_BASE):
+    """Return the rows of each logical table and how each triple was made from them, as plain dicts and lists."""
+    mg, maps, tables = _read(mapping, database)
+    views = {n: {"label": tm.label, "table": _table_view(tm, tables[n]), "steps": []} for n, tm in maps.items()}
+    ordered = sorted(_steps(mg, maps, tables, base), key=lambda x: (x.row_no, x.order))  # keeps the order of equal items
+    for step in ordered:
+        tm = step.tm
+        row = tables[tm.node][1][step.row_no]
+        item = {"row": step.row_no, "subject": _term_view(mg, step.s, tm.subject, row, "rr:subject"),
+                "predicate": None, "object": None, "join": None}
+        views[tm.node]["steps"].append(item)
+        if step.s is None:
+            continue
+        if step.p_map is None:  # rr:class
+            item["predicate"] = _term_view(mg, step.p, _ConstantMap(RDF.type), row, "")
+            item["predicate"]["rule"] = "rr:class"
+            item["object"] = _term_view(mg, step.o, _ConstantMap(step.o), row, "rr:class")
+            continue
+        item["predicate"] = _term_view(mg, step.p, step.p_map, row, "rr:predicate")
+        if step.parent is None:
+            item["object"] = _term_view(mg, step.o, step.o_map, row, "rr:object")
+            continue
+        parent, k = step.parent, step.parent_row_no
+        names, prows = tables[parent.node]
+        item["join"] = {"parent": parent.label, "table": _table_view(parent, tables[parent.node]), "row": k,
+                        "on": [{"child": c, "parent": p, "value": None if row[c] is None else _natural_text(row[c])}
+                               for c, p in step.joins]}
+        if k is not None:
+            item["object"] = _term_view(mg, step.o, parent.subject, prows[k], "rr:subject")
+        else:
+            item["object"] = {"rule": _rule(mg, parent.subject, "rr:subject"), "columns": parent.subject.columns(),
+                              "nulls": [], "text": None, "pieces": [], "encoded": []}
+    return {"maps": list(views.values())}
+
+
+def show_mapping(mapping="mapping.ttl", database="db.sql", first=None):
+    """Show an interactive picture of a mapping: the table rows, and the triples made from each row.
+
+    first: the name of the triples map to show first, for example "EmployeeMap".
+
+    It prints the data in a ```visual block, which the lesson page shows as a picture (js/mapping-view.js).
+    """
+    data = mapping_view(mapping, database)
+    if first is not None:
+        data["maps"].sort(key=lambda m: m["label"] != f"<#{first}>")
+    print("```visual mapping")
+    print(json.dumps(data, ensure_ascii=False))
+    print("```")
