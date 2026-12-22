@@ -120,9 +120,17 @@
     }
   }
 
-  // Printed text goes in a <pre>. Markdown tables in it (see py/tables.py) become HTML tables.
+  // Printed pictures (see js/output-visuals.js) are drawn. The rest is text and tables.
   function renderStdout(outEl, stdout) {
-    for (const part of OutputTables.splitOutput(stdout)) {
+    for (const part of OutputVisuals.splitVisuals(stdout)) {
+      if (part.type === "visual") outEl.append(OutputVisuals.draw(part));
+      else renderText(outEl, part.text);
+    }
+  }
+
+  // Printed text goes in a <pre>. Markdown tables in it (see py/tables.py) become HTML tables.
+  function renderText(outEl, text) {
+    for (const part of OutputTables.splitOutput(text)) {
       if (part.type === "text") {
         outEl.append(h("pre", { class: "stdout" }, part.text));
         continue;

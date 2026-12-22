@@ -11,11 +11,11 @@ import sys
 from pathlib import Path
 
 import pytest
-from rdflib import BNode, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lessons" / "r2rml-shacl"))
-from r2rml import DataError, MappingError, materialize  # noqa: E402
+from r2rml import DataError, MappingError, mapping_view, materialize  # noqa: E402
 
 EX = Namespace("http://example.com/ns#")
 E = Namespace("http://example.com/e/")
@@ -173,3 +173,54 @@ def test_blank_node_subjects_are_shared_by_value(run):
 def test_named_graph_gives_a_dataset(run):
     g = run(emp_map('rr:predicate ex:n ; rr:objectMap [ rr:column "name" ] ; rr:graph ex:G'))
     assert len(g.graph(EX.G)) == 3
+
+
+JOIN = ('<#D> rr:logicalTable [ rr:tableName "d" ] ; rr:subjectMap [ rr:template "http://example.com/d/{name}" ] .\n'
+        + emp_map('rr:predicate ex:name ; rr:objectMap [ rr:column "name" ]',
+                  'rr:predicate ex:pay ; rr:objectMap [ rr:column "pay" ]',
+                  'rr:predicate ex:full ; rr:objectMap [ rr:template "{name} \\"{id}\\"" ; rr:termType rr:Literal ]',
+                  'rr:predicate ex:kind ; rr:object ex:Staff',
+                  'rr:predicate ex:in ; rr:objectMap [ rr:parentTriplesMap <#D> ;'
+                  ' rr:joinCondition [ rr:child "d_id" ; rr:parent "id" ] ]'))
+
+
+@pytest.fixture
+def view(run, tmp_path):
+    def _view(mapping):
+        graph = run(mapping)
+        return graph, mapping_view(str(tmp_path / "mapping.ttl"), str(tmp_path / "db.sql"))["maps"]
+
+    return _view
+
+
+def test_view_has_the_same_triples_as_the_graph(view):
+    g, maps = view(JOIN)
+    turtle = HEAD + "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n" + "".join(
+        " ".join(st[k]["text"] for k in ("subject", "predicate", "object")) + " .\n"
+        for m in maps for st in m["steps"]
+        if st["subject"]["text"] and st["predicate"]["text"] and st["object"]["text"])
+    assert set(Graph().parse(data=turtle, format="turtle")) == set(g)
+    for m in maps:
+        for st in m["steps"]:
+            for k in ("subject", "predicate", "object"):
+                assert "".join(p["text"] for p in st[k]["pieces"]) == (st[k]["text"] or "")
+
+
+def test_view_says_which_cells_a_term_uses(view):
+    _, maps = view(JOIN)
+    steps = {(st["row"], st["predicate"]["text"]): st for m in maps if m["label"] == "<#E>" for st in m["steps"]}
+    ada = steps[0, "ex:name"]
+    assert ada["subject"]["pieces"] == [
+        {"text": "<"}, {"text": "http://example.com/e/"}, {"text": "1", "column": "id"}, {"text": ">"}]
+    assert ada["predicate"]["columns"] == [] and ada["object"]["columns"] == ["name"]
+    assert steps[2, "ex:pay"]["object"]["nulls"] == ["pay"] and steps[2, "ex:pay"]["object"]["text"] is None
+    bo = steps[1, "ex:in"]
+    assert bo["join"]["row"] == 1 and bo["join"]["on"] == [{"child": "d_id", "parent": "id", "value": "20"}]
+    assert bo["object"]["encoded"] == [["R&D/Labs 2", "R%26D%2FLabs%202"]]
+    assert steps[2, "ex:in"]["join"]["row"] is None  # department 99 does not exist
+
+
+def test_view_of_a_row_with_no_subject(view):
+    _, maps = view(emp_map(subject='rr:template "http://example.com/x/{hired}"'))
+    [asa] = [st for st in maps[0]["steps"] if st["row"] == 2]
+    assert asa["subject"]["nulls"] == ["hired"] and asa["object"] is None

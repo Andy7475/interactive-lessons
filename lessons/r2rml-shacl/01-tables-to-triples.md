@@ -9,7 +9,7 @@ files: r2rml.py, company.sql
 import os, sys
 if os.getcwd() not in sys.path:
     sys.path.insert(0, os.getcwd())
-from r2rml import materialize, show, show_table, MappingError, DataError
+from r2rml import materialize, show, show_mapping, show_table, MappingError, DataError
 from rdflib import Graph, URIRef, Literal, Namespace
 from rdflib.namespace import RDF, XSD
 
@@ -66,18 +66,19 @@ R2RML is a W3C language for describing how to turn the rows of relational tables
 
 Some R2RML processors are morph-kgc (Python), Ontop and RMLMapper (Java). They cannot run in a web page. This lesson uses a small R2RML processor, `r2rml.py`, which was written for these lessons. The mapping files that you write here are standard R2RML. They also work with the other processors.
 
-In this page the database is SQLite. The file `company.sql` contains the SQL that creates the tables. This lesson uses three functions from `r2rml.py`:
+In this page the database is SQLite. The file `company.sql` contains the SQL that creates the tables. This lesson uses four functions from `r2rml.py`:
 
 | Function | What it does |
 |---|---|
 | `show_table("company.sql", sql)` | Prints the rows that an SQL query returns. |
 | `materialize("mapping.ttl", "company.sql")` | Runs the mapping on the database and returns an rdflib `Graph`. |
 | `show(graph)` | Prints the graph as Turtle. |
+| `show_mapping("mapping.ttl", "company.sql")` | Shows a picture of how each triple is made from a table row. |
 
 Every code cell in this lesson runs this line first:
 
 ```python
-from r2rml import materialize, show, show_table
+from r2rml import materialize, show, show_mapping, show_table
 ```
 
 Run this to see the full `employee` table:
@@ -116,7 +117,26 @@ show(g)
 
 The mapping has one triples map, `<#EmployeeMap>`. For each row of the table `employee`, it creates a subject IRI from `emp_id`, one `rdf:type` triple and one `ex:firstName` triple. Three rows give six triples.
 
-Try a change: replace `ex:firstName` with `ex:givenName` and run the code again.
+Run the next cell to see where each part of a triple comes from. The table is on the left. One triple is on the right. A line connects each cell to the term that uses it. Choose a row, or press **Next** to see each triple in order.
+
+```python example
+show_mapping("mapping.ttl", "company.sql")
+```
+
+Try a change: replace `ex:firstName` with `ex:givenName` in `mapping.ttl` and run both cells again. Then replace `"first_name"` with `"last_name"`.
+
+Someone adds the row `emp_id` = 4, `first_name` = `Kai` to the table. The mapping is the one in the box at the top of this step, before your changes. Compare the new `ex:firstName` triple with Ada's `ex:firstName` triple. Which parts are different?
+
+```choice
+- The subject, the predicate and the object
+  : The predicate is not made from the row. The mapping contains `rr:predicate ex:firstName`, which gives the same predicate for every row.
++ The subject and the object
+  : The subject is made from the cell `emp_id`, and the object from the cell `first_name`. The predicate is written in the mapping, so it is the same for every row.
+- Only the object
+  : The subject template contains `{emp_id}`. The new row has a different `emp_id`, so it has a different subject IRI.
+- Nothing, until you add Kai to the mapping
+  : The mapping has no data about single rows. The processor applies the same mapping to every row, including new rows.
+```
 
 ---
 
@@ -367,10 +387,10 @@ The mapping below makes an IRI `mailto:` from `email`. Before you run it, decide
 ```
 
 ```python example
-show(materialize("mapping.ttl", "company.sql"))
+show_mapping("mapping.ttl", "company.sql")
 ```
 
-The `@` in each email address becomes `%40` in the IRI. A later step in this lesson explains this.
+Choose Bo's row to see which term is missing. The `@` in each email address becomes `%40` in the IRI. A later step in this lesson explains this.
 
 How many triples does this mapping create?
 
@@ -404,6 +424,35 @@ rr:objectMap [ rr:template "{first_name} {last_name}" ; rr:termType rr:Literal ]
 ```
 
 `rr:predicate ex:email` is a short form of `rr:predicateMap [ rr:constant ex:email ]`. In the same way, `rr:object` is a short form of `rr:objectMap [ rr:constant ... ]`.
+
+This mapping has one object map of each kind. The `ex:manager` template makes the IRI of the manager from the column `manager_id`, which contains the manager's `emp_id`.
+
+```turtle file=mapping.ttl
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix ex: <http://example.com/ns#> .
+
+<#EmployeeMap>
+    rr:logicalTable [ rr:tableName "employee" ] ;
+    rr:subjectMap [ rr:template "http://example.com/emp/{emp_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ex:lastName ;
+        rr:objectMap [ rr:column "last_name" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ex:manager ;
+        rr:objectMap [ rr:template "http://example.com/emp/{manager_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ex:memberOf ;
+        rr:objectMap [ rr:constant ex:Staff ]
+    ] .
+```
+
+```python example
+show_mapping("mapping.ttl", "company.sql")
+```
+
+Press **Next** to compare the three objects. The object of `ex:lastName` is one cell. The object of `ex:manager` is fixed text and one cell. The object of `ex:memberOf` uses no cell. Ada has no `ex:manager` triple, because her `manager_id` is NULL.
 
 What does `rr:objectMap [ rr:template "{first_name} {last_name}" ]` give for Ada, with no `rr:termType`?
 
