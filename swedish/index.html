@@ -1210,10 +1210,11 @@ function wireDisclosures(root){
 }
 
 /* ---- grading ----
-   Nothing is revealed automatically when you get it wrong. You see the verdict,
-   then choose: colours first (which words are off, without saying what they should
-   be), have another go, or give up and show the answer. The score is recorded on
-   the first attempt only, so retrying is free.                                  */
+   After a wrong answer the colours are shown straight away (which words are off,
+   without saying what they should be) and the student can go on editing. The
+   colours describe the last check and change only when Check is pressed again.
+   The answer itself is shown only on request. The score is recorded on the first
+   attempt only, so checking again is free.                                      */
 function grade(r, opts){
   opts = opts||{};
   if(current.done) return;
@@ -1227,6 +1228,8 @@ function grade(r, opts){
     session.results.push({ item:it, r:r });
     if(session.lesson) lessonResult(it, r);
   }
+
+  const live = !ok && !opts.reveal && !!current.retry;   // wrong, and can still be edited
 
   const verdict = ok ? 'Rätt.'
     : (r==='near' ? 'Almost — a letter or two off.' : 'Not quite.');
@@ -1244,28 +1247,29 @@ function grade(r, opts){
   if(ok || opts.reveal){
     html += answerBlock;
   } else {
-    if(opts.diff) html += disclosure('diff', 'Show me the colours', diffHtml(opts.diff.user, opts.diff.answer, true), true);
+    const colours = opts.colours || (opts.diff ? diffHtml(opts.diff.user, opts.diff.answer, true) : '');
+    if(colours) html += '<div class="difflabel">Your last check</div>'+colours;
     if(answerBlock) html += disclosure('ans', 'Show me the answer', answerBlock);   // never remembered
   }
   fb.innerHTML = html;
   wireDisclosures(fb);
 
   const btns = [];
-  if(!ok && current.retry){
-    btns.push({ label:'Have another go', kind:'primary', id:'btnRetry', fn:function(){
-      current.done = false;
-      fb.innerHTML=''; fb.className='';
-      current.retry();
-      actions(current.baseButtons);
-    }});
-    btns.push({ label: session.idx+1 < session.items.length ? 'Next' : 'Finish', kind:'', id:'btnNext', fn:advance });
+  const next = nextButton();
+  if(live){
+    current.done = false;            // stays editable; Check grades it again
+    btns.push(...current.baseButtons.filter(x=>x!=='spacer'));
+    next.kind = '';
+    btns.splice(1, 0, next);
   } else {
-    btns.push(nextButton());
+    btns.push(next);
   }
   if(!ok && opts.override !== false){
     btns.push({ label:'I was right', kind:'sm ghost', fn:function(){
       if(current.overridden) return;
       current.overridden = true;
+      current.done = true;
+      $('qBody').querySelectorAll('input,textarea').forEach(e=>{ e.disabled=true; });
       if(!session.preview){
         const s = statOf(deck.deck.id, it.id);
         s.correct++; s.wrong = Math.max(0, s.wrong-1); s.last='correct'; save();
@@ -1275,15 +1279,17 @@ function grade(r, opts){
       fb.className='feedback correct';
       fb.querySelector('.verdict').textContent = 'Marked as correct.';
       toast('Counted as correct');
+      actions([nextButton(), 'spacer']);
+      $('btnNext').focus();
     }});
   }
   btns.push('spacer');
   actions(btns);
-  // in a lesson, Enter after a mistake means another go rather than moving on
-  const nb=(session.lesson && $('btnRetry')) || $('btnNext'); if(nb) nb.focus();
+  if(live) return current.retry();   // back to the text, with the cursor where it was
+  const nb=$('btnNext'); if(nb) nb.focus();
 }
 
-/* Buttons shown before answering — kept so "Have another go" can restore them. */
+/* Buttons shown before answering, kept so they can stay after a wrong answer. */
 function baseActions(btns){ current.baseButtons = btns; actions(btns); }
 
 /* ============================================================
@@ -1387,7 +1393,7 @@ RENDER.translate = function(it){
   btns.push('spacer');
   baseActions(btns);
   current.submit = submit;
-  current.retry = () => { inp.disabled=false; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); };
+  current.retry = () => { inp.disabled=false; inp.focus(); };
 };
 
 /* ---------- 4. cloze — question holds ___, answer is one entry per gap ---------- */
@@ -1416,6 +1422,7 @@ RENDER.cloze = function(it){
 
   const gapEls = [...$('qBody').querySelectorAll('[data-g]')];
   const filled = new Array(gaps.length).fill('');
+  let wrongGap = 0;
 
   if(useBank){
     let active = 0;
@@ -1443,7 +1450,7 @@ RENDER.cloze = function(it){
 
   function submit(){
     if(current.done) return;
-    let worst='correct'; const misses=[];
+    let worst='correct', firstBad=-1; const misses=[], colours=[];
     gaps.forEach((alts,i)=>{
       const val = useBank ? filled[i] : (gapEls[i] ? gapEls[i].value : '');
       const res = checkTyped(val, alts);
@@ -1455,11 +1462,15 @@ RENDER.cloze = function(it){
       if(res.r==='wrong') worst='wrong';
       else if(res.r==='near' && worst==='correct') worst='near';
       if(res.r!=='correct'){
+        if(firstBad<0) firstBad=i;
+        colours.push('<div style="color:var(--dim)">Gap '+(i+1)+'</div>'+diffHtml(val, res.match, true));
         misses.push('Gap '+(i+1)+': '+(tok(val).length ? diffHtml(val, res.match) : '<span style="color:var(--faint)">(blank)</span>')
                   + ' <span style="color:var(--faint)">→</span> <b style="color:var(--good)">'+esc(alts[0])+'</b>');
       }
     });
+    wrongGap = Math.max(0, firstBad);
     grade(worst, {
+      colours: colours.join(''),
       answerHtml: langHtml(gapsFilled(it), lang),
       extra: misses.join('<br>') + examplesHtml(it)
     });
@@ -1469,8 +1480,8 @@ RENDER.cloze = function(it){
   baseActions(btns);
   current.submit = submit;
   current.retry = () => {
-    gapEls.forEach(g=>{ g.disabled=false; g.style.borderBottomColor='var(--accent)'; });
-    if(!useBank && gapEls[0]) gapEls[0].focus();
+    gapEls.forEach(g=>{ g.disabled=false; });   // the underline keeps its colour until the next check
+    if(!useBank && gapEls[wrongGap]) gapEls[wrongGap].focus();
   };
 };
 
@@ -1552,7 +1563,7 @@ RENDER.correct = function(it){
   btns.push('spacer');
   baseActions(btns);
   current.submit = submit;
-  current.retry = () => { inp.disabled=false; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); };
+  current.retry = () => { inp.disabled=false; inp.focus(); };
 };
 
 /* ---------- 7. inflect — the instruction is the question ---------- */
@@ -1577,7 +1588,7 @@ RENDER.inflect = function(it){
   btns.push('spacer');
   baseActions(btns);
   current.submit = submit;
-  current.retry = () => { inp.disabled=false; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); };
+  current.retry = () => { inp.disabled=false; inp.focus(); };
 };
 
 /* ============================================================
