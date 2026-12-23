@@ -6,6 +6,9 @@ This folder is separate from the coding lessons. Those use Markdown files and th
 |---|---|
 | `index.html` | The Swedish Trainer. One file, with no server. |
 | `lesson-template.json` | The starting point for a new lesson. Edit this file to change the template. |
+| `sample-deck.json` | A short lesson with one question of each type, for teachers to download. |
+| `teacher-guide.html` | The guide for teachers. Update it when the trainer changes. |
+| `claude-skill/swedish-deck/SKILL.md` | The Claude skill for teachers. The site workflow makes `swedish-deck-skill.zip` from it. |
 | `decks/*.json` | The published lessons. |
 | `decks/catalog.json` | The list of lessons shown on the page. |
 

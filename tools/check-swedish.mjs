@@ -28,6 +28,7 @@ const check = (file) => {
 };
 
 check("lesson-template.json");
+check("sample-deck.json");
 const catalog = JSON.parse(read("decks/catalog.json")).decks;
 const files = readdirSync(new URL("decks/", dir)).filter(f => f.endsWith(".json") && f !== "catalog.json");
 const ids = new Map();
@@ -44,4 +45,4 @@ for (const f of files) {
 for (const c of catalog) if (!files.includes(c.file)) problems.push(`decks/catalog.json: there is no file ${c.file}`);
 
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-console.log(`${files.length} Swedish deck(s) and the template are valid.`);
+console.log(`${files.length} Swedish deck(s), the template and the sample are valid.`);

@@ -3,3 +3,4 @@ node_modules
 lessons/unicode/names.txt
 __pycache__/
 .pytest_cache/
+swedish/swedish-deck-skill.zip

@@ -1,0 +1,199 @@
+{
+  "deck": {
+    "id": "sample-deck-lesson",
+    "title": "Sample lesson: går and gick",
+    "description": "A short lesson with one of each question type. Use it to see how a lesson is made.",
+    "level": "A2",
+    "tags": [
+      "sample"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Går and gick",
+      "body": "Går is the present of att gå. Gick is the past.\nJag går till jobbet varje dag.\nIgår gick jag hem klockan fem."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "går",
+        "body": "Read these sentences. Compare the verb with the person who does the action.",
+        "examples": [
+          {
+            "sv": "Jag går till jobbet.",
+            "en": "I walk to work."
+          },
+          {
+            "sv": "Hon går hem klockan fem.",
+            "en": "She goes home at five o'clock."
+          },
+          {
+            "sv": "Vi går till affären.",
+            "en": "We walk to the shop."
+          },
+          {
+            "sv": "Går du till skolan?",
+            "en": "Do you walk to school?"
+          }
+        ],
+        "notice": {
+          "question": "What happens to the verb when the person changes?",
+          "answer": "Nothing. Går is the same for jag, hon, vi and du. In a yes/no question the verb comes first."
+        },
+        "practice": [
+          "f1",
+          "t1",
+          "m1"
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "gick",
+        "body": "The same verb, now in the past. Look at the word after gick in the first two sentences.",
+        "examples": [
+          {
+            "sv": "Igår gick jag hem klockan fem.",
+            "en": "Yesterday I went home at five o'clock."
+          },
+          {
+            "sv": "I lördags gick vi till affären.",
+            "en": "Last Saturday we walked to the shop."
+          },
+          {
+            "sv": "Hon gick till jobbet.",
+            "en": "She walked to work."
+          }
+        ],
+        "notice": {
+          "question": "Where is the subject when the sentence starts with igår?",
+          "answer": "It comes after the verb. In a Swedish main clause the verb is in second position. Igår is first, gick is second, and jag comes next."
+        },
+        "practice": [
+          "i1",
+          "c1",
+          "b1",
+          "x1"
+        ],
+        "write": {
+          "prompt": "Write two sentences about where you went yesterday. Start one of them with igår.",
+          "checklist": [
+            "Is the verb second in the sentence with igår?",
+            "Is the verb gick in both sentences?"
+          ],
+          "model": "Igår gick jag till affären. Sedan gick jag hem."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "f1",
+      "type": "flashcard",
+      "question": "Jag går till jobbet varje dag.",
+      "answer": {
+        "correct": [
+          "I walk to work every day."
+        ]
+      },
+      "explanation": "Varje dag means every day."
+    },
+    {
+      "id": "t1",
+      "type": "translate",
+      "question": "She walks to the shop.",
+      "answer": {
+        "correct": [
+          "Hon går till affären."
+        ]
+      },
+      "explanation": "Går is the same for every person."
+    },
+    {
+      "id": "m1",
+      "type": "mc",
+      "question": "___ ni hem klockan fem?",
+      "answer": {
+        "correct": [
+          "Går"
+        ],
+        "other_options": [
+          "Gå",
+          "Gått"
+        ]
+      },
+      "option_notes": {
+        "Gå": "Gå is the infinitive. The present is går.",
+        "Gått": "Gått is used after har: Har ni gått hem?"
+      },
+      "translation": "Are you going home at five o'clock?",
+      "explanation": "In a yes/no question the verb comes first."
+    },
+    {
+      "id": "i1",
+      "type": "inflect",
+      "question": "Change \"att gå\" to the past.",
+      "answer": {
+        "correct": [
+          "gick"
+        ]
+      },
+      "examples": [
+        {
+          "sv": "Hon gick hem.",
+          "en": "She went home."
+        }
+      ],
+      "explanation": "The vowel changes and no -de is added."
+    },
+    {
+      "id": "c1",
+      "type": "cloze",
+      "question": "Igår ___ vi till skolan, ___ den var stängd.",
+      "answer": {
+        "correct": [
+          "gick",
+          "men"
+        ]
+      },
+      "translation": "Yesterday we walked to the school, but it was closed.",
+      "explanation": "Gick is the past of gå. Men means but."
+    },
+    {
+      "id": "b1",
+      "type": "build",
+      "question": "Yesterday I walked to the shop.",
+      "answer": {
+        "correct": [
+          "Igår",
+          "gick",
+          "jag",
+          "till",
+          "affären"
+        ],
+        "other_options": [
+          "går"
+        ]
+      },
+      "alt_answers": [
+        "Jag gick till affären igår."
+      ],
+      "explanation": "The verb is second, so jag comes after gick."
+    },
+    {
+      "id": "x1",
+      "type": "correct",
+      "question": "Igår hon gick hem klockan fem.",
+      "answer": {
+        "correct": [
+          "Igår gick hon hem klockan fem."
+        ]
+      },
+      "alt_answers": [
+        "Hon gick hem klockan fem igår."
+      ],
+      "explanation": "The verb must be second. Igår is first, so gick comes next."
+    }
+  ]
+}
