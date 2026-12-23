@@ -1,0 +1,1217 @@
+{
+  "deck": {
+    "id": "lesson-stalla-satta",
+    "title": "Lesson: ställa and sätta",
+    "description": "Two Swedish verbs for \"put\". Examples first, then writing, from short sentences to long ones.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "verbs"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Ställa and sätta",
+      "body": "Ställa: the thing ends up upright on its own base. Jag ställer flaskan på bordet.\nSätta: the thing ends up fixed to something, or a person ends up sitting. Jag sätter nyckeln i låset.\nIn the past: Jag ställde flaskan på bordet. Jag satte nyckeln i låset."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "ställer",
+        "body": "Read these sentences. Look at the object in each one, and at its position afterwards.",
+        "examples": [
+          {
+            "sv": "Jag ställer flaskan på bordet.",
+            "en": "I put the bottle on the table."
+          },
+          {
+            "sv": "Hon ställer vasen i fönstret.",
+            "en": "She puts the vase in the window."
+          },
+          {
+            "sv": "Han ställer cykeln i garaget.",
+            "en": "He puts the bike in the garage."
+          },
+          {
+            "sv": "Vi ställer stolarna i köket.",
+            "en": "We put the chairs in the kitchen."
+          },
+          {
+            "sv": "De ställer skorna i hallen.",
+            "en": "They put the shoes in the hall."
+          },
+          {
+            "sv": "Du ställer mjölken i kylskåpet.",
+            "en": "You put the milk in the fridge."
+          }
+        ],
+        "notice": {
+          "question": "What do a bottle, a vase, a bike, a chair, shoes and a milk carton have in common once they have been put there?",
+          "answer": "Each one is upright on its own base: a bottom, wheels, legs or soles. Ställa means to put something in that position. Afterwards the thing står: Flaskan står på bordet."
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h"
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "sätter",
+        "body": "These sentences also have \"put\" in English. The Swedish verb is a different one. Compare the objects with the ones in step 1.",
+        "examples": [
+          {
+            "sv": "Jag sätter nyckeln i låset.",
+            "en": "I put the key in the lock."
+          },
+          {
+            "sv": "Hon sätter ett plåster på fingret.",
+            "en": "She puts a plaster on her finger."
+          },
+          {
+            "sv": "Han sätter ett frimärke på brevet.",
+            "en": "He puts a stamp on the letter."
+          },
+          {
+            "sv": "Vi sätter upp en lapp på dörren.",
+            "en": "We put up a note on the door."
+          },
+          {
+            "sv": "Du sätter kontakten i uttaget.",
+            "en": "You put the plug in the socket."
+          },
+          {
+            "sv": "De sätter barnet på stolen.",
+            "en": "They sit the child on the chair."
+          }
+        ],
+        "notice": {
+          "question": "What holds the key, the plaster, the stamp, the note and the plug in place?",
+          "answer": "Each one is fixed to something else: it is inside it or attached to it. It is not upright on its own base. Sätta means to put something in that position. Sätta is also the verb for making a person sit. Afterwards the thing, or the person, sitter: Nyckeln sitter i låset. Barnet sitter på stolen."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h"
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Choosing between them",
+        "body": "Now both verbs are mixed. Before you answer, picture the thing afterwards. Is it upright on its own base, or is it fixed to something?",
+        "examples": [
+          {
+            "sv": "Jag ställer lampan på golvet.",
+            "en": "I put the lamp on the floor."
+          },
+          {
+            "sv": "Jag sätter lampan på väggen.",
+            "en": "I put the lamp on the wall."
+          },
+          {
+            "sv": "Hon ställer ljuset på bordet.",
+            "en": "She puts the candle on the table."
+          },
+          {
+            "sv": "Hon sätter ljuset i ljusstaken.",
+            "en": "She puts the candle in the candlestick."
+          }
+        ],
+        "notice": {
+          "question": "The lamp is the same lamp. Why does the verb change?",
+          "answer": "On the floor, the lamp is upright on its own base. On the wall, it is attached. The verb describes the position the thing ends up in, so one object can take either verb."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g"
+        ],
+        "write": {
+          "prompt": "Look around the room you are in. Write two sentences in Swedish in the present: one with ställer and one with sätter. Use objects that were not in the examples.",
+          "checklist": [
+            "Ställer: is the thing upright on its own base?",
+            "Sätter: is it fixed to something?",
+            "Is the object in the right form, with the right ending?"
+          ],
+          "model": "Jag ställer datorn på skrivbordet. Jag sätter en bild på väggen."
+        }
+      },
+      {
+        "id": "s4",
+        "title": "Yesterday: ställde",
+        "body": "The same verb, now in the past. Compare each sentence with the present form you have been writing.",
+        "examples": [
+          {
+            "sv": "Igår ställde jag cykeln i garaget.",
+            "en": "Yesterday I put the bike in the garage."
+          },
+          {
+            "sv": "Hon ställde vasen på hyllan.",
+            "en": "She put the vase on the shelf."
+          },
+          {
+            "sv": "Vi ställde skorna i hallen när vi kom hem.",
+            "en": "We put the shoes in the hall when we got home."
+          },
+          {
+            "sv": "Var ställde du mjölken?",
+            "en": "Where did you put the milk?"
+          }
+        ],
+        "notice": {
+          "question": "What was added to the stem ställ, and which cluster does that put the verb in?",
+          "answer": "The ending is -de: ställ + de. Ställa is in the split cluster, -de half, because the stem ends in l, a voiced sound. Ringa, ringde has the same pattern. In the first sentence the verb is second, so jag comes after it."
+        },
+        "practice": [
+          "s4a",
+          "s4f",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4g",
+          "s4h"
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "Yesterday: satte",
+        "body": "Now sätta in the past.",
+        "examples": [
+          {
+            "sv": "Hon satte nyckeln i låset.",
+            "en": "She put the key in the lock."
+          },
+          {
+            "sv": "Igår satte vi upp en hylla.",
+            "en": "Yesterday we put up a shelf."
+          },
+          {
+            "sv": "Jag satte ett plåster på knät.",
+            "en": "I put a plaster on my knee."
+          },
+          {
+            "sv": "Han satte på sig jackan och gick ut.",
+            "en": "He put on his jacket and went out."
+          }
+        ],
+        "notice": {
+          "question": "Compare sätter and satte. What changed besides the ending?",
+          "answer": "The vowel changed from ä to a. Sätta is a wildcard. English has the same change in \"sell, sold\" and \"tell, told\": a new vowel and an ending together. In the last sentence, sätta på sig means to put on clothes."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5g",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5h",
+          "s5f"
+        ],
+        "write": {
+          "prompt": "Write two sentences about yesterday, one with ställde and one with satte. Start one of them with igår.",
+          "checklist": [
+            "In the sentence with igår, is the verb second and the subject after it?",
+            "Ställde for something upright, satte for something fixed or worn?"
+          ],
+          "model": "Igår ställde jag bilen utanför huset. Jag satte på mig mössan, för det var kallt."
+        }
+      },
+      {
+        "id": "s6",
+        "title": "Longer sentences",
+        "body": "Everything together: both verbs, present and past. These sentences are longer. Work through one clause at a time.",
+        "examples": [
+          {
+            "sv": "Hon ställde väskan på golvet och satte sig på stolen.",
+            "en": "She put the bag on the floor and sat down on the chair."
+          },
+          {
+            "sv": "Jag brukar ställa cykeln i garaget, men igår ställde jag den i hallen.",
+            "en": "I usually put the bike in the garage, but yesterday I put it in the hall."
+          },
+          {
+            "sv": "Kan du sätta nyckeln i låset åt mig?",
+            "en": "Can you put the key in the lock for me?"
+          }
+        ],
+        "notice": {
+          "question": "Why is it ställa after brukar, and sätta after kan?",
+          "answer": "Brukar and kan are followed by the infinitive without att. You already do this with kan, vill and måste."
+        },
+        "practice": [
+          "s6a",
+          "s6b",
+          "s6f",
+          "s6c",
+          "s6d",
+          "s6g",
+          "s6h",
+          "s6e"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences in Swedish about coming home yesterday. Say where you put at least two things that stand, and one thing you fixed or put on.",
+          "checklist": [
+            "Is the verb second in every main clause?",
+            "Ställde for things upright on a base, satte for things fixed or worn?",
+            "Are the definite forms right: kylskåpet, dörren, skorna?"
+          ],
+          "model": "Igår kom jag hem klockan sex. Jag ställde skorna i hallen och ställde mjölken i kylskåpet. Sedan satte jag på mig en tröja, för det var kallt. Till slut satte jag mig i soffan."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "s1a",
+      "type": "translate",
+      "question": "I put the vase on the table.  (present)",
+      "answer": {
+        "correct": [
+          "Jag ställer vasen på bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The vase is upright on its base, so the verb is ställer.",
+      "tags": [
+        "ställa"
+      ]
+    },
+    {
+      "id": "s1b",
+      "type": "translate",
+      "question": "She puts the milk on the table.",
+      "answer": {
+        "correct": [
+          "Hon ställer mjölken på bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "A milk carton is upright on its base, so the verb is ställer.",
+      "tags": [
+        "ställa"
+      ]
+    },
+    {
+      "id": "s1c",
+      "type": "translate",
+      "question": "We put the shoes in the hall.  (present)",
+      "answer": {
+        "correct": [
+          "Vi ställer skorna i hallen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Shoes are on their soles, so the verb is ställer.",
+      "tags": [
+        "ställa"
+      ]
+    },
+    {
+      "id": "s1d",
+      "type": "translate",
+      "question": "He puts the bottle in the fridge.",
+      "answer": {
+        "correct": [
+          "Han ställer flaskan i kylskåpet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Kylskåp is an ett-word: ett kylskåp, kylskåpet.",
+      "tags": [
+        "ställa"
+      ]
+    },
+    {
+      "id": "s1e",
+      "type": "translate",
+      "question": "They put the bikes in the garage.  (present)",
+      "answer": {
+        "correct": [
+          "De ställer cyklarna i garaget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "En cykel, cykeln, cyklar, cyklarna. The e of cykel is not there in the plural.",
+      "tags": [
+        "ställa"
+      ],
+      "alt_answers": [
+        "Dom ställer cyklarna i garaget."
+      ],
+      "hint": "One bike is en cykel. Two are två cyklar."
+    },
+    {
+      "id": "s1f",
+      "type": "translate",
+      "question": "I don't put the chairs in the garage.",
+      "answer": {
+        "correct": [
+          "Jag ställer inte stolarna i garaget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte comes immediately after the verb in a main clause.",
+      "tags": [
+        "ställa",
+        "inte"
+      ]
+    },
+    {
+      "id": "s1g",
+      "type": "translate",
+      "question": "Are you putting the milk in the fridge?",
+      "answer": {
+        "correct": [
+          "Ställer du mjölken i kylskåpet?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In a yes/no question the verb comes first.",
+      "tags": [
+        "ställa",
+        "question"
+      ],
+      "alt_answers": [
+        "Ställer ni mjölken i kylskåpet?"
+      ],
+      "hint": "Start with the verb."
+    },
+    {
+      "id": "s1h",
+      "type": "translate",
+      "question": "She puts the vase in the window and the bottle on the table.",
+      "answer": {
+        "correct": [
+          "Hon ställer vasen i fönstret och flaskan på bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "One verb covers both objects, because both end up upright. Swedish says i fönstret for something on the window sill.",
+      "tags": [
+        "ställa"
+      ],
+      "alt_answers": [
+        "Hon ställer vasen i fönstret och ställer flaskan på bordet."
+      ]
+    },
+    {
+      "id": "s2a",
+      "type": "translate",
+      "question": "She puts the key in the lock.",
+      "answer": {
+        "correct": [
+          "Hon sätter nyckeln i låset."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The key is held by the lock, so the verb is sätter.",
+      "tags": [
+        "sätta"
+      ]
+    },
+    {
+      "id": "s2b",
+      "type": "translate",
+      "question": "I put a stamp on the letter.  (present)",
+      "answer": {
+        "correct": [
+          "Jag sätter ett frimärke på brevet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The stamp is attached to the letter, so the verb is sätter.",
+      "tags": [
+        "sätta"
+      ]
+    },
+    {
+      "id": "s2c",
+      "type": "translate",
+      "question": "He puts a plaster on his finger.",
+      "answer": {
+        "correct": [
+          "Han sätter ett plåster på fingret."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Swedish normally uses the definite form for a part of your own body: på fingret. Ett finger, fingret.",
+      "tags": [
+        "sätta"
+      ],
+      "alt_answers": [
+        "Han sätter ett plåster på sitt finger.",
+        "Han sätter plåster på fingret."
+      ],
+      "hint": "Swedish says \"on the finger\"."
+    },
+    {
+      "id": "s2d",
+      "type": "translate",
+      "question": "They put the plug in the socket.  (present)",
+      "answer": {
+        "correct": [
+          "De sätter kontakten i uttaget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The plug is held by the socket, so the verb is sätter.",
+      "tags": [
+        "sätta"
+      ],
+      "alt_answers": [
+        "Dom sätter kontakten i uttaget.",
+        "De sätter i kontakten i uttaget."
+      ]
+    },
+    {
+      "id": "s2e",
+      "type": "translate",
+      "question": "We put up a note on the door.  (present)",
+      "answer": {
+        "correct": [
+          "Vi sätter upp en lapp på dörren."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Sätta upp is used for things you attach to a wall or a door: a note, a poster, a shelf.",
+      "tags": [
+        "sätta"
+      ]
+    },
+    {
+      "id": "s2f",
+      "type": "translate",
+      "question": "Are you putting the child on the chair?",
+      "answer": {
+        "correct": [
+          "Sätter du barnet på stolen?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In a yes/no question the verb comes first. The child will be sitting, so the verb is sätter.",
+      "tags": [
+        "sätta",
+        "question"
+      ],
+      "alt_answers": [
+        "Sätter ni barnet på stolen?"
+      ],
+      "hint": "Start with the verb."
+    },
+    {
+      "id": "s2g",
+      "type": "translate",
+      "question": "We don't put stamps on the letters.",
+      "answer": {
+        "correct": [
+          "Vi sätter inte frimärken på breven."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte comes immediately after the verb. Ett brev, två brev, breven.",
+      "tags": [
+        "sätta",
+        "inte"
+      ],
+      "alt_answers": [
+        "Vi sätter inga frimärken på breven."
+      ]
+    },
+    {
+      "id": "s2h",
+      "type": "translate",
+      "question": "He puts the key in the lock and opens the door.",
+      "answer": {
+        "correct": [
+          "Han sätter nyckeln i låset och öppnar dörren."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Öppna is an -a crowd verb: öppnar.",
+      "tags": [
+        "sätta"
+      ],
+      "alt_answers": [
+        "Han sätter nyckeln i låset och han öppnar dörren."
+      ]
+    },
+    {
+      "id": "s3a",
+      "type": "mc",
+      "question": "Han ___ kaffekoppen på bordet.",
+      "translation": "He puts the coffee cup on the table.",
+      "answer": {
+        "correct": [
+          "ställer"
+        ],
+        "other_options": [
+          "sätter",
+          "står"
+        ]
+      },
+      "option_notes": {
+        "sätter": "Sätter would mean the cup is attached to the table.",
+        "står": "Står describes where the cup already is. It has no object."
+      },
+      "question_lang": "sv",
+      "answer_lang": "sv",
+      "explanation": "A cup is upright on its base.",
+      "tags": [
+        "contrast"
+      ]
+    },
+    {
+      "id": "s3b",
+      "type": "mc",
+      "question": "Hon ___ upp en affisch på väggen.",
+      "translation": "She puts up a poster on the wall.",
+      "answer": {
+        "correct": [
+          "sätter"
+        ],
+        "other_options": [
+          "ställer",
+          "sitter"
+        ]
+      },
+      "option_notes": {
+        "ställer": "Ställer would mean the poster is upright on its own base.",
+        "sitter": "Sitter describes where the poster already is. It has no object."
+      },
+      "question_lang": "sv",
+      "answer_lang": "sv",
+      "explanation": "The poster is attached to the wall.",
+      "tags": [
+        "contrast"
+      ]
+    },
+    {
+      "id": "s3c",
+      "type": "translate",
+      "question": "I put the lamp on the wall.  (present)",
+      "answer": {
+        "correct": [
+          "Jag sätter lampan på väggen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The lamp is attached to the wall. Sätter upp is also correct here.",
+      "tags": [
+        "contrast"
+      ],
+      "alt_answers": [
+        "Jag sätter upp lampan på väggen."
+      ]
+    },
+    {
+      "id": "s3d",
+      "type": "translate",
+      "question": "I put the lamp on the table.  (present)",
+      "answer": {
+        "correct": [
+          "Jag ställer lampan på bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Here the lamp is upright on its own base.",
+      "tags": [
+        "contrast"
+      ]
+    },
+    {
+      "id": "s3e",
+      "type": "correct",
+      "question": "Hon sätter flaskan i kylskåpet.",
+      "answer": {
+        "correct": [
+          "Hon ställer flaskan i kylskåpet."
+        ]
+      },
+      "question_lang": "sv",
+      "answer_lang": "sv",
+      "explanation": "The bottle is upright on its base in the fridge.",
+      "tags": [
+        "contrast"
+      ]
+    },
+    {
+      "id": "s3f",
+      "type": "correct",
+      "question": "Han sätter nyckeln i låset.",
+      "answer": {
+        "correct": [
+          "Han sätter nyckeln i låset."
+        ]
+      },
+      "question_lang": "sv",
+      "answer_lang": "sv",
+      "explanation": "Nothing was wrong. The key is held by the lock.",
+      "tags": [
+        "contrast"
+      ]
+    },
+    {
+      "id": "s3g",
+      "type": "translate",
+      "question": "She puts the candles in the window and puts a note on the door.",
+      "answer": {
+        "correct": [
+          "Hon ställer ljusen i fönstret och sätter en lapp på dörren."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The candles are upright, the note is attached. Ett ljus, två ljus, ljusen.",
+      "tags": [
+        "contrast"
+      ],
+      "alt_answers": [
+        "Hon ställer ljusen i fönstret och sätter upp en lapp på dörren."
+      ],
+      "hint": "Two different verbs."
+    },
+    {
+      "id": "s4a",
+      "type": "translate",
+      "question": "I put the bottle in the fridge.  (past)",
+      "answer": {
+        "correct": [
+          "Jag ställde flaskan i kylskåpet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ställ + de.",
+      "tags": [
+        "ställa",
+        "past"
+      ]
+    },
+    {
+      "id": "s4f",
+      "type": "translate",
+      "question": "They put the chairs in the garage.  (past)",
+      "answer": {
+        "correct": [
+          "De ställde stolarna i garaget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ställ + de. The form is the same for every subject.",
+      "tags": [
+        "ställa",
+        "past"
+      ],
+      "alt_answers": [
+        "Dom ställde stolarna i garaget."
+      ]
+    },
+    {
+      "id": "s4b",
+      "type": "translate",
+      "question": "Yesterday she put the bike in the garage.",
+      "answer": {
+        "correct": [
+          "Igår ställde hon cykeln i garaget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Igår is first, the verb is second, and hon comes after the verb.",
+      "tags": [
+        "ställa",
+        "past",
+        "V2"
+      ],
+      "alt_answers": [
+        "I går ställde hon cykeln i garaget.",
+        "Hon ställde cykeln i garaget igår.",
+        "Hon ställde cykeln i garaget i går."
+      ],
+      "hint": "If igår is first, what comes second?"
+    },
+    {
+      "id": "s4c",
+      "type": "translate",
+      "question": "Where did you put the shoes?",
+      "answer": {
+        "correct": [
+          "Var ställde du skorna?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Swedish has no word for \"did\" here. The past form ställde comes second, after var.",
+      "tags": [
+        "ställa",
+        "past",
+        "question"
+      ],
+      "alt_answers": [
+        "Var ställde ni skorna?"
+      ]
+    },
+    {
+      "id": "s4d",
+      "type": "translate",
+      "question": "We didn't put the chairs in the kitchen.",
+      "answer": {
+        "correct": [
+          "Vi ställde inte stolarna i köket."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte comes immediately after the verb.",
+      "tags": [
+        "ställa",
+        "past",
+        "inte"
+      ]
+    },
+    {
+      "id": "s4e",
+      "type": "translate",
+      "question": "When he came home he put the milk on the table.",
+      "answer": {
+        "correct": [
+          "När han kom hem ställde han mjölken på bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The när-clause is in first position, so the main verb ställde comes next, before han.",
+      "tags": [
+        "ställa",
+        "past",
+        "V2"
+      ],
+      "alt_answers": [
+        "Han ställde mjölken på bordet när han kom hem."
+      ],
+      "hint": "The whole när-clause counts as the first element."
+    },
+    {
+      "id": "s4g",
+      "type": "translate",
+      "question": "Last Saturday we put the bikes in the garage.",
+      "answer": {
+        "correct": [
+          "I lördags ställde vi cyklarna i garaget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "I lördags means last Saturday. It is in first position, so the verb comes next and vi follows it.",
+      "tags": [
+        "ställa",
+        "past",
+        "V2"
+      ],
+      "alt_answers": [
+        "Vi ställde cyklarna i garaget i lördags.",
+        "Förra lördagen ställde vi cyklarna i garaget.",
+        "Vi ställde cyklarna i garaget förra lördagen."
+      ],
+      "hint": "Last Saturday: i lördags."
+    },
+    {
+      "id": "s4h",
+      "type": "translate",
+      "question": "She put the flowers in the window because it was sunny there.",
+      "answer": {
+        "correct": [
+          "Hon ställde blommorna i fönstret eftersom det var soligt där."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "En blomma, blommor, blommorna. After eftersom the order is subject, then verb: det var.",
+      "tags": [
+        "ställa",
+        "past"
+      ],
+      "alt_answers": [
+        "Hon ställde blommorna i fönstret för att det var soligt där.",
+        "Hon ställde blommorna i fönstret för det var soligt där.",
+        "Hon ställde blommorna i fönstret därför att det var soligt där."
+      ],
+      "hint": "Because: eftersom. Sunny: soligt."
+    },
+    {
+      "id": "s5a",
+      "type": "translate",
+      "question": "I put the key in the lock.  (past)",
+      "answer": {
+        "correct": [
+          "Jag satte nyckeln i låset."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Sätter in the present, satte in the past.",
+      "tags": [
+        "sätta",
+        "past"
+      ]
+    },
+    {
+      "id": "s5b",
+      "type": "translate",
+      "question": "He put a stamp on the letter.",
+      "answer": {
+        "correct": [
+          "Han satte ett frimärke på brevet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The stamp is attached, so the verb is satte.",
+      "tags": [
+        "sätta",
+        "past"
+      ]
+    },
+    {
+      "id": "s5g",
+      "type": "translate",
+      "question": "They put up a note on the door.  (past)",
+      "answer": {
+        "correct": [
+          "De satte upp en lapp på dörren."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Sätta upp in the past: satte upp.",
+      "tags": [
+        "sätta",
+        "past"
+      ],
+      "alt_answers": [
+        "Dom satte upp en lapp på dörren."
+      ]
+    },
+    {
+      "id": "s5c",
+      "type": "translate",
+      "question": "Yesterday I put up a lamp in the kitchen.",
+      "answer": {
+        "correct": [
+          "Igår satte jag upp en lampa i köket."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The verb is second, then jag, then upp.",
+      "tags": [
+        "sätta",
+        "past",
+        "V2"
+      ],
+      "alt_answers": [
+        "I går satte jag upp en lampa i köket.",
+        "Jag satte upp en lampa i köket igår.",
+        "Jag satte upp en lampa i köket i går."
+      ],
+      "hint": "Sätta upp: where does jag go?"
+    },
+    {
+      "id": "s5d",
+      "type": "translate",
+      "question": "She put on her shoes and went out.",
+      "answer": {
+        "correct": [
+          "Hon satte på sig skorna och gick ut."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Clothes and shoes you put on your body: sätta på sig. The definite form skorna is enough, so no word for \"her\" is needed.",
+      "tags": [
+        "sätta",
+        "past",
+        "reflexive"
+      ],
+      "alt_answers": [
+        "Hon satte på sig sina skor och gick ut.",
+        "Hon tog på sig skorna och gick ut.",
+        "Hon tog på sig sina skor och gick ut."
+      ],
+      "hint": "Use på sig."
+    },
+    {
+      "id": "s5e",
+      "type": "translate",
+      "question": "Did you put the plug in the socket?",
+      "answer": {
+        "correct": [
+          "Satte du kontakten i uttaget?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The past form comes first in a yes/no question.",
+      "tags": [
+        "sätta",
+        "past",
+        "question"
+      ],
+      "alt_answers": [
+        "Satte du i kontakten i uttaget?",
+        "Satte ni kontakten i uttaget?"
+      ]
+    },
+    {
+      "id": "s5h",
+      "type": "translate",
+      "question": "When the child came in she put a plaster on the knee.",
+      "answer": {
+        "correct": [
+          "När barnet kom in satte hon ett plåster på knät."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The när-clause is in first position, so satte comes next, before hon.",
+      "tags": [
+        "sätta",
+        "past",
+        "V2"
+      ],
+      "alt_answers": [
+        "När barnet kom in satte hon ett plåster på knäet.",
+        "När barnet kom in satte hon plåster på knät.",
+        "Hon satte ett plåster på knät när barnet kom in.",
+        "Hon satte ett plåster på knäet när barnet kom in."
+      ]
+    },
+    {
+      "id": "s5f",
+      "type": "correct",
+      "question": "Han sättde nyckeln i låset.",
+      "answer": {
+        "correct": [
+          "Han satte nyckeln i låset."
+        ]
+      },
+      "question_lang": "sv",
+      "answer_lang": "sv",
+      "explanation": "The vowel changes to a, and the ending is -te.",
+      "tags": [
+        "sätta",
+        "past"
+      ]
+    },
+    {
+      "id": "s6a",
+      "type": "translate",
+      "question": "Can you put the flowers on the table?",
+      "answer": {
+        "correct": [
+          "Kan du ställa blommorna på bordet?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After kan comes the infinitive. Flowers in a vase are upright, so the verb is ställa.",
+      "tags": [
+        "mixed",
+        "infinitive"
+      ],
+      "alt_answers": [
+        "Kan ni ställa blommorna på bordet?"
+      ]
+    },
+    {
+      "id": "s6b",
+      "type": "translate",
+      "question": "I have to put a plaster on my finger.",
+      "answer": {
+        "correct": [
+          "Jag måste sätta ett plåster på fingret."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After måste comes the infinitive.",
+      "tags": [
+        "mixed",
+        "infinitive"
+      ],
+      "alt_answers": [
+        "Jag måste sätta plåster på fingret.",
+        "Jag måste sätta ett plåster på mitt finger."
+      ]
+    },
+    {
+      "id": "s6f",
+      "type": "translate",
+      "question": "He wants to put the lamp on the wall, but I want to put it on the table.",
+      "answer": {
+        "correct": [
+          "Han vill sätta lampan på väggen, men jag vill ställa den på bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "On the wall it is attached. On the table it is upright on its base. Lampa is an en-word, so \"it\" is den.",
+      "tags": [
+        "mixed",
+        "infinitive"
+      ],
+      "alt_answers": [
+        "Han vill sätta upp lampan på väggen, men jag vill ställa den på bordet."
+      ],
+      "hint": "Two different verbs, both in the infinitive."
+    },
+    {
+      "id": "s6c",
+      "type": "translate",
+      "question": "She put the bottle on the table and sat down.",
+      "answer": {
+        "correct": [
+          "Hon ställde flaskan på bordet och satte sig."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Satte sig means \"sat down\". She put herself in a sitting position.",
+      "tags": [
+        "mixed",
+        "past"
+      ],
+      "alt_answers": [
+        "Hon ställde flaskan på bordet och satte sig ner.",
+        "Hon ställde flaskan på bordet och satte sig ned."
+      ],
+      "hint": "To sit down is sätta sig."
+    },
+    {
+      "id": "s6d",
+      "type": "translate",
+      "question": "I usually put the shoes in the hall, but yesterday I put them in the kitchen.",
+      "answer": {
+        "correct": [
+          "Jag brukar ställa skorna i hallen, men igår ställde jag dem i köket."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Brukar plus infinitive for a habit. After igår the verb is second.",
+      "tags": [
+        "mixed",
+        "V2"
+      ],
+      "alt_answers": [
+        "Jag brukar ställa skorna i hallen, men i går ställde jag dem i köket.",
+        "Jag brukar ställa skorna i hallen, men igår ställde jag dom i köket.",
+        "Jag ställer vanligtvis skorna i hallen, men igår ställde jag dem i köket."
+      ],
+      "hint": "Usually do something: brukar."
+    },
+    {
+      "id": "s6g",
+      "type": "translate",
+      "question": "She didn't want to put the bike in the garage, so she put it in the hall.",
+      "answer": {
+        "correct": [
+          "Hon ville inte ställa cykeln i garaget, så hon ställde den i hallen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After ville comes the infinitive ställa. In the second clause the verb is in the past: ställde.",
+      "tags": [
+        "mixed",
+        "infinitive",
+        "past"
+      ],
+      "alt_answers": [
+        "Hon ville inte ställa cykeln i garaget så hon ställde den i hallen.",
+        "Hon ville inte ställa cykeln i garaget, så då ställde hon den i hallen."
+      ]
+    },
+    {
+      "id": "s6h",
+      "type": "translate",
+      "question": "Before he went out he put on his jacket and put the bottle in the fridge.",
+      "answer": {
+        "correct": [
+          "Innan han gick ut satte han på sig jackan och ställde flaskan i kylskåpet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The innan-clause is in first position, so satte comes next. Clothes: sätta på sig. A bottle: ställa.",
+      "tags": [
+        "mixed",
+        "past",
+        "V2"
+      ],
+      "alt_answers": [
+        "Innan han gick ut satte han på sig sin jacka och ställde flaskan i kylskåpet.",
+        "Innan han gick ut tog han på sig jackan och ställde flaskan i kylskåpet.",
+        "Han satte på sig jackan och ställde flaskan i kylskåpet innan han gick ut."
+      ],
+      "hint": "Before: innan. Put on clothes: sätta på sig."
+    },
+    {
+      "id": "s6e",
+      "type": "translate",
+      "question": "When I came home I put the milk in the fridge and put a note on the door.",
+      "answer": {
+        "correct": [
+          "När jag kom hem ställde jag mjölken i kylskåpet och satte en lapp på dörren."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The milk is upright, the note is attached. The main verb follows the när-clause.",
+      "tags": [
+        "mixed",
+        "V2"
+      ],
+      "alt_answers": [
+        "När jag kom hem ställde jag mjölken i kylskåpet och satte upp en lapp på dörren."
+      ]
+    }
+  ]
+}

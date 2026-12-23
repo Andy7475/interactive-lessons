@@ -1,0 +1,153 @@
+{
+  "deck": {
+    "id": "lesson-template",
+    "title": "Lesson title",
+    "description": "One sentence that says what the lesson teaches.",
+    "level": "B1",
+    "tags": [
+      "lesson"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Summary",
+      "body": "The pattern in one or two sentences, with an example.\nJag dricker kaffe varje dag."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "step-1",
+        "title": "The word or pattern",
+        "body": "Read these sentences. Say what the student should look at.",
+        "examples": [
+          {
+            "sv": "Jag dricker kaffe.",
+            "en": "I drink coffee."
+          },
+          {
+            "sv": "Hon dricker te på morgonen.",
+            "en": "She drinks tea in the morning."
+          },
+          {
+            "sv": "Vi dricker vatten till maten.",
+            "en": "We drink water with the food."
+          },
+          {
+            "sv": "Dricker du mjölk?",
+            "en": "Do you drink milk?"
+          }
+        ],
+        "notice": {
+          "question": "Ask what the examples have in common.",
+          "answer": "Give the pattern, and the reason for it if there is one."
+        },
+        "practice": [
+          "q1",
+          "q2",
+          "q3"
+        ]
+      },
+      {
+        "id": "step-2",
+        "title": "Longer sentences",
+        "body": "The same word in longer sentences, or in the past.",
+        "examples": [
+          {
+            "sv": "Igår drack jag te.",
+            "en": "Yesterday I drank tea."
+          },
+          {
+            "sv": "Hon drack vatten när hon kom hem.",
+            "en": "She drank water when she got home."
+          }
+        ],
+        "notice": {
+          "question": "Ask what is different from step 1.",
+          "answer": "Say what changed."
+        },
+        "practice": [
+          "q4",
+          "q5"
+        ],
+        "write": {
+          "prompt": "Ask for two or three sentences of the student's own.",
+          "checklist": [
+            "One thing to check",
+            "Another thing to check"
+          ],
+          "model": "Igår drack jag kaffe på jobbet. När jag kom hem drack jag te."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "q1",
+      "type": "translate",
+      "question": "She drinks coffee.",
+      "answer": {
+        "correct": [
+          "Hon dricker kaffe."
+        ]
+      },
+      "explanation": "Say why this is the answer."
+    },
+    {
+      "id": "q2",
+      "type": "translate",
+      "question": "We drink tea in the morning.",
+      "answer": {
+        "correct": [
+          "Vi dricker te på morgonen."
+        ]
+      },
+      "explanation": "Say why this is the answer."
+    },
+    {
+      "id": "q3",
+      "type": "translate",
+      "question": "Do you drink coffee?",
+      "answer": {
+        "correct": [
+          "Dricker du kaffe?"
+        ]
+      },
+      "alt_answers": [
+        "Dricker ni kaffe?"
+      ],
+      "hint": "Start with the verb.",
+      "explanation": "In a yes/no question the verb comes first."
+    },
+    {
+      "id": "q4",
+      "type": "translate",
+      "question": "Yesterday she drank tea.",
+      "answer": {
+        "correct": [
+          "Igår drack hon te."
+        ]
+      },
+      "alt_answers": [
+        "I går drack hon te.",
+        "Hon drack te igår.",
+        "Hon drack te i går."
+      ],
+      "explanation": "Igår is first, so the verb is second and hon comes after it."
+    },
+    {
+      "id": "q5",
+      "type": "translate",
+      "question": "I drank water when I came home.",
+      "answer": {
+        "correct": [
+          "Jag drack vatten när jag kom hem."
+        ]
+      },
+      "alt_answers": [
+        "När jag kom hem drack jag vatten."
+      ],
+      "explanation": "Say why this is the answer."
+    }
+  ]
+}

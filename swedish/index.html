@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swedish Trainer</title>
+<!-- Swedish flag as an inline SVG favicon — keeps the file self-contained -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Crect width='16' height='10' fill='%23006AA7'/%3E%3Crect x='5' width='2' height='10' fill='%23FECC00'/%3E%3Crect y='4' width='16' height='2' fill='%23FECC00'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#12141a; --panel:#1b1e27; --panel2:#232734; --line:#2e3342;
+    --ink:#e8eaf0; --dim:#98a0b3; --faint:#6b7488;
+    --accent:#6ea8fe; --good:#5ecf8d; --near:#e8c26a; --bad:#f0796b;
+    --radius:14px;
+  }
+  /* Text must stay selectable everywhere, including inside buttons.
+     Chrome makes button text unselectable by default, which stops pop-up
+     dictionary extensions (Yomitan et al.) from finding a caret position. */
+  *{box-sizing:border-box; -webkit-user-select:text; user-select:text}
+  button,.tile,.choice,.chip,.deck-card,.gap{-webkit-user-select:text; user-select:text}
+  .speak,summary,.num{-webkit-user-select:none; user-select:none}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex; flex-direction:column;
+  }
+  button{font:inherit; color:inherit; cursor:pointer; border:none; background:none}
+  input,textarea{font:inherit; color:inherit}
+  .btn{
+    background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:9px 16px; transition:.12s;
+  }
+  .btn:hover{background:#2c3142; border-color:#3f465c}
+  .btn.primary{background:var(--accent); color:#0d1220; border-color:transparent; font-weight:600}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.4; cursor:default}
+  .btn.sm{padding:5px 11px; font-size:14px}
+
+  header{
+    display:flex; align-items:center; gap:12px; padding:12px 20px;
+    border-bottom:1px solid var(--line); background:var(--panel); flex:0 0 auto;
+  }
+  header h1{font-size:16px; margin:0; font-weight:600; letter-spacing:.2px; display:flex; align-items:center; gap:9px}
+  /* Inline SVG rather than the flag emoji: Windows ships no country-flag glyphs,
+     so Chrome there renders the regional-indicator pair as the letters "SE". */
+  .flag{width:21px; height:13px; border-radius:2px; flex:0 0 auto; box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+  header .sp{flex:1}
+  header .crumb{color:var(--dim); font-size:14px}
+
+  main{flex:1; overflow-y:auto; padding:28px 20px 80px}
+  .wrap{max-width:760px; margin:0 auto}
+  .wrap.wide{max-width:1480px}
+  .hide{display:none !important}
+
+  h2{font-size:22px; margin:0 0 6px}
+  .sub{color:var(--dim); margin:0 0 22px}
+
+  /* ---- drop zone ---- */
+  #drop{
+    border:2px dashed var(--line); border-radius:var(--radius); padding:46px 24px;
+    text-align:center; color:var(--dim); transition:.15s; margin-bottom:26px;
+  }
+  #drop.over{border-color:var(--accent); background:rgba(110,168,254,.07); color:var(--ink)}
+  #drop b{display:block; color:var(--ink); font-size:17px; margin-bottom:6px}
+
+  .deck-card{
+    display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; margin-bottom:10px; transition:.12s;
+  }
+  .deck-card:hover{border-color:#3f465c; background:var(--panel2)}
+  .deck-card .t{font-weight:600}
+  .deck-card .d{color:var(--dim); font-size:14px}
+  .deck-card .meta{margin-left:auto; text-align:right; color:var(--faint); font-size:13px; white-space:nowrap}
+  .bar{height:5px; border-radius:3px; background:var(--line); width:110px; margin-top:6px; overflow:hidden}
+  .bar i{display:block; height:100%; background:var(--good)}
+
+  /* ---- chips ---- */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 20px}
+  .chip{
+    border:1px solid var(--line); background:var(--panel); border-radius:999px;
+    padding:6px 14px; font-size:14px; color:var(--dim);
+  }
+  .chip.on{background:var(--accent); color:#0d1220; border-color:transparent; font-weight:600}
+  .label{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); margin-top:18px}
+
+  .note-box{
+    background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:8px; padding:14px 16px; margin-bottom:10px;
+  }
+  .note-box h4{margin:0 0 6px; font-size:15px}
+  .note-box p{margin:0; color:var(--dim); white-space:pre-wrap}
+
+  /* ---- session ---- */
+  .progress{height:3px; background:var(--line); border-radius:2px; margin-bottom:26px; overflow:hidden}
+  .progress i{display:block; height:100%; background:var(--accent); transition:width .25s}
+
+  .kind{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--faint); margin-bottom:10px}
+  .prompt{font-size:24px; line-height:1.45; margin-bottom:8px}
+  .prompt-sub{color:var(--dim); margin-bottom:20px}
+  .sv{color:#cfe0ff}
+
+  .speak{
+    display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
+    width:26px; height:26px; border-radius:7px; margin-left:6px; opacity:.5;
+    background:var(--panel2); font-size:13px;
+  }
+  /* glyph via a pseudo-element so it never becomes a text node sitting next to
+     Swedish text — keeps dictionary extensions from scanning it as part of a word */
+  .speak::before{content:'\25B6'}
+  .speak:hover{opacity:1}
+
+  input.answer, textarea.answer{
+    width:100%; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px; font-size:19px; outline:none; resize:vertical;
+  }
+  input.answer:focus, textarea.answer:focus{border-color:var(--accent)}
+
+  .choices{display:flex; flex-direction:column; gap:9px}
+  .choice{
+    display:flex; align-items:center; gap:12px; text-align:left; width:100%;
+    background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:13px 16px; font-size:17px;
+  }
+  .choice:hover:not(:disabled){border-color:#4a5570; background:var(--panel2)}
+  .choice .num{
+    width:24px; height:24px; border-radius:6px; background:var(--panel2); color:var(--faint);
+    display:grid; place-items:center; font-size:13px; flex:0 0 auto;
+  }
+  .choice.correct{border-color:var(--good); background:rgba(94,207,141,.10)}
+  .choice.wrong{border-color:var(--bad); background:rgba(240,121,107,.10)}
+
+  .cloze-line{font-size:22px; line-height:2.1}
+  .gap{
+    display:inline-block; min-width:90px; border-bottom:2px solid var(--accent);
+    background:var(--panel); border-radius:6px 6px 0 0; padding:2px 8px; text-align:center;
+    font-size:20px; color:var(--ink);
+  }
+  input.gap{border:none; border-bottom:2px solid var(--accent); outline:none}
+  input.gap:focus{background:var(--panel2)}
+  button.gap{color:var(--faint)}
+  button.gap.filled{color:var(--ink)}
+
+  .tiles{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .tile{
+    background:var(--panel2); border:1px solid var(--line); border-radius:9px;
+    padding:9px 14px; font-size:18px;
+  }
+  .tile:hover{border-color:var(--accent)}
+  .tile.used{opacity:.25; pointer-events:none}
+  .tray{
+    min-height:58px; border:1px dashed var(--line); border-radius:11px;
+    padding:9px; display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;
+  }
+  .tray .tile{background:var(--accent); color:#0d1220; border-color:transparent; font-weight:500}
+
+  .feedback{margin-top:22px; border-radius:12px; padding:16px 18px; border:1px solid var(--line); background:var(--panel)}
+  .feedback.correct{border-color:var(--good)}
+  .feedback.near{border-color:var(--near)}
+  .feedback.wrong{border-color:var(--bad)}
+  .feedback .verdict{font-weight:600; margin-bottom:8px}
+  .feedback.correct .verdict{color:var(--good)}
+  .feedback.near .verdict{color:var(--near)}
+  .feedback.wrong .verdict{color:var(--bad)}
+  .feedback .ans{font-size:19px; margin-bottom:8px}
+  .feedback .why{color:var(--dim); white-space:pre-wrap}
+
+  /* ---- collapsible reveal sections ---- */
+  .disc{margin-top:12px; border-top:1px solid var(--line); padding-top:10px}
+  .disc summary{
+    cursor:pointer; color:var(--accent); font-size:14px; list-style:none;
+    display:flex; align-items:center; gap:7px;
+  }
+  .disc summary::-webkit-details-marker{display:none}
+  .disc summary::before{content:'▸'; font-size:11px; transition:.15s}
+  .disc[open] summary::before{content:'▾'}
+  .disc summary:hover{filter:brightness(1.2)}
+  .disc-body{margin-top:12px}
+  .blindcount{color:var(--near); font-size:14px; margin-top:6px}
+  a.dl{color:var(--accent); font-weight:600; text-decoration:none; border-bottom:1px solid rgba(110,168,254,.4)}
+  a.dl:hover{border-bottom-color:var(--accent)}
+
+  /* ---- word / letter diff ---- */
+  .difflabel{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); margin:10px 0 4px}
+  .diff{font-size:19px; line-height:1.9}
+  .diff .w{border-radius:6px; padding:2px 7px; margin-right:5px; display:inline-block}
+  .diff .w.good{background:rgba(94,207,141,.20); color:#b6f0cf}
+  .diff .w.near{background:rgba(232,194,106,.20); color:#f2ddab}
+  .diff .w.move{background:rgba(232,194,106,.20); color:#f2ddab; border-bottom:2px dotted var(--near)}
+  .diff .w.bad{background:rgba(240,121,107,.20); color:#ffc2b9; text-decoration:line-through; text-decoration-color:rgba(240,121,107,.6)}
+  .diff .c{padding:0 1px; border-radius:3px}
+  .diff .c.good{color:#b6f0cf}
+  .diff .c.bad{background:rgba(240,121,107,.28); color:#ffc2b9}
+  .diff .c.miss{background:rgba(232,194,106,.30); color:#f2ddab; font-weight:700}
+  .diff .c.gapmark{color:var(--near); font-weight:700; padding:0; margin:0 -1px}
+  /* a red letter sits inside an amber word, so it must not inherit the strike-through */
+  .diff .w.near .c.bad{background:rgba(240,121,107,.42); color:#fff0ed; text-decoration:none}
+  .diff-missing{color:var(--near); font-size:14px; margin-top:6px}
+  .diff-key{color:var(--faint); font-size:12px; margin-top:8px}
+  .diff-key b{font-weight:600}
+  .diff-key .k-good{color:var(--good)} .diff-key .k-near{color:var(--near)} .diff-key .k-bad{color:var(--bad)}
+
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:18px}
+  .row .sp{flex:1}
+  .hintline{color:var(--near); margin-top:12px}
+
+  .summary-item{
+    border:1px solid var(--line); background:var(--panel); border-radius:10px;
+    padding:12px 15px; margin-bottom:8px;
+  }
+  .summary-item .q{color:var(--dim); font-size:14px}
+  .summary-item .a{font-size:17px; margin-top:3px}
+  .big{font-size:44px; font-weight:700}
+  .kbd{
+    font-size:12px; color:var(--faint); background:var(--panel2); border:1px solid var(--line);
+    border-radius:5px; padding:1px 6px;
+  }
+  /* ================= EDITOR ================= */
+  .tabs{display:flex; gap:4px; background:var(--panel2); border-radius:10px; padding:3px}
+  .tab{padding:6px 15px; border-radius:8px; font-size:14px; color:var(--dim)}
+  .tab.on{background:var(--accent); color:#0d1220; font-weight:600}
+
+  .ed-bar{
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    padding:12px 14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; margin-bottom:18px; position:sticky; top:0; z-index:5;
+  }
+  .ed-bar select{
+    background:var(--panel2); color:var(--ink); border:1px solid var(--line);
+    border-radius:8px; padding:8px 10px; font:inherit; max-width:250px;
+  }
+  .ed-sec{border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:16px 18px; margin-bottom:14px}
+  .ed-sec > h3{margin:0 0 14px; font-size:15px; font-weight:600}
+  .ed-sec > h3 span{color:var(--faint); font-weight:400; margin-left:8px; font-size:13px}
+
+  .fld{margin-bottom:13px}
+  .fld > label{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--faint); margin-bottom:5px}
+  .fld .help{font-size:12px; color:var(--faint); margin-top:4px; text-transform:none; letter-spacing:0}
+  .fld input, .fld textarea, .fld select{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    border-radius:8px; padding:9px 11px; font:inherit; font-size:15px; outline:none; resize:vertical;
+  }
+  .fld input:focus, .fld textarea:focus{border-color:var(--accent)}
+  .fld textarea{min-height:64px; line-height:1.5}
+  .fld.flag input, .fld.flag textarea{border-color:rgba(232,194,106,.5); background:rgba(232,194,106,.05)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+  @media(max-width:620px){ .grid2{grid-template-columns:1fr} }
+
+  .noteblk{border:1px solid var(--line); background:var(--bg); border-radius:10px; padding:14px; margin-bottom:10px}
+  .it-type{
+    font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent);
+    background:rgba(110,168,254,.12); border-radius:5px; padding:3px 7px; white-space:nowrap;
+    display:inline-block; line-height:1.35;
+  }
+  .it-tools{display:flex; gap:6px; align-items:center; margin-top:12px; flex-wrap:wrap}
+
+  /* ---- the item table ---- */
+  .tablewrap{overflow-x:auto; margin:0 -4px; padding:0 4px}
+  table.items{border-collapse:collapse; table-layout:fixed; min-width:100%}
+  table.items th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.07em;
+    color:var(--faint); font-weight:600; padding:0 8px 8px; border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  table.items td{padding:8px; vertical-align:top; border-bottom:1px solid var(--line)}
+  table.items tr.item:hover > td{background:rgba(255,255,255,.014)}
+  .c-n{color:var(--faint); font-size:13px; padding-top:16px !important}
+  .c-act{text-align:right}
+
+  /* drag the line between headings to resize a column; double-click to reset */
+  .rz{position:absolute; top:0; right:-4px; bottom:6px; width:9px; cursor:col-resize; z-index:3}
+  .rz::after{content:''; position:absolute; left:4px; top:0; bottom:0; width:1px; background:var(--line)}
+  .rz:hover::after,.rz.on::after{background:var(--accent); width:2px; left:3.5px}
+  body.resizing{cursor:col-resize}
+  body.resizing *{-webkit-user-select:none !important; user-select:none !important}
+
+  .more{
+    color:var(--faint); border:1px solid transparent; border-radius:7px;
+    padding:4px 9px; font-size:15px; line-height:1;
+  }
+  .more:hover{color:var(--ink); border-color:var(--line); background:var(--panel2)}
+
+  textarea.cell, input.cell{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    border-radius:7px; padding:8px 10px; font:inherit; font-size:15px; line-height:1.45;
+    outline:none; resize:none; overflow:hidden; display:block;
+  }
+  textarea.cell:focus, input.cell:focus{border-color:var(--accent); background:var(--panel)}
+  textarea.cell::placeholder, input.cell::placeholder{color:#5a6172}
+  textarea.cell.ans{border-color:#3a4a63}
+
+  /* right answer green, decoys amber, alternatives dashed */
+  .optlab{
+    font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--faint); margin-bottom:4px;
+  }
+  .optlab.good{color:var(--good)}
+  .optlab.bad{color:var(--near)}
+  .othwrap{margin-top:9px; padding-top:8px; border-top:1px dashed var(--line)}
+  .optrow{display:flex; gap:5px; align-items:flex-start; margin-bottom:4px}
+  .optrow .del{color:var(--bad); padding:2px 6px; flex:0 0 auto; font-size:15px; line-height:1; opacity:.45}
+  .optrow:hover .del{opacity:1}
+  textarea.cell.opt{flex:1; min-width:0}
+  textarea.cell.opt.good{border-color:rgba(94,207,141,.45); background:rgba(94,207,141,.06)}
+  textarea.cell.opt.good:focus{border-color:var(--good); background:rgba(94,207,141,.10)}
+  textarea.cell.opt.bad{border-color:rgba(232,194,106,.42); background:rgba(232,194,106,.05); font-size:14px}
+  textarea.cell.opt.bad:focus{border-color:var(--near); background:rgba(232,194,106,.09)}
+  textarea.cell.optnote{flex:1; min-width:0; font-size:12.5px; background:transparent; border-style:dashed; padding:5px 7px}
+
+  .altwrap{margin-top:9px; padding-top:8px; border-top:1px dashed var(--line)}
+  .altlab{
+    font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--faint); margin-bottom:4px;
+  }
+  .altrow{display:flex; gap:5px; align-items:flex-start; margin-bottom:4px}
+  .altrow .del{color:var(--bad); padding:2px 6px; flex:0 0 auto; font-size:15px; line-height:1; opacity:.5}
+  .altrow:hover .del{opacity:1}
+  textarea.cell.alt{flex:1; min-width:0; font-size:13.5px; padding:5px 8px; background:transparent; border-style:dashed}
+  textarea.cell.alt:focus{background:var(--panel); border-style:solid}
+  .cellnote{font-size:11.5px; color:var(--faint); margin-top:4px; line-height:1.4}
+
+  .choice-row{display:flex; gap:6px; align-items:flex-start; margin-bottom:5px}
+  .choice-row input[type=radio]{width:auto; flex:0 0 auto; accent-color:var(--accent); margin:9px 0 0}
+  .choice-row .ci{flex:1; min-width:0}
+  .choice-row .del, .excard .del{color:var(--bad); padding:2px 7px; flex:0 0 auto; font-size:16px; line-height:1}
+
+  /* ---- examples: one card each, Swedish over English, always fully visible ---- */
+  .excard{
+    position:relative; border:1px solid var(--line); border-radius:8px;
+    padding:7px 24px 7px 8px; margin-bottom:6px; background:var(--bg);
+    container-type:inline-size;
+  }
+  .excard .del{position:absolute; top:4px; right:2px; opacity:.45}
+  .excard:hover .del{opacity:1}
+  .expair{display:flex; flex-direction:column; gap:5px}
+  /* side by side only when this column is actually wide enough for it */
+  @container (min-width:330px){ .expair{flex-direction:row} .exf{flex:1; min-width:0} }
+  .exf{display:flex; gap:6px; align-items:flex-start}
+  .exlab{
+    flex:0 0 auto; font-size:9.5px; font-weight:700; letter-spacing:.08em; line-height:1;
+    padding:5px 4px; border-radius:4px; margin-top:3px;
+  }
+  .exlab.sv{color:#8fc0ff; background:rgba(110,168,254,.14)}
+  .exlab.en{color:#9aa4b8; background:rgba(152,160,179,.13)}
+  textarea.ex{flex:1; min-width:0; font-size:13.5px; padding:5px 8px}
+  textarea.ex.sv{color:#cfe0ff; border-color:rgba(110,168,254,.35)}
+  textarea.ex.en{color:var(--dim); border-color:var(--line)}
+  textarea.ex.sv:focus{border-color:var(--accent)}
+  textarea.ex.en:focus{border-color:#7d8698}
+  .gapfields .gaprow{display:flex; gap:7px; align-items:center; margin-bottom:5px}
+  .gapfields .gn{
+    width:20px; height:20px; flex:0 0 auto; border-radius:5px; background:var(--panel2);
+    color:var(--faint); font-size:11px; display:grid; place-items:center;
+  }
+  tr.detail > td{background:var(--bg); padding:16px 14px 14px}
+  .detail-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0 18px}
+
+  .vpanel{border-radius:10px; padding:12px 15px; margin-bottom:14px; font-size:14px}
+  .vpanel.ok{border:1px solid var(--good); background:rgba(94,207,141,.08); color:#b6f0cf}
+  .vpanel.err{border:1px solid var(--bad); background:rgba(240,121,107,.08)}
+  .vpanel ul{margin:8px 0 0; padding-left:20px; color:#ffc2b9}
+  .vpanel li{margin-bottom:3px}
+  .prev{font-size:17px; padding:10px 12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; margin-top:6px}
+  .prev b{color:var(--good); font-weight:600}
+
+  /* ================= LESSONS ================= */
+  .badge{
+    font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent);
+    background:rgba(110,168,254,.12); border-radius:5px; padding:2px 7px; margin-left:8px; font-weight:600;
+  }
+  .steps{margin:0 0 18px; padding:0; list-style:none}
+  .step-row{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:11px 15px; margin-bottom:7px;
+  }
+  .step-row:hover{border-color:#3f465c; background:var(--panel2)}
+  .step-row.now{border-color:var(--accent)}
+  .step-row .n{
+    width:26px; height:26px; border-radius:50%; background:var(--panel2); color:var(--dim);
+    display:grid; place-items:center; font-size:13px; flex:0 0 auto;
+  }
+  .step-row.done .n{background:rgba(94,207,141,.2); color:var(--good)}
+  .step-row .m{margin-left:auto; color:var(--dim); font-size:13px; white-space:nowrap}
+  .lead{font-size:17px; margin:0 0 18px; white-space:pre-wrap}
+  .exlist{margin:0 0 22px}
+  .exlist .e{padding:11px 0; border-bottom:1px solid var(--line)}
+  .exlist .e .sv{font-size:20px}
+  .exlist .e .en{color:var(--dim); margin-top:1px}
+  .exlist.noen .e .en{visibility:hidden}
+  .notice{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:18px}
+  .notice .q{font-size:17px; margin:0}
+  .notice .a{margin:12px 0 0; padding-top:12px; border-top:1px solid var(--line); white-space:pre-wrap}
+  #qLesson .disc{margin:0 0 20px; border-top:0; padding-top:0}
+  #qLesson .exlist{margin:0}
+  #qLesson .exlist .e{padding:6px 0}
+  #qLesson .exlist .e .sv{font-size:16px}
+
+  .stepq{display:grid; grid-template-columns:104px 1fr 1fr 34px 34px; gap:7px; align-items:start; margin-bottom:6px}
+  .stepq .more:disabled{opacity:.25}
+  @media(max-width:700px){ .stepq{grid-template-columns:1fr 34px 34px} .stepq > :nth-child(-n+3){grid-column:1/-1} }
+
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+    padding:10px 18px; opacity:0; transition:.25s; pointer-events:none;
+  }
+  .toast.on{opacity:1}
+  @media(max-width:700px){ header{flex-wrap:wrap; gap:8px; padding:10px 14px} header .crumb{display:none} }
+  @media(max-width:560px){ .prompt{font-size:20px} main{padding:20px 14px 60px} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"></rect><rect x="5" width="2" height="10" fill="#FECC00"></rect><rect y="4" width="16" height="2" fill="#FECC00"></rect></svg>Swedish Trainer</h1>
+  <div class="tabs">
+    <button class="tab on" id="tabPractise">Practise</button>
+    <button class="tab" id="tabEdit">Edit</button>
+  </div>
+  <span class="crumb" id="crumb"></span>
+  <span class="sp"></span>
+  <button class="btn sm ghost hide" id="btnNotes">Notes</button>
+  <button class="btn sm ghost hide" id="btnQuit">End session</button>
+  <button class="btn sm ghost" id="btnHome">Decks</button>
+</header>
+
+<main>
+  <!-- ================= LOAD SCREEN ================= -->
+  <div class="wrap" id="screenLoad">
+    <div id="sharedWrap" class="hide">
+      <h2>Lessons</h2>
+      <p class="sub">Choose a lesson to start. Your progress is saved in this browser only.</p>
+      <div id="sharedList" style="margin-bottom:34px"></div>
+    </div>
+    <h2>Your decks</h2>
+    <p class="sub">Drop a deck JSON file anywhere on this page to add it. Decks stay here until you remove them.</p>
+
+    <div id="drop">
+      <b>Drop deck .json files here</b>
+      <span>or <button class="btn sm" id="btnPick">choose files</button></span>
+      <input type="file" id="file" accept=".json,application/json" multiple="" style="display:none">
+    </div>
+
+    <div id="deckList"></div>
+
+    <details class="disc" style="margin-top:26px">
+      <summary>For teachers</summary>
+      <div class="disc-body" style="color:var(--dim); font-size:14px">
+        <p style="margin:0 0 10px"><b>To make or change a lesson:</b> open the Edit tab. Choose a lesson from the
+          list, or press <b>New lesson from template</b>. Change the text, then press <b>Download .json</b>.
+          Send the file to your students. They drop it on this page.</p>
+        <p style="margin:0 0 10px"><b>To share a lesson that is in the list above:</b> open it and press
+          <b>Copy link for students</b>. The link opens the lesson directly.</p>
+        <p style="margin:0 0 10px">
+          <a class="dl" href="https://storage.googleapis.com/audio-language-trainer-stories/teacher-guide.html">Read the teacher's guide</a>
+          <span> — building decks for your students, checking the ones they build themselves,
+          and what each question type is for.</span>
+        </p>
+        <p style="margin:0 0 10px">
+          <a class="dl" href="https://storage.googleapis.com/audio-language-trainer-stories/swedish-deck-skill.zip" download="">Download the Claude skill</a>
+          <span> — the instructions Claude follows when writing a deck. Upload the zip as it is,
+          under <b>Settings → Capabilities → Skills</b>. Don't unzip it first.</span>
+        </p>
+        <p style="margin:0">
+          <a class="dl" href="https://storage.googleapis.com/audio-language-trainer-stories/sample-deck.json" download="">Download a sample deck</a>
+          <span> — seven questions, one of each type. Drop it on this page to try it, or open it
+          on the Edit tab to see how a deck is put together.</span>
+        </p>
+      </div>
+    </details>
+
+    <details class="disc">
+      <summary>Pop-up dictionary extensions (Yomitan) not working?</summary>
+      <div class="disc-body" style="color:var(--dim); font-size:14px">
+        <p style="margin:0 0 8px">Chrome extensions cannot touch pages opened from your hard disk unless you
+        allow it explicitly. This is the usual cause and it is not something a page can fix from its side.</p>
+        <p style="margin:0 0 8px">Go to <b>chrome://extensions</b> → Yomitan → <b>Details</b> → turn on
+        <b>Allow access to file URLs</b>, then reload this page.</p>
+        <p style="margin:0">Everything here is plain selectable text with <code>lang="sv"</code> set, including
+        the words inside the answer buttons and word tiles, so once the extension can see the page it can
+        scan any of it.</p>
+      </div>
+    </details>
+
+    <div class="row">
+      <span class="sp"></span>
+      <button class="btn sm ghost" id="btnImport">Import progress</button>
+      <input type="file" id="progFile" accept=".json,application/json" style="display:none">
+      <button class="btn sm ghost" id="btnExport">Export progress</button>
+      <button class="btn sm ghost" id="btnWipe">Reset all progress</button>
+    </div>
+  </div>
+
+  <!-- ================= DECK SCREEN ================= -->
+  <div class="wrap hide" id="screenDeck">
+    <h2 id="deckTitle"></h2>
+    <p class="sub" id="deckDesc"></p>
+
+    <div id="lessonBox" class="hide"></div>
+
+    <div id="practiceCfg">
+    <div id="deckNotes"></div>
+
+    <div class="label">What to practise</div>
+    <div class="chips" id="modeChips"></div>
+
+    <div id="tagWrap">
+      <div class="label">Topics</div>
+      <div class="chips" id="tagChips"></div>
+    </div>
+
+    <div class="label">Exercise types</div>
+    <div class="chips" id="typeChips"></div>
+
+    <div class="label">Session length</div>
+    <div class="chips" id="lenChips"></div>
+
+    <div class="row">
+      <button class="btn primary" id="btnStart">Start</button>
+      <span id="startCount" style="color:var(--dim)"></span>
+    </div>
+    </div>
+
+    <div class="row">
+      <span class="sp"></span>
+      <button class="btn sm ghost" id="btnRemove">Remove deck</button>
+    </div>
+  </div>
+
+  <!-- ================= SESSION SCREEN ================= -->
+  <div class="wrap hide" id="screenSession">
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="kind" id="qKind"></div>
+    <div id="qLesson"></div>
+    <div id="qBody"></div>
+    <div id="qFeedback"></div>
+    <div class="row" id="qActions"></div>
+  </div>
+
+  <!-- ================= LESSON STUDY / WRITING SCREEN ================= -->
+  <div class="wrap hide" id="screenStudy">
+    <div class="progress"><i id="stBar" style="width:0%"></i></div>
+    <div class="kind" id="stKind"></div>
+    <div id="stBody"></div>
+    <div class="row" id="stActions"></div>
+  </div>
+
+  <!-- ================= EDITOR SCREEN ================= -->
+  <div class="wrap wide hide" id="screenEdit">
+    <div class="ed-bar" id="edBar"></div>
+    <div id="edBody"></div>
+  </div>
+
+  <!-- ================= SUMMARY SCREEN ================= -->
+  <div class="wrap hide" id="screenSummary">
+    <h2>Session done</h2>
+    <div class="big" id="score"></div>
+    <p class="sub" id="scoreSub"></p>
+    <div id="missList"></div>
+    <div class="row">
+      <button class="btn primary hide" id="btnRedrill">Drill what I missed</button>
+      <button class="btn" id="btnAgain">Same again</button>
+      <button class="btn ghost" id="btnBackDeck">Back to deck</button>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   STORAGE
+   ============================================================ */
+const LS = 'svtrainer.v1';
+let store = { decks:{}, stats:{} };
+try { const raw = localStorage.getItem(LS); if (raw) store = JSON.parse(raw); } catch(e){}
+store.decks = store.decks || {}; store.stats = store.stats || {}; store.prefs = store.prefs || {}; store.lessons = store.lessons || {};
+delete store.prefs.open_ans;   // the answer section is no longer sticky; drop any saved state
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(store)); }catch(e){ toast('Could not save — storage full?'); } }
+
+function statOf(deckId, itemId){
+  const d = store.stats[deckId] || (store.stats[deckId] = {});
+  return d[itemId] || (d[itemId] = { seen:0, correct:0, wrong:0, last:null, ts:0 });
+}
+function record(deckId, itemId, ok){
+  const s = statOf(deckId, itemId);
+  s.seen++; ok ? s.correct++ : s.wrong++;
+  s.last = ok ? 'correct' : 'wrong'; s.ts = Date.now();
+  save();
+}
+
+/* ============================================================
+   SMALL HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+let toastT;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
+
+function norm(s){
+  return String(s==null?'':s)
+    .toLowerCase()
+    .replace(/[‘’]/g,"'").replace(/[“”]/g,'"')
+    .replace(/[.,!?;:"'…\-–—()]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function lev(a,b){
+  if(a===b) return 0;
+  const m=a.length, n=b.length;
+  if(!m) return n; if(!n) return m;
+  let prev=new Array(n+1), cur=new Array(n+1);
+  for(let j=0;j<=n;j++) prev[j]=j;
+  for(let i=1;i<=m;i++){
+    cur[0]=i;
+    for(let j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    [prev,cur]=[cur,prev];
+  }
+  return prev[n];
+}
+// returns {r:'correct'|'near'|'wrong', match, dist}
+function checkTyped(input, answers){
+  const n = norm(input);
+  if(!n) return { r:'wrong', match:answers[0], dist:99 };
+  for(const a of answers) if(n === norm(a)) return { r:'correct', match:a, dist:0 };
+  let best=Infinity, bm=answers[0];
+  for(const a of answers){ const d=lev(n, norm(a)); if(d<best){ best=d; bm=a; } }
+  const tol = norm(bm).length > 14 ? 2 : 1;
+  if(best <= tol) return { r:'near', match:bm, dist:best };
+  return { r:'wrong', match:bm, dist:best };   // bm = closest accepted variant, for the diff
+}
+
+/* ============================================================
+   WORDLE-STYLE DIFF
+   green = right word, right place
+   amber = right word wrong place, or one/two letters off
+   red   = not in the answer at all
+   ============================================================ */
+function wnorm(w){
+  return String(w).toLowerCase()
+    .replace(/[‘’]/g,"'").replace(/[“”]/g,'"')
+    .replace(/^[^a-zà-öø-ÿ0-9]+/i,'').replace(/[^a-zà-öø-ÿ0-9']+$/i,'');
+}
+function tok(s){
+  return String(s==null?'':s).trim().split(/\s+/)
+    .map(w=>({ raw:w, n:wnorm(w) })).filter(t=>t.n);
+}
+// longest common subsequence: returns aligned index pairs
+function lcsPairs(A,B){
+  const m=A.length, n=B.length;
+  if(!m || !n) return [];
+  const dp=[]; for(let i=0;i<=m;i++) dp.push(new Int32Array(n+1));
+  for(let i=m-1;i>=0;i--)
+    for(let j=n-1;j>=0;j--)
+      dp[i][j] = A[i]===B[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  const pairs=[]; let i=0,j=0;
+  while(i<m && j<n){
+    if(A[i]===B[j]){ pairs.push([i,j]); i++; j++; }
+    else if(dp[i+1][j] >= dp[i][j+1]) i++;
+    else j++;
+  }
+  return pairs;
+}
+function wordDiff(userStr, answerStr){
+  const U=tok(userStr), A=tok(answerStr);
+  const un=U.map(t=>t.n), an=A.map(t=>t.n);
+  const state=new Array(U.length).fill('bad');
+  const match=new Array(U.length).fill(null);   // which answer word each one lines up with
+  const used=new Array(A.length).fill(false);
+  lcsPairs(un,an).forEach(([i,j])=>{ state[i]='good'; used[j]=true; match[i]=an[j]; });
+  for(let i=0;i<U.length;i++){
+    if(state[i]!=='bad') continue;
+    let k=-1;
+    for(let j=0;j<A.length;j++) if(!used[j] && an[j]===un[i]){ k=j; break; }
+    if(k>=0){ state[i]='move'; used[k]=true; match[i]=an[k]; continue; }
+    let best=Infinity, bj=-1;
+    for(let j=0;j<A.length;j++){ if(used[j]) continue; const d=lev(un[i],an[j]); if(d<best){ best=d; bj=j; } }
+    if(bj>=0 && best <= (an[bj].length>=6 ? 2 : 1)){ state[i]='near'; used[bj]=true; match[i]=an[bj]; }
+  }
+  return { U, state, match, missing: A.filter((t,j)=>!used[j]).map(t=>t.raw) };
+}
+
+/* Letter-level marking inside a single word.
+   Walks the answer, so a letter you left out shows up in the place it belongs:
+   an extra or wrong letter goes red, a missing one is a caret while the answer
+   is still hidden and the actual letter once it isn't. */
+function charMarks(userWord, ansWord, blind){
+  const u=[...String(userWord)], a=[...String(ansWord)];
+  const pairs = lcsPairs(u,a);
+  const aToU = new Map(pairs.map(p=>[p[1],p[0]]));
+  const out=[]; let pi=0;
+  for(let j=0;j<a.length;j++){
+    if(aToU.has(j)){
+      const uj=aToU.get(j);
+      while(pi<uj){ out.push({t:'extra', c:u[pi]}); pi++; }
+      out.push({t:'ok', c:u[uj]}); pi=uj+1;
+    } else out.push({t:'miss', c:a[j]});
+  }
+  while(pi<u.length){ out.push({t:'extra', c:u[pi]}); pi++; }
+
+  // a missing letter next to a stray one is really one wrong letter (a for å),
+  // so collapse the pair rather than reporting it twice
+  const merged=[];
+  for(const m of out){
+    const p = merged[merged.length-1];
+    if(p && p.t==='miss'  && m.t==='extra'){ merged[merged.length-1]={t:'sub', c:m.c, want:p.c}; continue; }
+    if(p && p.t==='extra' && m.t==='miss' ){ merged[merged.length-1]={t:'sub', c:p.c, want:m.c}; continue; }
+    merged.push(m);
+  }
+  return merged.map(m =>
+      m.t==='ok'    ? esc(m.c)
+    : m.t==='extra' ? '<span class="c bad">'+esc(m.c)+'</span>'
+    : m.t==='sub'   ? '<span class="c bad">'+esc(m.c)+'</span>'
+                    + (blind ? '' : '<span class="c miss">'+esc(m.want)+'</span>')
+    : blind         ? '<span class="c gapmark" title="a letter is missing here">‸</span>'
+                    : '<span class="c miss">'+esc(m.c)+'</span>'
+  ).join('');
+}
+// letter-level, for single-word answers.
+// blind = show only how many letters are missing, not which ones.
+function charDiffHtml(userStr, answerStr, blind){
+  const u=[...wnorm(userStr)], a=[...wnorm(answerStr)];
+  const pairs = lcsPairs(u,a);
+  const keepU = new Set(pairs.map(p=>p[0]));
+  const keepA = new Set(pairs.map(p=>p[1]));
+  let h = '<div class="diff" lang="sv">'+u.map((c,i)=>'<span class="c '+(keepU.has(i)?'good':'bad')+'">'+esc(c)+'</span>').join('')+'</div>';
+  const missing = a.filter((c,j)=>!keepA.has(j));
+  if(missing.length){
+    h += blind
+      ? '<div class="blindcount">'+missing.length+' letter'+(missing.length>1?'s':'')+' missing.</div>'
+      : '<div class="diff" style="margin-top:2px" lang="sv">'
+        + a.map((c,j)=>'<span class="c '+(keepA.has(j)?'good':'miss')+'">'+esc(c)+'</span>').join('')
+        + '<span class="diff-missing" style="margin-left:10px">letters you left out</span></div>';
+  }
+  return h;
+}
+function diffHtml(userStr, answerStr, blind){
+  if(!tok(userStr).length) return '<div class="diff" style="color:var(--faint)">(nothing written)</div>';
+  const singleWord = tok(answerStr).length===1 && tok(userStr).length===1;
+  if(singleWord) return charDiffHtml(userStr, answerStr, blind);
+  const d = wordDiff(userStr, answerStr);
+  let anyLetters = false;
+  let h = '<div class="diff" lang="sv">'+d.U.map((t,i)=>{
+    // a misspelt word is amber, but the offending letters inside it are marked
+    if(d.state[i]==='near' && d.match[i]){
+      anyLetters = true;
+      return '<span class="w near">'+charMarks(t.n, d.match[i], blind)+'</span>';
+    }
+    return '<span class="w '+d.state[i]+'">'+esc(t.raw)+'</span>';
+  }).join('')+'</div>';
+  if(d.missing.length){
+    h += blind
+      ? '<div class="blindcount">'+d.missing.length+' word'+(d.missing.length>1?'s':'')+' of the answer missing.</div>'
+      : '<div class="diff-missing">Missing: '+d.missing.map(esc).join(' · ')+'</div>';
+  }
+  h += '<div class="diff-key"><b class="k-good">green</b> right word, right place · '
+     + '<b class="k-near">amber</b> right word, wrong place or misspelt · '
+     + '<b class="k-bad">red</b> not in the answer'
+     + (anyLetters ? ' · inside an amber word the <b class="k-bad">marked letters</b> are the wrong ones'
+                   + (blind ? ', and <b class="k-near">‸</b> is a letter you left out' : '') : '')
+     + '</div>';
+  return h;
+}
+
+/* ---- speech ---- */
+let svVoice = null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  svVoice = vs.find(v=>/^sv/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text){
+  if(!('speechSynthesis' in window)) return toast('No speech support in this browser');
+  if(!svVoice) toast('No Swedish voice installed — using default');
+  const u = new SpeechSynthesisUtterance(text);
+  if(svVoice) u.voice = svVoice;
+  u.lang='sv-SE'; u.rate=0.92;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-speak]');
+  if(b){ e.preventDefault(); speak(b.getAttribute('data-speak')); }
+});
+// Swedish text + speak button
+function sv(text, cls){
+  if(text==null || text==='') return '';
+  return '<span class="sv '+(cls||'')+'" lang="sv">'+esc(text)+'</span>'
+       + ' <button class="speak" data-speak="'+esc(text)+'" title="Hear it" aria-label="Hear it"></button>';
+}
+
+/* ============================================================
+   DECK LOADING
+   ============================================================ */
+const TYPES = ['flashcard','mc','translate','cloze','build','correct','inflect'];
+const TYPE_LABEL = {
+  flashcard:'Flashcards', mc:'Multiple choice', translate:'Translation',
+  cloze:'Fill the gap', build:'Sentence building', correct:'Fix the mistake', inflect:'Word forms'
+};
+
+/* ------------------------------------------------------------
+   THE ITEM SHAPE
+
+   Every type shares the same core, which is what makes the editor
+   a flat table rather than seven different forms:
+
+     id, type, question, answer, alt_answers, hint, explanation,
+     examples[{sv,en}], tags, question_lang, answer_lang
+
+   `answer` is always an object:
+
+     "answer": {
+       "correct":       ["gick", "men"],   the pieces of the right answer, in order
+       "other_options": ["går", "och"]     decoys, mixed in when the student picks
+     }
+
+   One "piece" for most types. For cloze it is one per gap; for build one per
+   tile. Whatever the student picks from is simply correct + other_options,
+   shuffled — so the options can never drift out of sync with the answer, and
+   the red herrings are not tucked away in a separate field.
+
+   The only things outside that:
+     mc       option_notes   {option text: feedback if picked}
+     mc/cloze translation    English gloss of the question
+   ------------------------------------------------------------ */
+const CORE = ['id','type','question','answer','alt_answers','hint','explanation',
+              'examples','tags','question_lang','answer_lang'];
+const EXTRAS = {
+  flashcard:[], mc:['option_notes','translation'], translate:[],
+  cloze:['translation'], build:[], correct:[], inflect:[]
+};
+/* how many pieces the answer has, and whether the student picks from options */
+const PIECES = { flashcard:'one', mc:'one', translate:'one', correct:'one', inflect:'one',
+                 cloze:'per-gap', build:'tiles' };
+const PICKS  = { mc:true, cloze:true, build:true };
+// default direction of each type: [question_lang, answer_lang]
+const LANG_DEFAULT = {
+  flashcard:['sv','en'], mc:['sv','sv'], translate:['en','sv'], cloze:['sv','sv'],
+  build:['en','sv'], correct:['sv','sv'], inflect:['en','sv']
+};
+function qLang(it){ return it.question_lang || LANG_DEFAULT[it.type][0]; }
+function aLang(it){ return it.answer_lang  || LANG_DEFAULT[it.type][1]; }
+
+/* ---- gaps: "Igår ___ jag hem." with answers listed separately ---- */
+const GAP_RE = /_{3,}/g;
+function gapCount(q){ return (String(q==null?'':q).match(GAP_RE)||[]).length; }
+function parseGaps(q){
+  const s = String(q==null?'':q), parts=[]; let last=0, m;
+  GAP_RE.lastIndex = 0;
+  while((m = GAP_RE.exec(s))){
+    if(m.index>last) parts.push({ t:'text', v:s.slice(last,m.index) });
+    parts.push({ t:'gap' });
+    last = GAP_RE.lastIndex;
+  }
+  if(last<s.length) parts.push({ t:'text', v:s.slice(last) });
+  return parts;
+}
+/* the one accessor everything goes through */
+function ans(it){
+  const a = (it && it.answer && typeof it.answer==='object' && !Array.isArray(it.answer)) ? it.answer : {};
+  return {
+    correct: Array.isArray(a.correct) ? a.correct : [],
+    other:   Array.isArray(a.other_options) ? a.other_options : []
+  };
+}
+/* what the student picks from: the right pieces and the decoys, shuffled together */
+function optionsFor(it){ const a=ans(it); return shuffle(a.correct.concat(a.other)); }
+/* a gap may accept either of two words, written "gick|for" */
+function gapAnswers(it){
+  return ans(it).correct.map(x => String(x==null?'':x).split('|').map(s=>s.trim()).filter(Boolean));
+}
+function gapsFilled(it){
+  const g = gapAnswers(it); let i=0;
+  return String(it.question==null?'':it.question).replace(GAP_RE, ()=> (g[i++]||[''])[0] || '___');
+}
+/* the whole right answer as one string: tiles joined, gaps listed, otherwise itself */
+function answerText(it){
+  const c = ans(it).correct;
+  if(!c.length) return '';
+  if(it.type==='cloze') return c.join(' · ');
+  return c.join(' ');
+}
+
+/* VALIDATION START: tools/check-swedish.mjs runs this part of the page */
+function validateDeck(obj){
+  const errs=[];
+  if(!obj || typeof obj!=='object') return ['Not a JSON object'];
+  if(!obj.deck || !obj.deck.id) errs.push('Missing deck.id');
+  if(!Array.isArray(obj.items) || !obj.items.length) errs.push('The deck has no items');
+  const ids=new Set();
+  (obj.items||[]).forEach((it,i)=>{
+    const w='item '+(i+1)+(it && it.id?' ('+it.id+')':'');
+    if(!it || !it.id) return errs.push(w+': missing id');
+    if(ids.has(it.id)) errs.push(w+': duplicate id');
+    ids.add(it.id);
+    if(TYPES.indexOf(it.type)<0) return errs.push(w+': unknown type "'+it.type+'"');
+
+    const blank = v => v==null || String(v).trim()==='';
+    if(blank(it.question)) errs.push(w+': the question is empty');
+
+    if(!it.answer || typeof it.answer!=='object' || Array.isArray(it.answer) || !Array.isArray(it.answer.correct)){
+      errs.push(w+': answer must be an object with a "correct" list');
+    } else {
+      const a = ans(it);
+      if(!a.correct.length) errs.push(w+': nothing marked correct');
+      a.correct.forEach((c,ci)=>{ if(blank(c)) errs.push(w+': correct piece '+(ci+1)+' is empty'); });
+      a.other.forEach((o,oi)=>{ if(blank(o)) errs.push(w+': wrong option '+(oi+1)+' is empty'); });
+
+      // a decoy that is also a correct piece would be marked wrong when picked
+      a.other.forEach(o=>{
+        if(a.correct.some(c=>norm(c)===norm(o))) errs.push(w+': "'+o+'" is listed as both correct and a wrong option');
+      });
+
+      if(PIECES[it.type]==='one' && a.correct.length>1)
+        errs.push(w+': this type takes a single correct answer — put the others under "also accept"');
+      if(it.type==='cloze'){
+        const n = gapCount(it.question);
+        if(!n) errs.push(w+': the question has no gap — type ___ where the missing word goes');
+        else if(a.correct.length !== n)
+          errs.push(w+': '+n+' gap'+(n>1?'s':'')+' but '+a.correct.length+' answer'+(a.correct.length===1?'':'s')+' — they must match');
+      }
+      if(it.type==='mc' && a.correct.length + a.other.length < 2)
+        errs.push(w+': needs at least one wrong option to choose between');
+      if(it.type==='build' && a.correct.length < 2)
+        errs.push(w+': add the sentence one tile per box');
+    }
+
+    if(it.examples && !Array.isArray(it.examples)) errs.push(w+': examples must be a list');
+  });
+  if(obj.lesson!=null) validateLesson(obj.lesson, ids, errs);
+  return errs;
+}
+
+/* `lesson` is optional. A deck without it behaves as it always has. */
+function validateLesson(lesson, ids, errs){
+  if(!lesson || !Array.isArray(lesson.steps) || !lesson.steps.length) return errs.push('lesson: needs a "steps" list');
+  const stepIds=new Set();
+  lesson.steps.forEach((s,i)=>{
+    const w='lesson step '+(i+1);
+    if(!s || typeof s!=='object') return errs.push(w+': must be an object');
+    if(!s.id) errs.push(w+': missing id');
+    else if(stepIds.has(s.id)) errs.push(w+': duplicate id "'+s.id+'"');
+    stepIds.add(s.id);
+    if(!s.title) errs.push(w+': missing title');
+    if(s.examples!=null && !Array.isArray(s.examples)) errs.push(w+': examples must be a list');
+    if(s.practice!=null && !Array.isArray(s.practice)) return errs.push(w+': practice must be a list of question ids');
+    (s.practice||[]).forEach(p=>{ if(!ids.has(p)) errs.push(w+': no question has the id "'+p+'"'); });
+    if(!(s.practice||[]).length && !(s.examples||[]).length && !(s.write && s.write.prompt))
+      errs.push(w+': has no examples, practice or writing task');
+  });
+}
+
+/* VALIDATION END */
+function addDeck(obj, filename){
+  const errs = validateDeck(obj);
+  if(errs.length){
+    alert('Could not load '+(filename||'deck')+':\n\n• '+errs.slice(0,12).join('\n• ')+(errs.length>12?'\n• …and '+(errs.length-12)+' more':''));
+    return false;
+  }
+  obj.deck.title = obj.deck.title || obj.deck.id;
+  store.decks[obj.deck.id] = obj;
+  save();
+  return true;
+}
+function readFiles(files){
+  // On the Edit tab, load the file even if it is broken — fixing broken decks is
+  // the whole point of that screen. The practice side stays strict.
+  if(!$('screenEdit').classList.contains('hide')){
+    const f = files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      let obj;
+      try { obj = JSON.parse(r.result); }
+      catch(e){ return alert('Could not parse '+f.name+':\n\n'+e.message); }
+      if(!obj || typeof obj!=='object') return alert(f.name+' is not a deck.');
+      obj.deck  = obj.deck  || { id:'', title:f.name.replace(/\.json$/i,''), description:'' };
+      obj.items = Array.isArray(obj.items) ? obj.items : [];
+      edit = { deck: obj, open:new Set() };
+      show('screenEdit'); renderEditor();
+      toast('Opened in the editor');
+    };
+    r.readAsText(f);
+    return;
+  }
+  let n=0, pending=files.length, lastId=null;
+  const intoEditor = false;
+  [...files].forEach(f=>{
+    const r=new FileReader();
+    r.onload = () => {
+      try {
+        const obj = JSON.parse(r.result);
+        if(addDeck(obj, f.name)){ n++; lastId = obj.deck.id; }
+      }
+      catch(e){ alert('Could not parse '+f.name+':\n'+e.message); }
+      if(--pending===0){
+        renderDecks();
+        if(n) toast(n+' deck'+(n>1?'s':'')+' loaded');
+        if(n && intoEditor && lastId) openEditor(lastId);
+      }
+    };
+    r.readAsText(f);
+  });
+}
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault(); $('drop').classList.add('over');}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault(); if(ev==='drop'||e.target===document.body) $('drop').classList.remove('over');}));
+document.addEventListener('drop', e => { e.preventDefault(); if(e.dataTransfer.files.length) readFiles(e.dataTransfer.files); });
+$('btnPick').onclick = () => $('file').click();
+$('file').onchange = e => { readFiles(e.target.files); e.target.value=''; };
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+function show(which){
+  ['screenLoad','screenDeck','screenSession','screenSummary','screenEdit','screenStudy']
+    .forEach(s=>$(s).classList.toggle('hide', s!==which));
+  $('btnQuit').classList.toggle('hide', which!=='screenSession' && which!=='screenStudy');
+  $('btnNotes').classList.toggle('hide', !(which==='screenSession' && deck && (deck.notes||[]).length && !(session && session.lesson)));
+  $('btnHome').classList.toggle('hide', which==='screenEdit');
+  $('tabEdit').classList.toggle('on', which==='screenEdit');
+  $('tabPractise').classList.toggle('on', which!=='screenEdit');
+  window.scrollTo(0,0);
+  document.querySelector('main').scrollTop = 0;
+}
+
+function deckProgress(d){
+  const st = store.stats[d.deck.id]||{};
+  let seen=0, ok=0;
+  d.items.forEach(it=>{ const s=st[it.id]; if(s&&s.seen){ seen++; if(s.last==='correct') ok++; } });
+  return { seen, ok, total:d.items.length };
+}
+
+function renderDecks(){
+  const list = $('deckList');
+  const ids = Object.keys(store.decks);
+  if(!ids.length){ list.innerHTML = '<p style="color:var(--faint)">No decks yet.</p>'; return; }
+  list.innerHTML = ids.map(id=>{
+    const d=store.decks[id], p=deckProgress(d);
+    const pct = p.total ? Math.round(100*p.ok/p.total) : 0;
+    return '<button class="deck-card" data-deck="'+esc(id)+'">'
+      + '<div><div class="t">'+esc(d.deck.title)+(d.lesson?'<span class="badge">Lesson</span>':'')+'</div>'
+      + '<div class="d">'+esc(d.deck.description||'')+'</div></div>'
+      + '<div class="meta">'+p.total+' items<div class="bar"><i style="width:'+pct+'%"></i></div>'
+      + '<div style="margin-top:4px">'+pct+'% solid</div></div></button>';
+  }).join('');
+  list.querySelectorAll('[data-deck]').forEach(b=> b.onclick = () => openDeck(b.dataset.deck));
+}
+
+/* ============================================================
+   DECK SCREEN + SESSION CONFIG
+   ============================================================ */
+let deck = null;
+let cfg = { mode:'all', tags:new Set(), types:new Set(), len:0 };
+
+function openDeck(id){
+  deck = store.decks[id];
+  cfg = { mode:'all', tags:new Set(), types:new Set(), len:0 };
+  $('deckTitle').textContent = deck.deck.title;
+  $('deckDesc').textContent = deck.deck.description || '';
+  $('crumb').textContent = '· '+deck.deck.title;
+
+  $('deckNotes').innerHTML = (deck.notes||[]).map(n =>
+    '<div class="note-box"><h4>'+esc(n.title||'Note')+'</h4><p>'+esc(n.body||'')+'</p></div>').join('');
+
+  const modes = [['all','Everything'],['new','Only new'],['weak','Struggling'],['old','Least recent']];
+  $('modeChips').innerHTML = modes.map(([k,l])=>'<button class="chip" data-mode="'+k+'">'+l+'</button>').join('');
+
+  const tags = [...new Set(deck.items.flatMap(i=>i.tags||[]))];
+  $('tagWrap').classList.toggle('hide', !tags.length);
+  $('tagChips').innerHTML = tags.map(t=>'<button class="chip" data-tag="'+esc(t)+'">'+esc(t)+'</button>').join('');
+
+  const present = TYPES.filter(t => deck.items.some(i=>i.type===t));
+  $('typeChips').innerHTML = present.map(t=>'<button class="chip" data-type="'+t+'">'+TYPE_LABEL[t]+'</button>').join('');
+
+  $('lenChips').innerHTML = [[10,'10'],[20,'20'],[0,'All']].map(([v,l])=>'<button class="chip" data-len="'+v+'">'+l+'</button>').join('');
+
+  $('screenDeck').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    if(c.dataset.mode!=null){ cfg.mode=c.dataset.mode; }
+    else if(c.dataset.len!=null){ cfg.len=+c.dataset.len; }
+    else if(c.dataset.tag!=null){ cfg.tags.has(c.dataset.tag)?cfg.tags.delete(c.dataset.tag):cfg.tags.add(c.dataset.tag); }
+    else if(c.dataset.type!=null){ cfg.types.has(c.dataset.type)?cfg.types.delete(c.dataset.type):cfg.types.add(c.dataset.type); }
+    paintCfg();
+  });
+  paintCfg();
+  renderLessonBox();
+  show('screenDeck');
+}
+
+function paintCfg(){
+  $('screenDeck').querySelectorAll('.chip').forEach(c=>{
+    let on=false;
+    if(c.dataset.mode!=null) on = cfg.mode===c.dataset.mode;
+    else if(c.dataset.len!=null) on = cfg.len===+c.dataset.len;
+    else if(c.dataset.tag!=null) on = cfg.tags.has(c.dataset.tag);
+    else if(c.dataset.type!=null) on = cfg.types.has(c.dataset.type);
+    c.classList.toggle('on', on);
+  });
+  const n = pool().length;
+  $('startCount').textContent = n ? n+' item'+(n>1?'s':'')+' selected' : 'nothing matches those filters';
+  $('btnStart').disabled = !n;
+}
+
+function pool(){
+  const st = store.stats[deck.deck.id]||{};
+  let items = deck.items.filter(it=>{
+    if(cfg.types.size && !cfg.types.has(it.type)) return false;
+    if(cfg.tags.size && !(it.tags||[]).some(t=>cfg.tags.has(t))) return false;
+    const s = st[it.id];
+    if(cfg.mode==='new') return !s || !s.seen;
+    if(cfg.mode==='weak') return s && s.seen && (s.last==='wrong' || s.correct/s.seen < 0.7);
+    return true;
+  });
+  if(cfg.mode==='old'){
+    items.sort((a,b)=>((st[a.id]||{}).ts||0)-((st[b.id]||{}).ts||0));
+  } else {
+    items = shuffle(items);
+  }
+  return cfg.len ? items.slice(0,cfg.len) : items;
+}
+
+$('btnStart').onclick = () => startSession(pool());
+$('btnRemove').onclick = () => {
+  if(!confirm('Remove "'+deck.deck.title+'"? Progress for it is kept in case you re-add it.')) return;
+  delete store.decks[deck.deck.id]; save(); renderDecks(); show('screenLoad'); $('crumb').textContent='';
+};
+$('btnHome').onclick = () => {
+  if(session && !session.lesson && session.items.length && !confirm('End this session?')) return;
+  session=null; run=null; $('crumb').textContent=''; renderDecks(); show('screenLoad');
+};
+$('btnQuit').onclick = () => {
+  if(run){ run=null; session=null; openDeck(deck.deck.id); return; }   // lesson progress is already saved
+  finish();
+};
+$('btnNotes').onclick = () => {
+  alert((deck.notes||[]).map(n=>(n.title?n.title+'\n':'')+ (n.body||'')).join('\n\n———\n\n'));
+};
+
+/* ============================================================
+   SESSION ENGINE
+   ============================================================ */
+let session = null;   // {items, idx, results:[{item, r}], answered:bool}
+let current = null;   // {item, submit(), graded}
+
+function startSession(items){
+  if(!items.length) return;
+  run = null;
+  session = { items, idx:0, results:[] };
+  show('screenSession');
+  renderQ();
+}
+
+function renderQ(){
+  const it = session.items[session.idx];
+  current = { item: it, done:false, scored:false, hintShown:false };
+  $('progBar').style.width = (100*session.idx/session.items.length)+'%';
+  $('qKind').textContent = TYPE_LABEL[it.type] + '  ·  ' + (session.idx+1) + ' of ' + session.items.length;
+  $('qFeedback').innerHTML=''; $('qFeedback').className='';
+  $('qActions').innerHTML='';
+  $('qLesson').innerHTML='';
+  if(session.lesson) lessonHeader(it);
+  RENDER[it.type](it);
+}
+
+/* ---- action bar helpers ---- */
+function actions(buttons){
+  $('qActions').innerHTML='';
+  if(!buttons) return;
+  buttons.forEach(b=>{
+    if(b==='spacer'){ const s=document.createElement('span'); s.className='sp'; $('qActions').appendChild(s); return; }
+    const el=document.createElement('button');
+    el.className='btn '+(b.kind||''); el.textContent=b.label; el.onclick=b.fn;
+    if(b.id) el.id=b.id;
+    $('qActions').appendChild(el);
+  });
+}
+function hintButton(it){
+  if(!it.hint) return null;
+  return { label:'Hint', kind:'sm ghost', fn:function(){
+    if(current.hintShown) return;
+    current.hintShown = true;
+    const d=document.createElement('div'); d.className='hintline'; d.textContent='Hint: '+it.hint;
+    $('qBody').appendChild(d);
+  }};
+}
+function nextButton(){
+  return { label: session.idx+1 < session.items.length ? 'Next' : 'Finish', kind:'primary', id:'btnNext', fn:advance };
+}
+function advance(){
+  session.idx++;
+  if(session.lesson) return lessonAdvance();
+  if(session.idx >= session.items.length) finish();
+  else renderQ();
+}
+
+/* ---- collapsible reveals; open/closed state is remembered ---- */
+/* `remember` sections reopen the way you last left them. The answer is never one
+   of those — showing it is giving up, and that should always be a deliberate
+   click rather than something that quietly stays on from a question ago. */
+function disclosure(key, label, inner, remember){
+  const open = remember && !!store.prefs['open_'+key];
+  return '<details class="disc"'+(remember?' data-k="'+key+'"':'')+(open?' open':'')+'>'
+       + '<summary>'+esc(label)+'</summary>'
+       + '<div class="disc-body">'+inner+'</div></details>';
+}
+function wireDisclosures(root){
+  root.querySelectorAll('details[data-k]').forEach(d=>{
+    d.addEventListener('toggle', ()=>{ store.prefs['open_'+d.dataset.k] = d.open; save(); });
+  });
+}
+
+/* ---- grading ----
+   Nothing is revealed automatically when you get it wrong. You see the verdict,
+   then choose: colours first (which words are off, without saying what they should
+   be), have another go, or give up and show the answer. The score is recorded on
+   the first attempt only, so retrying is free.                                  */
+function grade(r, opts){
+  opts = opts||{};
+  if(current.done) return;
+  current.done = true;
+  const it = current.item;
+  const ok = r === 'correct';
+
+  if(!current.scored){
+    current.scored = true;
+    if(!session.preview) record(deck.deck.id, it.id, ok);   // editor previews are not scored
+    session.results.push({ item:it, r:r });
+    if(session.lesson) lessonResult(it, r);
+  }
+
+  const verdict = ok ? 'Rätt.'
+    : (r==='near' ? 'Almost — a letter or two off.' : 'Not quite.');
+  const fb = $('qFeedback');
+  fb.className = 'feedback '+r;
+
+  const answerBlock =
+      (opts.answerHtml ? '<div class="ans">'+opts.answerHtml+'</div>' : '')
+    + (opts.extra ? '<div class="why" style="margin-bottom:6px">'+opts.extra+'</div>' : '')
+    + (it.explanation ? '<div class="why">'+esc(it.explanation)+'</div>' : '');
+
+  let html = '<div class="verdict">'+verdict+'</div>';
+  // opts.reveal: the answer is already visible on screen (flashcard back, highlighted
+  // choice), so there is nothing to hide.
+  if(ok || opts.reveal){
+    html += answerBlock;
+  } else {
+    if(opts.diff) html += disclosure('diff', 'Show me the colours', diffHtml(opts.diff.user, opts.diff.answer, true), true);
+    if(answerBlock) html += disclosure('ans', 'Show me the answer', answerBlock);   // never remembered
+  }
+  fb.innerHTML = html;
+  wireDisclosures(fb);
+
+  const btns = [];
+  if(!ok && current.retry){
+    btns.push({ label:'Have another go', kind:'primary', id:'btnRetry', fn:function(){
+      current.done = false;
+      fb.innerHTML=''; fb.className='';
+      current.retry();
+      actions(current.baseButtons);
+    }});
+    btns.push({ label: session.idx+1 < session.items.length ? 'Next' : 'Finish', kind:'', id:'btnNext', fn:advance });
+  } else {
+    btns.push(nextButton());
+  }
+  if(!ok && opts.override !== false){
+    btns.push({ label:'I was right', kind:'sm ghost', fn:function(){
+      if(current.overridden) return;
+      current.overridden = true;
+      if(!session.preview){
+        const s = statOf(deck.deck.id, it.id);
+        s.correct++; s.wrong = Math.max(0, s.wrong-1); s.last='correct'; save();
+      }
+      const res = session.results.find(x=>x.item===it); if(res) res.r='correct';
+      if(session.lesson) lessonResult(it, 'correct', true);
+      fb.className='feedback correct';
+      fb.querySelector('.verdict').textContent = 'Marked as correct.';
+      toast('Counted as correct');
+    }});
+  }
+  btns.push('spacer');
+  actions(btns);
+  // in a lesson, Enter after a mistake means another go rather than moving on
+  const nb=(session.lesson && $('btnRetry')) || $('btnNext'); if(nb) nb.focus();
+}
+
+/* Buttons shown before answering — kept so "Have another go" can restore them. */
+function baseActions(btns){ current.baseButtons = btns; actions(btns); }
+
+/* ============================================================
+   RENDERERS — one per template
+   ============================================================ */
+const RENDER = {};
+
+/* Swedish text gets a speak button; English does not. */
+function langHtml(text, lang){ return lang==='sv' ? sv(text) : esc(text); }
+function examplesHtml(it){
+  const ex = (it.examples||[]).filter(e=>e && (e.sv||e.en));
+  if(!ex.length) return '';
+  return '<div style="margin-top:10px">' + ex.map(e=>
+      '<div style="margin-bottom:6px">'
+    + (e.sv?sv(e.sv):'')
+    + (e.en?'<div style="color:var(--faint)">'+esc(e.en)+'</div>':'')
+    + '</div>').join('') + '</div>';
+}
+
+/* ---------- 1. flashcard ---------- */
+RENDER.flashcard = function(it){
+  $('qBody').innerHTML =
+      '<div class="prompt">'+langHtml(it.question, qLang(it))+'</div>'
+    + '<div class="prompt-sub" id="fcBack" style="visibility:hidden">'
+    +   langHtml(ans(it).correct[0], aLang(it))
+    +   examplesHtml(it)
+    + '</div>';
+  const reveal = () => {
+    $('fcBack').style.visibility='visible';
+    actions([
+      { label:'Didn’t know it', fn:()=>grade('wrong',{override:false, reveal:true}) },
+      { label:'Knew it', kind:'primary', fn:()=>grade('correct') },
+      'spacer'
+    ]);
+  };
+  const btns = [{ label:'Reveal', kind:'primary', fn:reveal }, 'spacer'];
+  const h = hintButton(it); if(h) btns.splice(1,0,h);
+  actions(btns);
+  current.reveal = reveal;
+};
+
+/* ---------- 2. multiple choice ---------- */
+RENDER.mc = function(it){
+  const correctText = ans(it).correct[0];
+  const notes = it.option_notes || {};
+  const order = optionsFor(it);
+  const lang = qLang(it);
+
+  $('qBody').innerHTML =
+      '<div class="prompt">'+langHtml(it.question, lang)+'</div>'
+    + (it.translation ? '<div class="prompt-sub">'+esc(it.translation)+'</div>' : '')
+    + '<div class="choices">'+order.map((c,i)=>
+        '<button class="choice" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'
+      + '<span lang="'+lang+'">'+esc(c)+'</span></button>').join('')
+    + '</div>';
+
+  const btnEls = [...$('qBody').querySelectorAll('.choice')];
+  function pick(i){
+    if(current.done) return;
+    const chosen = order[i];
+    const ok = chosen === correctText;
+    btnEls.forEach((b,j)=>{
+      b.disabled = true;
+      if(order[j] === correctText) b.classList.add('correct');
+      else if(j===i) b.classList.add('wrong');
+    });
+    grade(ok?'correct':'wrong', {
+      answerHtml: ok ? '' : langHtml(correctText, aLang(it)),
+      extra: (notes[chosen] ? esc(notes[chosen]) : '') + examplesHtml(it),
+      override:false, reveal:true
+    });
+  }
+  btnEls.forEach((b,i)=> b.onclick = ()=>pick(i));
+  current.pick = pick;
+  current.nChoices = order.length;
+  const btns=['spacer']; const h=hintButton(it); if(h) btns.unshift(h);
+  actions(btns);
+};
+
+/* ---------- 3. translate ---------- */
+RENDER.translate = function(it){
+  const aL = aLang(it), answers = ans(it).correct.concat(it.alt_answers||[]);
+  $('qBody').innerHTML =
+      '<div class="prompt-sub" style="margin-bottom:4px">'+(aL==='sv'?'Say it in Swedish':'Say it in English')+'</div>'
+    + '<div class="prompt">'+langHtml(it.question, qLang(it))+'</div>'
+    + '<input class="answer" id="ansIn" autocomplete="off" autocapitalize="off" spellcheck="false" '
+    + 'lang="'+aL+'" placeholder="'+(aL==='sv'?'Skriv på svenska…':'Type in English…')+'">';
+  const inp = $('ansIn'); inp.focus();
+  const submit = () => {
+    if(current.done) return;
+    const res = checkTyped(inp.value, answers);
+    inp.disabled = true;
+    grade(res.r, {
+      answerHtml: langHtml(res.match, aL),
+      diff: { user: inp.value, answer: res.match },
+      extra: examplesHtml(it)
+    });
+  };
+  inp.addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); submit(); }});
+  const btns=[{label:'Check', kind:'primary', fn:submit}]; const h=hintButton(it); if(h) btns.push(h);
+  btns.push('spacer');
+  baseActions(btns);
+  current.submit = submit;
+  current.retry = () => { inp.disabled=false; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); };
+};
+
+/* ---------- 4. cloze — question holds ___, answer is one entry per gap ---------- */
+RENDER.cloze = function(it){
+  const parts = parseGaps(it.question);
+  const gaps  = gapAnswers(it);
+  // decoys present means the student picks from a bank; none means they type
+  const useBank = ans(it).other.length > 0;
+  const lang = qLang(it);
+
+  let html = '<div class="cloze-line" lang="'+lang+'">';
+  let gi = 0;
+  parts.forEach(p=>{
+    if(p.t==='text'){ html += esc(p.v); return; }
+    const w = Math.max(90, ((gaps[gi]||[''])[0]||'').length*15);
+    html += useBank
+      ? '<button class="gap" data-g="'+gi+'" style="min-width:'+w+'px">…</button>'
+      : '<input class="gap" data-g="'+gi+'" style="width:'+w+'px" autocomplete="off" autocapitalize="off" spellcheck="false" lang="'+lang+'">';
+    gi++;
+  });
+  html += '</div>';
+  if(it.translation) html += '<div class="prompt-sub" style="margin-top:14px">'+esc(it.translation)+'</div>';
+  if(useBank) html += '<div class="tiles" id="bank" lang="'+lang+'">'
+    + optionsFor(it).map(w=>'<button class="tile" data-w="'+esc(w)+'">'+esc(w)+'</button>').join('') + '</div>';
+  $('qBody').innerHTML = html;
+
+  const gapEls = [...$('qBody').querySelectorAll('[data-g]')];
+  const filled = new Array(gaps.length).fill('');
+
+  if(useBank){
+    let active = 0;
+    const markActive = () => gapEls.forEach((g,i)=> g.style.outline = i===active ? '2px solid var(--accent)' : 'none');
+    gapEls.forEach((g,i)=> g.onclick = () => {
+      if(current.done) return;
+      if(filled[i]){ filled[i]=''; g.textContent='…'; g.classList.remove('filled'); }
+      active = i; markActive();
+    });
+    $('qBody').querySelectorAll('#bank .tile').forEach(t => t.onclick = () => {
+      if(current.done) return;
+      const i = filled.findIndex((v,k)=> k>=active && !v);
+      const target = i>=0 ? i : filled.findIndex(v=>!v);
+      if(target<0) return;
+      filled[target] = t.dataset.w;
+      gapEls[target].textContent = t.dataset.w;
+      gapEls[target].classList.add('filled');
+      active = Math.min(target+1, gaps.length-1); markActive();
+    });
+    markActive();
+  } else {
+    gapEls[0] && gapEls[0].focus();
+    gapEls.forEach(g=> g.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); submit(); }}));
+  }
+
+  function submit(){
+    if(current.done) return;
+    let worst='correct'; const misses=[];
+    gaps.forEach((alts,i)=>{
+      const val = useBank ? filled[i] : (gapEls[i] ? gapEls[i].value : '');
+      const res = checkTyped(val, alts);
+      if(gapEls[i]){
+        gapEls[i].style.outline='none';
+        gapEls[i].style.borderBottomColor = res.r==='correct' ? 'var(--good)' : (res.r==='near' ? 'var(--near)' : 'var(--bad)');
+        if(!useBank) gapEls[i].disabled=true;
+      }
+      if(res.r==='wrong') worst='wrong';
+      else if(res.r==='near' && worst==='correct') worst='near';
+      if(res.r!=='correct'){
+        misses.push('Gap '+(i+1)+': '+(tok(val).length ? diffHtml(val, res.match) : '<span style="color:var(--faint)">(blank)</span>')
+                  + ' <span style="color:var(--faint)">→</span> <b style="color:var(--good)">'+esc(alts[0])+'</b>');
+      }
+    });
+    grade(worst, {
+      answerHtml: langHtml(gapsFilled(it), lang),
+      extra: misses.join('<br>') + examplesHtml(it)
+    });
+  }
+  const btns=[{label:'Check', kind:'primary', fn:submit}]; const h=hintButton(it); if(h) btns.push(h);
+  btns.push('spacer');
+  baseActions(btns);
+  current.submit = submit;
+  current.retry = () => {
+    gapEls.forEach(g=>{ g.disabled=false; g.style.borderBottomColor='var(--accent)'; });
+    if(!useBank && gapEls[0]) gapEls[0].focus();
+  };
+};
+
+/* ---------- 5. build ---------- */
+RENDER.build = function(it){
+  const aL = aLang(it);
+  const answers = [ans(it).correct.join(' ')].concat(it.alt_answers||[]);
+  const tiles = optionsFor(it);
+
+  $('qBody').innerHTML =
+      '<div class="prompt">'+langHtml(it.question, qLang(it))+'</div>'
+    + '<div class="tray" id="tray" lang="'+aL+'"></div>'
+    + '<div class="tiles" id="pool" lang="'+aL+'">'
+    +   tiles.map((w,i)=>'<button class="tile" data-i="'+i+'">'+esc(w)+'</button>').join('')
+    + '</div>';
+
+  const tray=$('tray'), poolEl=$('pool');
+  const chosen=[];
+  function repaint(){
+    tray.innerHTML = chosen.map((c,k)=>'<button class="tile" data-k="'+k+'">'+esc(c.w)+'</button>').join('');
+    tray.querySelectorAll('[data-k]').forEach(b=> b.onclick = () => {
+      if(current.done) return;
+      const c = chosen.splice(+b.dataset.k,1)[0];
+      poolEl.querySelector('[data-i="'+c.i+'"]').classList.remove('used');
+      repaint();
+    });
+  }
+  poolEl.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+    if(current.done || b.classList.contains('used')) return;
+    b.classList.add('used');
+    chosen.push({ i:+b.dataset.i, w:b.textContent });
+    repaint();
+  });
+
+  function submit(){
+    if(current.done) return;
+    const built = chosen.map(c=>c.w).join(' ');
+    const res = checkTyped(built, answers);
+    grade(res.r==='near' ? 'correct' : res.r, {
+      answerHtml: langHtml(res.match, aL),
+      diff: { user: built, answer: res.match },
+      extra: examplesHtml(it)
+    });
+  }
+  const btns=[{label:'Check', kind:'primary', fn:submit},{label:'Clear', kind:'sm ghost', fn:()=>{
+    if(current.done) return;
+    chosen.length=0; poolEl.querySelectorAll('.used').forEach(e=>e.classList.remove('used')); repaint();
+  }}];
+  const h=hintButton(it); if(h) btns.push(h);
+  btns.push('spacer');
+  baseActions(btns);
+  current.submit = submit;
+  current.retry = () => {};
+};
+
+/* ---------- 6. correct ---------- */
+RENDER.correct = function(it){
+  const aL = aLang(it), answers = ans(it).correct.concat(it.alt_answers||[]);
+  const noError = norm(it.question) === norm(answers[0]);
+  $('qBody').innerHTML =
+      '<div class="prompt-sub" style="margin-bottom:4px">Fix it — or leave it alone if nothing is wrong.</div>'
+    + '<div class="prompt">'+langHtml(it.question, qLang(it))+'</div>'
+    + '<textarea class="answer" id="ansIn" rows="2" lang="'+aL+'" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>';
+  const inp=$('ansIn'); inp.value = it.question; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+  function submit(){
+    if(current.done) return;
+    const res = checkTyped(inp.value, answers);
+    inp.disabled=true;
+    grade(res.r, {
+      answerHtml: langHtml(res.match, aL),
+      diff: { user: inp.value, answer: res.match },
+      extra: (noError && res.r==='correct' ? 'Nothing was wrong with it.' : '') + examplesHtml(it)
+    });
+  }
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); submit(); }});
+  const btns=[{label:'Check', kind:'primary', fn:submit},
+              {label:'Nothing is wrong', kind:'sm ghost', fn:()=>{ inp.value=it.question; submit(); }}];
+  const h=hintButton(it); if(h) btns.push(h);
+  btns.push('spacer');
+  baseActions(btns);
+  current.submit = submit;
+  current.retry = () => { inp.disabled=false; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); };
+};
+
+/* ---------- 7. inflect — the instruction is the question ---------- */
+RENDER.inflect = function(it){
+  const aL = aLang(it), answers = ans(it).correct.concat(it.alt_answers||[]);
+  $('qBody').innerHTML =
+      '<div class="prompt">'+langHtml(it.question, qLang(it))+'</div>'
+    + '<input class="answer" id="ansIn" lang="'+aL+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv formen…">';
+  const inp=$('ansIn'); inp.focus();
+  function submit(){
+    if(current.done) return;
+    const res = checkTyped(inp.value, answers);
+    inp.disabled=true;
+    grade(res.r, {
+      answerHtml: langHtml(res.match, aL),
+      diff: { user: inp.value, answer: res.match },
+      extra: examplesHtml(it)
+    });
+  }
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); submit(); }});
+  const btns=[{label:'Check', kind:'primary', fn:submit}]; const h=hintButton(it); if(h) btns.push(h);
+  btns.push('spacer');
+  baseActions(btns);
+  current.submit = submit;
+  current.retry = () => { inp.disabled=false; inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); };
+};
+
+/* ============================================================
+   LESSONS
+
+   A deck may carry a "lesson": an ordered list of steps. Each step is
+
+     { id, title, body, examples:[{sv,en}], notice:{question,answer},
+       practice:[question ids], write:{prompt, checklist:[...], model} }
+
+   and is taught in three phases:
+
+     study      the examples, then a question about what they have in common
+     practice   the listed questions, in the order given; missed ones come
+                round once more before the step ends
+     write      free writing, compared with a model answer by the student
+
+   The questions themselves live in `items` as always, so the same deck also
+   works for ordinary practice. Position is saved in store.lessons[deckId].
+   ============================================================ */
+let run = null;   // the lesson in progress: { p: saved progress }
+
+function lessonProg(id){
+  const p = store.lessons[id] || (store.lessons[id] = {});
+  p.si = p.si||0; p.phase = p.phase||'study'; p.idx = p.idx||0;
+  p.done = p.done||{}; p.res = p.res||{}; p.text = p.text||{};
+  p.miss = p.miss||[];   // missed so far in this step, kept so that leaving and coming back does not lose them
+  return p;
+}
+function stepItems(s){
+  const by = new Map(deck.items.map(i=>[i.id,i]));
+  return (s.practice||[]).map(id=>by.get(id)).filter(Boolean);
+}
+function examplesList(list, id){
+  return '<div class="exlist"'+(id?' id="'+id+'"':'')+'>'+(list||[]).map(e=>
+    '<div class="e">'+sv(e.sv)+(e.en?'<div class="en">'+esc(e.en)+'</div>':'')+'</div>').join('')+'</div>';
+}
+function putButtons(host, buttons){
+  host.innerHTML='';
+  buttons.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='btn '+(b.kind||''); el.textContent=b.label; el.onclick=b.fn;
+    if(b.id) el.id=b.id;
+    host.appendChild(el);
+  });
+}
+
+/* ---- the deck screen for a lesson ---- */
+function renderLessonBox(){
+  const box=$('lessonBox'), L=deck.lesson;
+  box.classList.toggle('hide', !L);
+  $('practiceCfg').classList.toggle('hide', !!L);
+  if(!L){ box.innerHTML=''; return; }
+  const p = lessonProg(deck.deck.id);
+  if(p.si >= L.steps.length){ p.si=0; p.phase='study'; p.idx=0; }
+  const nDone = L.steps.filter(s=>p.done[s.id]).length;
+  const started = nDone>0 || p.si>0 || p.phase!=='study';
+  const all = nDone===L.steps.length;
+  box.innerHTML =
+      '<div class="label" style="margin:0 0 8px">Steps</div><div class="steps">'
+    + L.steps.map((s,i)=>{
+        const n=(s.practice||[]).length;
+        return '<button class="step-row'+(p.done[s.id]?' done':'')+(!all && i===p.si?' now':'')+'" data-step="'+i+'">'
+          + '<span class="n">'+(p.done[s.id]?'✓':i+1)+'</span><span>'+esc(s.title)+'</span>'
+          + '<span class="m">'+n+' question'+(n===1?'':'s')+(s.write?' + writing':'')+'</span></button>';
+      }).join('') + '</div><div class="row" id="lessonBtns"></div>';
+  box.querySelectorAll('[data-step]').forEach(b=> b.onclick = () => gotoStep(+b.dataset.step));
+  putButtons($('lessonBtns'), [
+    all ? { label:'Start the lesson again', kind:'primary', fn:()=>{ delete store.lessons[deck.deck.id]; save(); gotoStep(0); } }
+        : { label: started?'Continue the lesson':'Start the lesson', kind:'primary', fn:resumeLesson },
+    { label:'Practise the questions in mixed order', fn:()=>{
+        const c=$('practiceCfg'); c.classList.toggle('hide');
+        if(!c.classList.contains('hide') && c.scrollIntoView) c.scrollIntoView({block:'start'});
+      } },
+    ...(sharedFileOf(deck.deck.id) ? [{ label:'Copy link for students', kind:'ghost', fn:()=>
+        copyText(location.origin+location.pathname+'?deck='+sharedFileOf(deck.deck.id)) }] : [])
+  ]);
+}
+
+/* ---- moving through a lesson ---- */
+function gotoStep(i){
+  const p=lessonProg(deck.deck.id);
+  p.si=i; p.phase='study'; p.idx=0; p.miss=[]; save();
+  resumeLesson();
+}
+function resumeLesson(){
+  run = { p: lessonProg(deck.deck.id) };
+  showPhase();
+}
+function showPhase(){
+  const p=run.p, s=deck.lesson.steps[p.si];
+  if(p.phase==='practice'){
+    const items=stepItems(s);
+    if(p.idx < items.length) return beginPractice(items, p.idx, false);
+    const missed=items.filter(x=>p.miss.includes(x.id));
+    if(missed.length) return beginPractice(missed, 0, true);
+    p.phase='write';
+  }
+  if(p.phase==='write'){
+    if(s.write && s.write.prompt) return showWrite(s);
+    return endStep();
+  }
+  showStudy(s);
+}
+function setPhase(phase){ run.p.phase=phase; run.p.idx=0; run.p.miss=[]; save(); showPhase(); }
+function endStep(){
+  const p=run.p, L=deck.lesson;
+  p.done[L.steps[p.si].id]=true;
+  if(p.si+1 < L.steps.length){ p.si++; p.phase='study'; p.idx=0; save(); showPhase(); return; }
+  p.si=L.steps.length; p.phase='study'; p.idx=0; save();
+  // the summary screen counts first attempts across the whole lesson
+  const seen=new Set(), items=L.steps.flatMap(stepItems).filter(i=>!seen.has(i.id) && seen.add(i.id));
+  session = { items, idx:items.length, results: items.filter(i=>p.res[i.id]).map(i=>({ item:i, r:p.res[i.id] })) };
+  finish();
+}
+function stepLabel(){ return 'Step '+(run.p.si+1)+' of '+deck.lesson.steps.length+'  ·  '; }
+function lessonBar(el, part){ el.style.width = (100*(run.p.si+part)/deck.lesson.steps.length)+'%'; }
+
+/* ---- phase 1: examples, then what they have in common ---- */
+function showStudy(s){
+  session=null; current=null;
+  $('stKind').textContent = stepLabel()+'Read';
+  lessonBar($('stBar'), 0);
+  const n=s.notice||{};
+  $('stBody').innerHTML =
+      '<h2>'+esc(s.title)+'</h2>'
+    + (s.body?'<p class="lead">'+esc(s.body)+'</p>':'')
+    + examplesList(s.examples,'stEx')
+    + (n.question?'<div class="notice"><p class="q">'+esc(n.question)+'</p><div id="stAns"></div></div>':'');
+  const go = { label: stepItems(s).length?'Start writing':'Continue', kind:'primary', id:'stGo', fn:()=>setPhase('practice') };
+  const en = { label:'Hide the English', kind:'sm ghost', id:'stEn', fn:()=>{
+    const off=$('stEx').classList.toggle('noen'); $('stEn').textContent = off?'Show the English':'Hide the English';
+  }};
+  const hasEn=(s.examples||[]).some(e=>e.en);
+  const ready = () => {
+    if(n.answer) $('stAns').innerHTML='<p class="a">'+esc(n.answer)+'</p>';
+    putButtons($('stActions'), hasEn?[go,en]:[go]);
+    $('stGo').focus({preventScroll:true});
+    if($('stGo').scrollIntoView) $('stGo').scrollIntoView({block:'nearest'});
+  };
+  if(n.question && n.answer){
+    const see={ label:'I have an answer. Show me', kind:'primary', fn:ready };
+    putButtons($('stActions'), hasEn?[see,en]:[see]);
+  } else ready();
+  show('screenStudy');
+}
+
+/* ---- phase 2: the questions, using the normal session engine ---- */
+function beginPractice(items, idx, redo){
+  session = { items, idx, results:[], lesson:true, redo };
+  show('screenSession');
+  renderQ();
+}
+function lessonHeader(it){
+  const s=deck.lesson.steps[run.p.si];
+  $('qKind').textContent = stepLabel()+s.title+'  ·  '
+    + (session.redo?'Once more, the ones you missed  ·  ':'')+(session.idx+1)+' of '+session.items.length;
+  lessonBar($('progBar'), session.redo ? .9 : .1+.8*session.idx/session.items.length);
+  if((s.examples||[]).length)
+    $('qLesson').innerHTML = '<details class="disc"><summary>Look at the examples again</summary><div class="disc-body">'
+      + examplesList(s.examples)+'</div></details>';
+}
+function lessonResult(it, r, force){
+  if(session.redo) return;                     // the lesson score is for first attempts
+  const p=run.p;
+  p.miss = p.miss.filter(x=>x!==it.id);
+  if(r!=='correct') p.miss.push(it.id);
+  if(force || !p.res[it.id]) p.res[it.id]=r;
+  save();
+}
+function lessonAdvance(){
+  if(!session.redo){ run.p.idx=session.idx; save(); }
+  if(session.idx < session.items.length) return renderQ();
+  const missed = session.items.filter(x=>run.p.miss.includes(x.id));
+  if(!session.redo && missed.length) return beginPractice(missed, 0, true);
+  setPhase('write');
+}
+
+/* ---- phase 3: free writing ---- */
+function showWrite(s){
+  session=null; current=null;
+  const w=s.write, p=run.p;
+  $('stKind').textContent = stepLabel()+s.title+'  ·  Your own sentences';
+  lessonBar($('stBar'), .95);
+  $('stBody').innerHTML =
+      '<p class="lead">'+esc(w.prompt)+'</p>'
+    + '<textarea class="answer" id="stText" rows="6" lang="sv" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv på svenska…"></textarea>'
+    + '<div id="stModel" style="margin-top:18px"></div>';
+  const t=$('stText'); t.value=p.text[s.id]||'';
+  t.addEventListener('input', ()=>{ p.text[s.id]=t.value; save(); });
+  const last = p.si+1 >= deck.lesson.steps.length;
+  const next = { label:last?'Finish':'Next step', kind:'primary', fn:endStep };
+  const copy = { label:'Copy my text to have it checked', fn:()=>copyText(
+    'Please check my Swedish.\n\nTask: '+w.prompt+'\n\nMy text:\n'+t.value) };
+  const compare = { label:'Compare with an example answer', kind:'primary', fn:()=>{
+    $('stModel').innerHTML =
+        ((w.checklist||[]).length?'<div class="notice"><p class="q">Check your own text</p><ul style="margin:8px 0 0;padding-left:20px">'
+          + w.checklist.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul></div>':'')
+      + (w.model?'<div class="notice"><p class="q">One possible answer</p><p class="a">'+sv(w.model)+'</p></div>':'');
+    putButtons($('stActions'), [next, copy]);
+  }};
+  putButtons($('stActions'), (w.model||(w.checklist||[]).length) ? [compare, copy] : [next, copy]);
+  show('screenStudy');
+  t.focus();
+}
+function copyText(text){
+  const old = () => {
+    const a=document.createElement('textarea'); a.value=text; document.body.appendChild(a); a.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    a.remove(); toast(ok?'Copied':'Could not copy');
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>toast('Copied'), old);
+  else old();
+}
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+document.addEventListener('keydown', e => {
+  if($('screenSession').classList.contains('hide')) return;
+  const tag = (document.activeElement||{}).tagName;
+  const typing = /^(INPUT|TEXTAREA)$/.test(tag);
+  // let Enter/Space work normally on the reveal toggles and on focused buttons
+  if(tag==='SUMMARY' || (tag==='BUTTON' && (e.key==='Enter'||e.key===' '))) return;
+  if(current && current.done){
+    if(e.key==='Enter'){ e.preventDefault(); advance(); }
+    return;
+  }
+  if(!current) return;
+  if(e.key===' ' && current.reveal && !typing){ e.preventDefault(); current.reveal(); return; }
+  if(!typing && current.pick && /^[1-9]$/.test(e.key)){
+    const i=+e.key-1; if(i<current.nChoices){ e.preventDefault(); current.pick(i); }
+  }
+  if(!typing && e.key==='Enter' && current.submit){ e.preventDefault(); current.submit(); }
+});
+
+/* ============================================================
+   SUMMARY
+   ============================================================ */
+function finish(){
+  run = null;
+  if(session && session.preview){          // came from the editor — go straight back
+    session = null;
+    show('screenEdit'); renderEditor();
+    return;
+  }
+  const res = session.results;
+  const ok = res.filter(r=>r.r==='correct').length;
+  const missed = res.filter(r=>r.r!=='correct');
+  $('progBar').style.width='100%';
+  $('score').textContent = res.length ? ok+' / '+res.length : '—';
+  $('scoreSub').textContent = !res.length ? 'Nothing answered.'
+    : missed.length===0 ? 'Everything right. Time for something harder.'
+    : missed.length+' to look at again.';
+  $('missList').innerHTML = missed.map(m=>{
+    const it=m.item;
+    const q = String(it.question||'');
+    const a = it.type==='cloze' ? gapsFilled(it) : answerText(it);
+    return '<div class="summary-item"><div class="q">'+esc(q)+'</div>'
+         + '<div class="a">'+langHtml(a, aLang(it))+'</div></div>';
+  }).join('');
+  $('btnRedrill').classList.toggle('hide', !missed.length);
+  window._missed = missed.map(m=>m.item);
+  window._lastPool = session.items;
+  show('screenSummary');
+}
+$('btnRedrill').onclick = () => startSession(shuffle(window._missed||[]));
+$('btnAgain').onclick  = () => startSession(shuffle(window._lastPool||[]));
+$('btnBackDeck').onclick = () => openDeck(deck.deck.id);
+
+/* ============================================================
+   EDITOR — the teacher's side
+
+   One wide table. The four things anyone actually corrects (question,
+   answer, examples, explanation) are columns you type straight into.
+   Everything rarer lives in a row that unfolds underneath.
+   Nothing here touches practice stats; previewing is deliberately unscored.
+   ============================================================ */
+let edit = null;   // { deck, open:Set<index> }
+
+function downloadJson(obj, filename){
+  const blob = new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+function getPath(o,p){ return p.split('.').reduce((a,k)=> a==null?a:a[k], o); }
+function setPath(o,p,v){
+  const ks=p.split('.');
+  const empty = v==null || v==='' || (Array.isArray(v) && !v.length);
+  let t=o;
+  for(let i=0;i<ks.length-1;i++){
+    if(empty && (t[ks[i]]==null)) return;
+    if(t[ks[i]]==null || typeof t[ks[i]]!=='object') t[ks[i]]={};
+    t=t[ks[i]];
+  }
+  const last=ks[ks.length-1];
+  if(empty) delete t[last]; else t[last]=v;
+}
+let fldSeq = 0;
+
+/* what the question column is actually asking for, per type */
+const Q_LABEL = {
+  flashcard:'Front of the card', mc:'Question (use ___ for the blank)',
+  translate:'Sentence to translate', cloze:'Sentence — type ___ for each gap',
+  build:'Sentence to build (in English)', correct:'Sentence as the student sees it',
+  inflect:'The instruction, e.g. Change "att g\u00e5" to the simple past'
+};
+const A_LABEL = {
+  flashcard:'back of the card', mc:'the right choice',
+  translate:'correct translation', cloze:'answer for this gap',
+  build:'one word or phrase', correct:'the corrected sentence',
+  inflect:'correct form'
+};
+
+function blankItem(type){
+  const it = { id: type.slice(0,3)+'-'+Math.random().toString(36).slice(2,6), type, question:'',
+               answer: { correct: [''] } };
+  if(type==='mc')    it.answer.other_options = ['',''];
+  if(type==='build') { it.answer.correct = ['','']; }
+  return it;
+}
+function blankDeck(){
+  return { deck:{ id:'new-deck-'+Date.now().toString(36), title:'Untitled deck', description:'', level:'', tags:[] },
+           notes:[], items:[] };
+}
+
+function openEditor(deckId){
+  const src = deckId && store.decks[deckId];
+  edit = { deck: src ? JSON.parse(JSON.stringify(src)) : blankDeck(), open:new Set() };
+  show('screenEdit');   // before rendering — text boxes cannot size themselves while hidden
+  renderEditor();
+}
+
+function renderEditor(){
+  renderEdBar();
+  $('edBody').innerHTML =
+      '<div id="vpanel"></div>'
+    + '<div class="ed-sec"><h3>Deck</h3>'
+    +   '<div class="grid2">'
+    +     fld('deck.title','Title','text')
+    +     fld('deck.id','ID','text','Progress is stored against this. Keep it unchanged when correcting a deck.')
+    +   '</div>'
+    +   fld('deck.description','Description','text')
+    +   '<div class="grid2">'
+    +     fld('deck.level','Level','text')
+    +     fld('deck.tags','Topics','csv','Comma separated')
+    +   '</div>'
+    + '</div>'
+    + '<div class="ed-sec"><h3>Explanation <span>read before the student starts, and on demand during practice</span></h3>'
+    +   '<div id="edNotes"></div>'
+    +   '<button class="btn sm" id="edAddNote">Add an explanation block</button></div>'
+    + '<div class="ed-sec"><h3>Lesson steps <span>optional: examples first, then questions in a fixed order</span></h3>'
+    +   '<div id="edSteps"></div>'
+    +   '<button class="btn sm" id="edAddStep">Add a lesson step</button></div>'
+    + '<div class="ed-sec ed-wide"><h3>Questions <span id="edCount"></span></h3>'
+    +   '<div class="tablewrap"><table class="items" id="edTable"></table></div>'
+    +   '<div class="it-tools" style="margin-top:14px">'
+    +     '<span style="color:var(--faint);font-size:14px">Add:</span>'
+    +     TYPES.map(t=>'<button class="btn sm" data-add="'+t+'">'+TYPE_LABEL[t]+'</button>').join('')
+    +   '</div></div>';
+
+  bindFields($('edBody'), edit.deck);
+  renderEdNotes();
+  renderEdSteps();
+  renderEdItems();
+  validatePanel();
+
+  $('edAddStep').onclick = () => {
+    const L = edit.deck.lesson = edit.deck.lesson || { steps:[] };
+    const st = { id:'step-'+Math.random().toString(36).slice(2,6), title:'' };
+    L.steps.push(st); (edit.openSteps = edit.openSteps||new Set()).add(st.id);
+    renderEdSteps(); validatePanel();
+  };
+  $('edAddNote').onclick = () => { (edit.deck.notes = edit.deck.notes||[]).push({title:'',body:''}); renderEdNotes(); };
+  $('edBody').querySelectorAll('[data-add]').forEach(b=> b.onclick = () => {
+    edit.deck.items.push(blankItem(b.dataset.add));
+    renderEdItems(); validatePanel();
+    const rows = $('edTable').querySelectorAll('tr.item');
+    const last = rows[rows.length-1];
+    if(last){ if(last.scrollIntoView) last.scrollIntoView({block:'center'}); const ta=last.querySelector('textarea'); if(ta) ta.focus(); }
+  });
+}
+
+function renderEdBar(){
+  const ids = Object.keys(store.decks);
+  $('edBar').innerHTML =
+      '<select id="edPick"><option value="">— pick a loaded deck —</option>'
+    + ids.map(id=>'<option value="'+esc(id)+'"'+(id===edit.deck.deck.id?' selected':'')+'>'+esc(store.decks[id].deck.title)+'</option>').join('')
+    + '</select>'
+    + '<button class="btn sm" id="edNew">New blank deck</button>'
+    + '<button class="btn sm" id="edTpl">New lesson from template</button>'
+    + '<button class="btn sm" id="edOpen">Open a .json file</button>'
+    + '<span class="sp" style="flex:1"></span>'
+    + '<span id="edStatus" style="font-size:13px"></span>'
+    + '<button class="btn sm" id="edSave">Load into practice</button>'
+    + '<button class="btn sm primary" id="edDl">Download .json</button>';
+
+  $('edPick').onchange = e => { if(e.target.value) openEditor(e.target.value); };
+  $('edNew').onclick = () => { if(confirm('Start a blank deck? Anything unsaved here is lost.')) openEditor(null); };
+  $('edTpl').onclick = async () => {
+    if(!confirm('Start a new lesson from the template? Anything unsaved here is lost.')) return;
+    try {
+      const r = await fetch('lesson-template.json', {cache:'no-cache'});
+      if(!r.ok) throw new Error();
+      const d = await r.json();
+      d.deck.id = 'lesson-'+Date.now().toString(36);
+      edit = { deck:d, open:new Set() };
+      renderEditor(); toast('Template opened');
+    } catch(e){ alert('Could not load lesson-template.json. It must be in the same folder as this page.'); }
+  };
+  $('edOpen').onclick = () => $('file').click();
+  $('edDl').onclick = () => {
+    const clean = cleanDeck(edit.deck);
+    downloadJson(clean, (clean.deck.id||'deck')+'.json');
+  };
+  $('edSave').onclick = () => {
+    const errs = validateDeck(edit.deck);
+    if(errs.length && !confirm(errs.length+' problem(s) still open. Load it anyway?')) return;
+    store.decks[edit.deck.deck.id] = cleanDeck(edit.deck);
+    save(); renderDecks(); toast('Loaded into the Practise tab');
+  };
+}
+
+/* strip empty strings and arrays so the saved file stays tidy */
+function cleanDeck(d){
+  // "correct" is ordered and positional — a blank gap answer must stay a blank
+  // gap answer, not silently shift the rest along
+  const POSITIONAL = { correct:1 };
+  const walk = (v, key) => {
+    if(Array.isArray(v)){
+      const a = v.map(x=>walk(x));
+      if(POSITIONAL[key]) return a.every(x=>x==='' || x===undefined) ? [] : a.map(x=>x===undefined?'':x);
+      return a.filter(x => x!==undefined && x!=='');
+    }
+    if(v && typeof v==='object'){
+      const o={};
+      Object.keys(v).forEach(k=>{
+        const x = walk(v[k], k);
+        if(x===undefined || x==='' || (Array.isArray(x) && !x.length) ||
+           (x && typeof x==='object' && !Array.isArray(x) && !Object.keys(x).length)) return;
+        o[k]=x;
+      });
+      return o;
+    }
+    if(typeof v==='string') return v.trim();
+    return v;
+  };
+  const out = walk(JSON.parse(JSON.stringify(d)));
+  out.items = out.items || [];
+  return out;
+}
+
+/* ---- generic field control ---- */
+function fld(path, label, kind, help){
+  const id = 'f'+(++fldSeq)+'_'+path.replace(/[^a-z0-9]/gi,'_');
+  let ctl;
+  if(kind==='area')       ctl = '<textarea id="'+id+'" data-p="'+esc(path)+'" data-k="area"></textarea>';
+  else if(kind==='lines') ctl = '<textarea id="'+id+'" data-p="'+esc(path)+'" data-k="lines"></textarea>';
+  else if(kind==='pairs') ctl = '<textarea id="'+id+'" data-p="'+esc(path)+'" data-k="pairs" rows="6"></textarea>';
+  else if(kind==='csv')   ctl = '<input id="'+id+'" data-p="'+esc(path)+'" data-k="csv">';
+  else if(/^select:/.test(kind))
+    ctl = '<select id="'+id+'" data-p="'+esc(path)+'" data-k="text">'
+        + kind.slice(7).split(',').map(o=>{
+            const [v,l]=o.split('|');
+            return '<option value="'+esc(v)+'">'+esc(l||v)+'</option>';
+          }).join('') + '</select>';
+  else ctl = '<input id="'+id+'" data-p="'+esc(path)+'" data-k="text">';
+  return '<div class="fld"><label for="'+id+'">'+esc(label)+'</label>'+ctl
+       + (help?'<div class="help">'+esc(help)+'</div>':'')+'</div>';
+}
+function bindFields(root, obj, after){
+  root.querySelectorAll('[data-p]').forEach(el=>{
+    const p = el.dataset.p, k = el.dataset.k;
+    const v = getPath(obj, p);
+    el.value = k==='lines' ? (Array.isArray(v)?v.join('\n'):(v||''))
+             : k==='csv'   ? (Array.isArray(v)?v.join(', '):(v||''))
+             : k==='pairs' ? (Array.isArray(v)?v:[]).map(e=>(e.sv||'')+(e.en?' | '+e.en:'')).join('\n')
+             : (v==null?'':v);
+    const write = () => {
+      const raw = el.value;
+      const val = k==='lines' ? raw.split('\n').map(s=>s.trim()).filter(Boolean)
+                : k==='csv'   ? raw.split(',').map(s=>s.trim()).filter(Boolean)
+                : k==='pairs' ? raw.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x[0]).map(x=>x[1]?{sv:x[0],en:x[1]}:{sv:x[0]})
+                : raw;
+      setPath(obj, p, val);
+      validatePanel();
+      if(after) after();
+    };
+    el.addEventListener('input', write);
+    el.addEventListener('change', write);
+  });
+}
+
+/* ---- deck explanation blocks ---- */
+function renderEdNotes(){
+  const notes = edit.deck.notes || [];
+  const wrap = $('edNotes');
+  wrap.innerHTML = notes.map((n,i)=>
+      '<div class="noteblk">'
+    + fld('notes.'+i+'.title','Heading','text')
+    + fld('notes.'+i+'.body','Explanation','area','Real example sentences work better than tables.')
+    + '<button class="btn sm ghost" data-delnote="'+i+'" style="color:var(--bad)">Delete this block</button>'
+    + '</div>').join('') || '<p style="color:var(--faint);margin:0 0 12px">No explanation yet.</p>';
+  bindFields(wrap, edit.deck);
+  wrap.querySelectorAll('[data-delnote]').forEach(b=> b.onclick = () => {
+    edit.deck.notes.splice(+b.dataset.delnote,1); renderEdNotes();
+  });
+}
+
+/* ---- lesson steps ----
+   The questions of a step are listed inside the step, and those with one
+   answer can be typed there. They are the same questions as in the table. */
+function renderEdSteps(){
+  const steps = (edit.deck.lesson||{}).steps || [], wrap=$('edSteps');
+  const open = edit.openSteps || (edit.openSteps = new Set());
+  wrap.innerHTML = steps.map((s,i)=>{
+    const p='lesson.steps.'+i+'.';
+    return '<details class="noteblk" data-stepbox="'+i+'"'+(open.has(s.id)?' open':'')+'><summary style="cursor:pointer">'+(i+1)+'. '+esc(s.title||'Untitled step')
+      + ' <span style="color:var(--faint)">· '+(s.practice||[]).length+' questions</span></summary><div style="margin-top:14px">'
+      + fld(p+'title','Title','text')
+      + fld(p+'body','Introduction','area')
+      + fld(p+'examples','Examples','pairs','One per line: Swedish | English')
+      + fld(p+'notice.question','Question about the examples','area')
+      + fld(p+'notice.answer','Answer, shown when the student asks','area')
+      + '<div class="fld"><label>Questions, in order</label><div data-qs="'+i+'"></div></div>'
+      + fld(p+'write.prompt','Free writing task (optional)','area')
+      + fld(p+'write.checklist','What to check','lines','One per line')
+      + fld(p+'write.model','Example answer','area')
+      + '<div class="it-tools">'
+      + '<button class="btn sm" data-upstep="'+i+'"'+(i?'':' disabled')+'>Move step up</button>'
+      + '<button class="btn sm ghost" data-delstep="'+i+'" style="color:var(--bad)">Delete this step</button></div></div></details>';
+  }).join('') || '<p style="color:var(--faint);margin:0 0 12px">No steps. The deck is practised in mixed order.</p>';
+  bindFields(wrap, edit.deck);
+  steps.forEach((s,i)=>stepQuestions(s,i));
+  wrap.querySelectorAll('[data-stepbox]').forEach(d=> d.addEventListener('toggle', ()=>{
+    const id=(steps[+d.dataset.stepbox]||{}).id; d.open ? open.add(id) : open.delete(id);
+  }));
+  wrap.querySelectorAll('[data-upstep]').forEach(b=> b.onclick = () => {
+    const i=+b.dataset.upstep; [steps[i-1],steps[i]]=[steps[i],steps[i-1]]; renderEdSteps(); validatePanel();
+  });
+  wrap.querySelectorAll('[data-delstep]').forEach(b=> b.onclick = () => {
+    if(!confirm('Delete this step? Its questions stay in the deck.')) return;
+    steps.splice(+b.dataset.delstep,1);
+    if(!steps.length) delete edit.deck.lesson;
+    renderEdSteps(); validatePanel();
+  });
+}
+function stepQuestions(s, i){
+  const host=$('edSteps').querySelector('[data-qs="'+i+'"]'), items=edit.deck.items;
+  const by=new Map(items.map(x=>[x.id,x])), list=s.practice||[];
+  const used=new Set((edit.deck.lesson.steps||[]).flatMap(x=>x.practice||[]));
+  const spare=items.filter(x=>!used.has(x.id));
+  host.innerHTML = list.map((id,k)=>{
+    const it=by.get(id), one=it && PIECES[it.type]==='one';
+    return '<div class="stepq"><span class="it-type">'+(it?TYPE_LABEL[it.type]:'missing')+'</span>'
+      + (it?'<textarea class="cell" rows="1" data-f="q" data-k="'+k+'" lang="'+qLang(it)+'" spellcheck="false" placeholder="'+esc(Q_LABEL[it.type])+'"></textarea>'
+           :'<span>No question has the id '+esc(id)+'</span>')
+      + (one?'<textarea class="cell opt good" rows="1" data-f="a" data-k="'+k+'" lang="'+aLang(it)+'" spellcheck="false" placeholder="'+esc(A_LABEL[it.type])+'"></textarea>'
+            :'<span class="cellnote">'+(it?'answer: '+esc(answerText(it)||'fill in below'):'')+'</span>')
+      + '<button class="more" data-qup="'+k+'" title="move up"'+(k?'':' disabled')+'>↑</button>'
+      + '<button class="more" data-qx="'+k+'" title="take out of this step">×</button></div>';
+  }).join('')
+    + '<div class="it-tools"><button class="btn sm" data-qadd="1">Add a translation</button>'
+    + (spare.length?'<select class="btn sm" data-qold="1" style="max-width:320px"><option value="">Add a question from the table…</option>'
+        + spare.map(x=>'<option value="'+esc(x.id)+'">'+esc(String(x.question||x.id).slice(0,70))+'</option>').join('')+'</select>':'')
+    + '</div><div class="cellnote">Hints, explanations and other accepted answers are in the table below.</div>';
+  host.querySelectorAll('[data-f]').forEach(el=>{
+    const it=by.get(list[+el.dataset.k]), isQ=el.dataset.f==='q';
+    el.value = isQ ? (it.question||'') : (ans(it).correct[0]||'');
+    el.addEventListener('input', ()=>{
+      if(isQ) it.question=el.value; else ensureAnswer(it).correct[0]=el.value;
+      autoGrow(el); validatePanel();
+    });
+    el.addEventListener('focus', ()=>autoGrow(el));
+    el.addEventListener('change', renderEdItems);   // keep the table below in step
+  });
+  const redraw = () => { stepQuestions(s,i); renderEdItems(); validatePanel(); };
+  host.querySelectorAll('[data-qup]').forEach(b=> b.onclick = () => { const k=+b.dataset.qup; [list[k-1],list[k]]=[list[k],list[k-1]]; redraw(); });
+  host.querySelectorAll('[data-qx]').forEach(b=> b.onclick = () => { list.splice(+b.dataset.qx,1); redraw(); });
+  host.querySelector('[data-qadd]').onclick = () => {
+    const it=blankItem('translate'); items.push(it); (s.practice=s.practice||[]).push(it.id); redraw();
+    const q=host.querySelectorAll('[data-f="q"]'); if(q.length) q[q.length-1].focus();
+  };
+  const old=host.querySelector('[data-qold]');
+  if(old) old.onchange = () => { if(old.value){ (s.practice=s.practice||[]).push(old.value); redraw(); } };
+}
+
+/* ============================================================
+   THE TABLE
+   ============================================================ */
+/* A textarea can only be measured once it is actually laid out — scrollHeight is 0
+   inside a display:none screen. Everything that grows boxes must therefore run
+   after show(), and growAll() gets a second pass on the next frame so wrapping
+   settled by fonts or a column drag is picked up. */
+function autoGrow(el){
+  if(!el || !el.style) return;
+  el.style.height='auto';
+  const borders = Math.max(0, (el.offsetHeight||0) - (el.clientHeight||0));
+  const h = (el.scrollHeight||0) + borders;
+  el.style.height = Math.max(36, h)+'px';
+}
+function growAll(){
+  const t = $('edTable'); if(!t) return;
+  t.querySelectorAll('textarea.cell').forEach(autoGrow);
+}
+window.addEventListener('resize', growAll);
+function ta(cls, lang, ph){
+  return '<textarea class="cell '+(cls||'')+'"'+(lang?' lang="'+lang+'"':'')+
+         (ph?' placeholder="'+esc(ph)+'"':'')+' rows="1" spellcheck="false"></textarea>';
+}
+
+/* column widths are the teacher's business, so they are draggable and remembered */
+const COL_DEFAULT = [36,110,330,330,320,300,44];
+const COL_MIN     = [36, 80,140,140,150,140,44];
+function colWidths(){
+  const w = store.prefs.colw;
+  return (Array.isArray(w) && w.length===COL_DEFAULT.length) ? w.slice() : COL_DEFAULT.slice();
+}
+function applyColWidths(w){
+  const cg = $('edTable') && $('edTable').querySelector('colgroup');
+  if(!cg) return;
+  [...cg.children].forEach((c,i)=> c.style.width = w[i]+'px');
+  $('edTable').style.width = w.reduce((a,b)=>a+b,0)+'px';
+}
+function wireResizers(){
+  const w = colWidths();
+  $('edTable').querySelectorAll('.rz').forEach(rz=>{
+    const i = +rz.dataset.c;
+    rz.addEventListener('mousedown', e=>{
+      e.preventDefault();
+      const x0=e.clientX, w0=w[i];
+      rz.classList.add('on'); document.body.classList.add('resizing');
+      const move = ev => { w[i] = Math.max(COL_MIN[i], w0 + (ev.clientX-x0)); applyColWidths(w); };
+      const up = () => {
+        document.removeEventListener('mousemove',move); document.removeEventListener('mouseup',up);
+        rz.classList.remove('on'); document.body.classList.remove('resizing');
+        store.prefs.colw = w.slice(); save();
+        $('edTable').querySelectorAll('textarea.cell').forEach(autoGrow);
+      };
+      document.addEventListener('mousemove',move); document.addEventListener('mouseup',up);
+    });
+    rz.addEventListener('dblclick', e=>{
+      e.preventDefault();
+      w[i] = COL_DEFAULT[i]; applyColWidths(w);
+      store.prefs.colw = w.slice(); save();
+      $('edTable').querySelectorAll('textarea.cell').forEach(autoGrow);
+    });
+  });
+}
+
+function renderEdItems(){
+  const items = edit.deck.items;
+  $('edCount').textContent = items.length + (items.length===1?' question':' questions');
+
+  const w = colWidths();
+  const cols = '<colgroup>'+w.map(x=>'<col style="width:'+x+'px">').join('')+'</colgroup>';
+  const rz = i => '<span class="rz" data-c="'+i+'" title="drag to resize · double-click to reset"></span>';
+  const head = '<thead><tr>'
+    + '<th class="c-n">#</th>'
+    + '<th class="c-type">Type'+rz(1)+'</th>'
+    + '<th>Question'+rz(2)+'</th><th>Answer'+rz(3)+'</th>'
+    + '<th>Examples'+rz(4)+'</th><th>Explanation'+rz(5)+'</th>'
+    + '<th class="c-act"></th></tr></thead>';
+
+  const body = items.map((it,i)=>
+      '<tr class="item" data-i="'+i+'">'
+    +   '<td class="c-n">'+(i+1)+'</td>'
+    +   '<td class="c-type"><span class="it-type">'+TYPE_LABEL[it.type]+'</span></td>'
+    +   '<td data-cell="q" data-i="'+i+'"></td>'
+    +   '<td data-cell="a" data-i="'+i+'"></td>'
+    +   '<td data-cell="x" data-i="'+i+'"></td>'
+    +   '<td data-cell="e" data-i="'+i+'"></td>'
+    +   '<td class="c-act"><button class="more" data-more="'+i+'" title="everything else">'
+    +     (edit.open.has(i)?'▾':'⋯')+'</button></td>'
+    + '</tr>'
+    + (edit.open.has(i) ? '<tr class="detail"><td colspan="7" data-detail="'+i+'"></td></tr>' : '')
+  ).join('');
+
+  $('edTable').innerHTML = cols + head + '<tbody>' + (body || '<tr><td colspan="7" style="color:var(--faint)">No questions yet. Add one below.</td></tr>') + '</tbody>';
+  applyColWidths(w);
+  wireResizers();
+
+  items.forEach((it,i)=>{
+    cellQuestion(it,i); cellAnswer(it,i); cellExamples(it,i); cellExplanation(it,i);
+    if(edit.open.has(i)) renderDetail(it,i);
+  });
+
+  $('edTable').querySelectorAll('[data-more]').forEach(b=> b.onclick = () => {
+    const i=+b.dataset.more;
+    edit.open.has(i) ? edit.open.delete(i) : edit.open.add(i);
+    renderEdItems();
+  });
+  growAll();
+  if(window.requestAnimationFrame) requestAnimationFrame(growAll);
+}
+
+/* bind one plain textarea cell to a field on the item */
+function simpleCell(host, it, key, lang, ph){
+  host.innerHTML = ta('', lang, ph);
+  const el = host.querySelector('textarea');
+  el.value = it[key]==null ? '' : it[key];
+  el.addEventListener('input', ()=>{
+    if(el.value.trim()==='') delete it[key]; else it[key]=el.value;
+    autoGrow(el); validatePanel();
+  });
+  return el;
+}
+
+function cellQuestion(it,i){
+  const host = $('edTable').querySelector('[data-cell="q"][data-i="'+i+'"]');
+  const el = simpleCell(host, it, 'question', qLang(it), Q_LABEL[it.type]);
+  if(it.type==='cloze'){
+    const info = document.createElement('div');
+    info.className='cellnote';
+    const sync = () => {
+      const n = gapCount(it.question);
+      const a = Array.isArray(it.answer)?it.answer.length:0;
+      info.textContent = n ? n+' gap'+(n>1?'s':'')+(n===a?'':' · '+a+' answer'+(a===1?'':'s')) : 'type ___ where the gap goes';
+      info.style.color = (n && n===a) ? 'var(--faint)' : 'var(--near)';
+    };
+    // must run after simpleCell's own handler has written it.question,
+    // and must re-validate afterwards or the panel shows the pre-sync error
+    el.addEventListener('input', ()=>{ syncGapRows(it,i); sync(); validatePanel(); });
+    host.appendChild(info); sync();
+  }
+  if(it.type==='correct'){
+    const info=document.createElement('div');
+    info.className='cellnote';
+    info.textContent='Identical to the answer = a trap with nothing wrong.';
+    host.appendChild(info);
+  }
+}
+
+function cellExplanation(it,i){
+  const host = $('edTable').querySelector('[data-cell="e"][data-i="'+i+'"]');
+  simpleCell(host, it, 'explanation', 'en', 'Why. Shown after they answer.');
+}
+
+/* ============================================================
+   THE ANSWER CELL
+   Same shape for every type: what's correct (green), what else
+   is offered (amber), what else is accepted (dashed). Nothing
+   about the exercise is hidden in a fold-out row.
+   ============================================================ */
+function ensureAnswer(it){
+  if(!it.answer || typeof it.answer!=='object' || Array.isArray(it.answer)) it.answer = { correct:[] };
+  if(!Array.isArray(it.answer.correct)) it.answer.correct = [];
+  return it.answer;
+}
+function cellAnswer(it,i){
+  const host = $('edTable').querySelector('[data-cell="a"][data-i="'+i+'"]');
+  host.innerHTML='';
+  ensureAnswer(it);
+  correctRows(host, it, i);
+  if(PICKS[it.type]) otherRows(host, it, i);
+  if(it.type!=='mc' && it.type!=='cloze') altRows(host, it, i);
+}
+
+/* --- the right answer, in order --- */
+function correctRows(host, it, i){
+  const old = host.querySelector('.corwrap'); if(old) old.remove();
+  const a = ensureAnswer(it);
+  const many  = PIECES[it.type] !== 'one';
+  const label = { 'per-gap':'Correct — one per gap', 'tiles':'Correct — one tile per box, in order' }[PIECES[it.type]] || 'Correct';
+  const numbers = PIECES[it.type]==='per-gap';
+
+  if(!a.correct.length) a.correct.push('');
+  const wrap = document.createElement('div');
+  wrap.className='corwrap';
+  wrap.innerHTML =
+      '<div class="optlab good">'+esc(label)+'</div>'
+    + a.correct.map((c,j)=>
+        '<div class="optrow good">'
+      + (numbers ? '<span class="gn">'+(j+1)+'</span>' : '')
+      + '<textarea class="cell opt good" rows="1" data-cor="'+j+'" lang="'+aLang(it)+'" spellcheck="false" placeholder="'+esc(A_LABEL[it.type])+'"></textarea>'
+      + (many ? '<button class="del" data-xc="'+j+'" title="remove">×</button>' : '')
+      + '</div>').join('')
+    + (many ? '<button class="btn sm" data-addc="1">'+(PIECES[it.type]==='tiles'?'Add a tile':'Add a gap answer')+'</button>' : '')
+    + (numbers ? '<div class="cellnote">Either word fine? Separate with a bar: gick|for</div>' : '');
+  host.insertBefore(wrap, host.firstChild);
+
+  wrap.querySelectorAll('[data-cor]').forEach(el=>{
+    const j=+el.dataset.cor;
+    el.value = a.correct[j] || '';
+    autoGrow(el);
+    el.addEventListener('input', ()=>{ a.correct[j]=el.value; autoGrow(el); validatePanel(); });
+  });
+  wrap.querySelectorAll('[data-xc]').forEach(el=> el.onclick = () => {
+    a.correct.splice(+el.dataset.xc,1);
+    cellAnswer(it,i); validatePanel();
+  });
+  const add = wrap.querySelector('[data-addc]');
+  if(add) add.onclick = () => {
+    a.correct.push(''); cellAnswer(it,i);
+    const bs = host.querySelectorAll('textarea.opt.good');
+    if(bs.length) bs[bs.length-1].focus();
+  };
+}
+
+/* --- the decoys mixed in with it --- */
+function otherRows(host, it, i){
+  const old = host.querySelector('.othwrap'); if(old) old.remove();
+  const a = ensureAnswer(it);
+  a.other_options = a.other_options || [];
+  const note = {
+    mc:    'The wrong choices. Shuffled in with the right one.',
+    cloze: 'Extra words in the bank. Leave empty and the student types the answer instead.',
+    build: 'Extra tiles that do not belong in the sentence.'
+  }[it.type];
+
+  const wrap = document.createElement('div');
+  wrap.className='othwrap';
+  wrap.innerHTML =
+      '<div class="optlab bad">Also offered — wrong</div>'
+    + a.other_options.map((o,j)=>
+        '<div class="optrow bad">'
+      + '<textarea class="cell opt bad" rows="1" data-oth="'+j+'" lang="'+aLang(it)+'" spellcheck="false" placeholder="a wrong option"></textarea>'
+      + (it.type==='mc'
+          ? '<textarea class="cell optnote" rows="1" data-on="'+j+'" spellcheck="false" placeholder="feedback if picked (optional)"></textarea>'
+          : '')
+      + '<button class="del" data-xo="'+j+'" title="remove">×</button>'
+      + '</div>').join('')
+    + '<button class="btn sm" data-addo="1">Add a wrong option</button>'
+    + '<div class="cellnote">'+esc(note)+'</div>';
+  host.appendChild(wrap);
+
+  wrap.querySelectorAll('[data-oth]').forEach(el=>{
+    const j=+el.dataset.oth;
+    el.value = a.other_options[j] || '';
+    autoGrow(el);
+    el.addEventListener('input', ()=>{
+      const was = a.other_options[j];
+      a.other_options[j]=el.value;
+      if(it.option_notes && was!==el.value && was in it.option_notes){
+        it.option_notes[el.value] = it.option_notes[was];
+        delete it.option_notes[was];
+      }
+      autoGrow(el); validatePanel();
+    });
+  });
+  wrap.querySelectorAll('[data-on]').forEach(el=>{
+    const j=+el.dataset.on;
+    el.value = (it.option_notes||{})[a.other_options[j]] || '';
+    autoGrow(el);
+    el.addEventListener('input', ()=>{
+      const key = a.other_options[j];
+      it.option_notes = it.option_notes || {};
+      if(el.value.trim()) it.option_notes[key]=el.value; else delete it.option_notes[key];
+      if(!Object.keys(it.option_notes).length) delete it.option_notes;
+      autoGrow(el);
+    });
+  });
+  wrap.querySelectorAll('[data-xo]').forEach(el=> el.onclick = () => {
+    const j=+el.dataset.xo;
+    if(it.option_notes) delete it.option_notes[a.other_options[j]];
+    a.other_options.splice(j,1);
+    if(!a.other_options.length) delete a.other_options;
+    cellAnswer(it,i); validatePanel();
+  });
+  wrap.querySelector('[data-addo]').onclick = () => {
+    a.other_options = a.other_options || [];
+    a.other_options.push(''); cellAnswer(it,i);
+    const bs = host.querySelectorAll('textarea.opt.bad');
+    if(bs.length) bs[bs.length-1].focus();
+  };
+}
+
+/* --- other wordings that should also pass --- */
+function altRows(host, it, i){
+  const old = host.querySelector('.altwrap'); if(old) old.remove();
+  const list = it.alt_answers || [];
+  const wrap = document.createElement('div');
+  wrap.className='altwrap';
+  wrap.innerHTML =
+      '<div class="optlab">Also accept</div>'
+    + list.map((a,j)=>
+        '<div class="altrow">'
+      + '<textarea class="cell alt" rows="1" data-alt="'+j+'" lang="'+aLang(it)+'" spellcheck="false" placeholder="another correct answer"></textarea>'
+      + '<button class="del" data-xa="'+j+'" title="remove">×</button>'
+      + '</div>').join('')
+    + '<button class="btn sm" data-adda="1">Add an alternative</button>';
+  host.appendChild(wrap);
+
+  wrap.querySelectorAll('[data-alt]').forEach(el=>{
+    const j=+el.dataset.alt;
+    el.value = list[j] || '';
+    autoGrow(el);
+    el.addEventListener('input', ()=>{ it.alt_answers[j]=el.value; autoGrow(el); validatePanel(); });
+  });
+  wrap.querySelectorAll('[data-xa]').forEach(el=> el.onclick = () => {
+    it.alt_answers.splice(+el.dataset.xa,1);
+    if(!it.alt_answers.length) delete it.alt_answers;
+    altRows(host, it, i); validatePanel();
+  });
+  wrap.querySelector('[data-adda]').onclick = () => {
+    (it.alt_answers = it.alt_answers||[]).push('');
+    altRows(host, it, i);
+    const bs = host.querySelectorAll('textarea.alt');
+    if(bs.length) bs[bs.length-1].focus();
+  };
+}
+
+/* keep one correct box per ___ as the question is edited */
+function syncGapRows(it,i){
+  const n = gapCount(it.question);
+  const a = ensureAnswer(it);
+  if(a.correct.length!==n){
+    while(a.correct.length<n) a.correct.push('');
+    while(a.correct.length>n) a.correct.pop();
+    cellAnswer(it,i);
+  }
+}
+
+/* examples: one card each. Swedish on top, English under it, both wrapping.
+   The pair sits side by side only when the column is wide enough — that's a
+   container query, so it reacts to the column width the teacher drags, not
+   to the window. */
+function cellExamples(it,i){
+  const host = $('edTable').querySelector('[data-cell="x"][data-i="'+i+'"]');
+  host.innerHTML='';
+  const wrap = document.createElement('div');
+  wrap.innerHTML = (it.examples||[]).map((e,j)=>
+      '<div class="excard">'
+    +   '<div class="expair">'
+    +     '<div class="exf"><span class="exlab sv">SV</span>'
+    +       '<textarea class="cell ex sv" rows="1" data-ex="'+j+'" data-l="sv" lang="sv" spellcheck="false" placeholder="Swedish"></textarea></div>'
+    +     '<div class="exf"><span class="exlab en">EN</span>'
+    +       '<textarea class="cell ex en" rows="1" data-ex="'+j+'" data-l="en" lang="en" spellcheck="false" placeholder="English"></textarea></div>'
+    +   '</div>'
+    +   '<button class="del" data-xe="'+j+'" title="remove">×</button>'
+    + '</div>').join('')
+    + '<button class="btn sm" data-adde="1">Add an example</button>';
+  host.appendChild(wrap);
+
+  wrap.querySelectorAll('[data-ex]').forEach(el=>{
+    const j=+el.dataset.ex;
+    el.value = it.examples[j][el.dataset.l] || '';
+    autoGrow(el);
+    el.addEventListener('input', ()=>{
+      it.examples[j][el.dataset.l] = el.value;
+      autoGrow(el); validatePanel();
+    });
+  });
+  wrap.querySelectorAll('[data-xe]').forEach(el=> el.onclick = () => {
+    it.examples.splice(+el.dataset.xe,1);
+    if(!it.examples.length) delete it.examples;
+    cellExamples(it,i);
+  });
+  wrap.querySelector('[data-adde]').onclick = () => {
+    (it.examples = it.examples||[]).push({sv:'',en:''});
+    cellExamples(it,i);
+    const boxes = host.querySelectorAll('textarea.ex.sv');
+    if(boxes.length) boxes[boxes.length-1].focus();
+  };
+}
+
+/* ---- the unfolded row: everything rarer ---- */
+function renderDetail(it,i){
+  const host = $('edTable').querySelector('[data-detail="'+i+'"]');
+  let h = '<div class="detail-grid">';
+  h += '<div>' + fld('id','ID','text') + fld('tags','Topics','csv','Comma separated') + '</div>';
+  h += '<div>'
+     + fld('question_lang','Question language','select:sv|Swedish,en|English')
+     + fld('answer_lang','Answer language','select:sv|Swedish,en|English')
+     + '</div>';
+  h += '<div>' + fld('hint','Hint','area','Shown only if the student asks, before answering.') + '</div>';
+
+  const extras = EXTRAS[it.type]||[];
+  let x = '';
+  if(extras.includes('translation')) x += fld('translation','English translation of the question','text');
+  if(x) h += '<div>'+x+'</div>';
+  h += '</div>';
+
+  h += '<div class="it-tools">'
+     + '<button class="btn sm" data-prev="'+i+'">Try this question</button>'
+     + '<button class="btn sm" data-up="'+i+'"'+(i===0?' disabled':'')+'>Move up</button>'
+     + '<button class="btn sm" data-down="'+i+'"'+(i===edit.deck.items.length-1?' disabled':'')+'>Move down</button>'
+     + '<button class="btn sm" data-dup="'+i+'">Duplicate</button>'
+     + '<span class="sp" style="flex:1"></span>'
+     + '<button class="btn sm ghost" data-del="'+i+'" style="color:var(--bad)">Delete</button>'
+     + '</div>';
+  host.innerHTML = h;
+  bindFields(host, it, ()=>{ /* language switches change placeholders next repaint */ });
+
+  const items = edit.deck.items;
+  const reset = () => { edit.open=new Set(); renderEdItems(); validatePanel(); };
+  host.querySelector('[data-prev]').onclick = () => previewItem(it);
+  host.querySelector('[data-del]').onclick = () => { if(confirm('Delete question '+(i+1)+'?')){
+    const gone = items.splice(i,1)[0];
+    ((edit.deck.lesson||{}).steps||[]).forEach(s=>{ if(s.practice) s.practice = s.practice.filter(p=>p!==gone.id); });
+    renderEdSteps(); reset();
+  } };
+  const up=host.querySelector('[data-up]'), dn=host.querySelector('[data-down]');
+  if(up) up.onclick = () => { [items[i-1],items[i]]=[items[i],items[i-1]]; reset(); };
+  if(dn) dn.onclick = () => { [items[i+1],items[i]]=[items[i],items[i+1]]; reset(); };
+  host.querySelector('[data-dup]').onclick = () => {
+    const c = JSON.parse(JSON.stringify(items[i])); c.id = c.id+'-copy';
+    items.splice(i+1,0,c); reset();
+  };
+}
+
+/* ---- live validation ---- */
+function validatePanel(){
+  const p = $('vpanel'); if(!p) return;
+  const errs = validateDeck(edit.deck);
+  const st = $('edStatus');
+  if(!errs.length){
+    p.className='vpanel ok';
+    p.innerHTML = '✓ Valid — '+edit.deck.items.length+' question'+(edit.deck.items.length===1?'':'s')+', ready to download.';
+    if(st){ st.textContent='valid'; st.style.color='var(--good)'; }
+  } else {
+    p.className='vpanel err';
+    p.innerHTML = '<b>'+errs.length+' thing'+(errs.length>1?'s':'')+' to fix before this deck will load:</b><ul>'
+                + errs.slice(0,20).map(e=>'<li>'+esc(e)+'</li>').join('')
+                + (errs.length>20?'<li>…and '+(errs.length-20)+' more</li>':'') + '</ul>';
+    if(st){ st.textContent=errs.length+' to fix'; st.style.color='var(--bad)'; }
+  }
+}
+
+/* ---- preview one question, unscored ---- */
+function previewItem(it){
+  const errs = validateDeck({ deck:edit.deck.deck, items:[it] });
+  if(errs.length) return alert('Cannot preview yet:\n\n• '+errs.join('\n• '));
+  deck = edit.deck;
+  startSession([JSON.parse(JSON.stringify(it))]);
+  session.preview = true;
+}
+
+$('tabEdit').onclick = () => {
+  if(run){ run=null; session=null; }
+  if(edit) { show('screenEdit'); renderEditor(); }
+  else openEditor(deck ? deck.deck.id : Object.keys(store.decks)[0] || null);
+};
+$('tabPractise').onclick = () => {
+  if(session && (session.preview || session.lesson)) session = null;
+  run = null;
+  renderDecks(); show('screenLoad'); $('crumb').textContent='';
+};
+
+/* ============================================================
+   PROGRESS EXPORT / RESET
+   ============================================================ */
+$('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(store.stats,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='swedish-progress-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click(); URL.revokeObjectURL(a.href);
+};
+$('btnWipe').onclick = () => {
+  if(!confirm('Wipe all progress for all decks? The decks themselves stay.')) return;
+  store.stats={}; save(); renderDecks(); toast('Progress cleared');
+};
+
+/* Reads the file that Export makes. Where both have a question, the newer record is kept. */
+$('btnImport').onclick = () => $('progFile').click();
+$('progFile').onchange = async e => {
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  let o; try { o=JSON.parse(await f.text()); } catch(err){ return alert('Could not read '+f.name+'.'); }
+  if(!o || typeof o!=='object' || Array.isArray(o) || o.items) return alert(f.name+' is not a progress file.');
+  let n=0;
+  Object.keys(o).forEach(d=>{
+    if(!o[d] || typeof o[d]!=='object') return;
+    const to = store.stats[d] || (store.stats[d]={});
+    Object.keys(o[d]).forEach(i=>{ const a=o[d][i]; if(a && a.seen && (!to[i] || (a.ts||0)>(to[i].ts||0))){ to[i]=a; n++; } });
+  });
+  save(); renderDecks(); toast(n+' question records imported');
+};
+
+/* ============================================================
+   SHARED LESSONS
+   decks/catalog.json lists the decks published beside this page.
+   ?deck=<file name> opens one of them directly. Only plain file names are
+   accepted, so a link cannot load a deck from anywhere else.
+   When the page is opened from a hard disk there is no list, and only
+   dropping files works.
+   ============================================================ */
+let shared = [];
+const DECK_FILE = /^[a-z0-9][a-z0-9-]*\.json$/;
+async function loadShared(){
+  try {
+    const r = await fetch('decks/catalog.json', {cache:'no-cache'});
+    if(!r.ok) return;
+    shared = ((await r.json()).decks||[]).filter(d=>d && DECK_FILE.test(d.file||''));
+  } catch(e){ return; }
+  if(!shared.length) return;
+  $('sharedWrap').classList.remove('hide');
+  $('sharedList').innerHTML = shared.map((d,i)=>
+      '<button class="deck-card" data-shared="'+i+'"><div><div class="t">'+esc(d.title)+'</div>'
+    + '<div class="d">'+esc(d.description||'')+'</div></div><div class="meta">'+esc(d.level||'')+'</div></button>').join('');
+  $('sharedList').querySelectorAll('[data-shared]').forEach(b=> b.onclick = () => openShared(shared[+b.dataset.shared].file));
+}
+async function openShared(file){
+  if(!DECK_FILE.test(file)) return alert('That is not a lesson file name.');
+  try {
+    const r = await fetch('decks/'+file, {cache:'no-cache'});
+    if(!r.ok) throw new Error('There is no lesson called '+file+'.');
+    const obj = await r.json();
+    if(addDeck(obj, file)){ renderDecks(); openDeck(obj.deck.id); }
+  } catch(e){ alert('Could not open the lesson. '+e.message); }
+}
+function sharedFileOf(id){ const d=shared.find(x=>x.id===id); return d && d.file; }
+
+/* ============================================================
+   DEBUG HANDLE
+   Top-level `let` bindings are not properties of `window`, so expose the live
+   state deliberately. Handy from DevTools: APP.store, APP.edit.deck, etc.
+   ============================================================ */
+window.APP = {
+  get store(){ return store; },
+  get edit(){ return edit; },   set edit(v){ edit = v; },
+  get session(){ return session; }, set session(v){ session = v; },
+  get current(){ return current; },
+  get deck(){ return deck; }
+};
+
+/* ============================================================
+   GO
+   ============================================================ */
+renderDecks();
+show('screenLoad');
+loadShared().then(()=>{
+  const f = new URLSearchParams(location.search).get('deck');
+  if(f) return openShared(f);
+});
+</script>
+
+
+</body></html>
