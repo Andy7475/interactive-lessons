@@ -43,6 +43,8 @@ jobs:
           mkdir _site
           cp -r index.html lesson.html css js py vendor wheels lessons swedish _site/
           touch _site/.nojekyll
+          # The skill download for teachers is made from its source, so the two always match
+          (cd _site/swedish/claude-skill && zip -rq ../swedish-deck-skill.zip swedish-deck)
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

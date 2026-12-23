@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swedish Trainer: guide for teachers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Crect width='16' height='10' fill='%23006AA7'/%3E%3Crect x='5' width='2' height='10' fill='%23FECC00'/%3E%3Crect y='4' width='16' height='2' fill='%23FECC00'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#12141a;--panel:#1b1e27;--panel2:#232734;--line:#2e3342;--ink:#e8eaf0;--dim:#a3abbd;--accent:#6ea8fe;--good:#5ecf8d;--near:#e8c26a;--bad:#f0796b}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+  header b{font-size:16px} header span{color:var(--dim);font-size:14px;flex:1}
+  .flag{width:21px;height:13px;border-radius:2px}
+  a{color:var(--accent)} .btn{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--ink);text-decoration:none;font-size:15px}
+  .btn:hover{border-color:var(--accent)} .btn.p{background:var(--accent);color:#0d1220;font-weight:600;border-color:transparent}
+  main{max-width:780px;margin:0 auto;padding:40px 20px 90px}
+  h1{font-size:32px;line-height:1.2;margin:0 0 10px} .sub{color:var(--dim);font-size:18px;margin:0 0 22px}
+  h2{font-size:22px;margin:46px 0 10px;padding-top:26px;border-top:1px solid var(--line)} h3{font-size:17px;margin:26px 0 6px}
+  p{margin:0 0 14px} li{margin-bottom:7px} ol,ul{padding-left:22px;margin:0 0 16px}
+  nav{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px} nav ol{margin:0;columns:2;column-gap:30px} nav li{margin-bottom:4px}
+  .tbl{overflow-x:auto;margin:0 0 18px} table{border-collapse:collapse;width:100%;font-size:15px} th{text-align:left;color:var(--dim);font-size:13px} th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:0 0 18px} .box p:last-child{margin:0}
+  .g{color:var(--good)} .n{color:var(--near)} .r{color:var(--bad)} code{background:var(--panel2);border-radius:5px;padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  @media(max-width:560px){nav ol{columns:1} h1{font-size:27px} main{padding-top:28px}}
+</style></head><body>
+<header><svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg><b>Swedish Trainer</b><span>Guide for teachers</span><a class="btn" href="https://andy7475.github.io/interactive-lessons/swedish/">Open the trainer</a></header>
+<main>
+<h1>A guide for teachers</h1>
+<p class="sub">How to make lessons for your students, share them, and check the ones students make themselves.</p>
+<nav aria-label="Contents"><ol>
+<li><a href="#what">What the trainer does</a></li><li><a href="#lesson">What a lesson looks like</a></li><li><a href="#make">Make a lesson</a></li><li><a href="#good">What makes a good lesson</a></li><li><a href="#share">Share a lesson</a></li><li><a href="#check">Check a lesson made with AI</a></li><li><a href="#types">The seven question types</a></li><li><a href="#claude">Make lessons with Claude</a></li><li><a href="#progress">Progress and IDs</a></li>
+</ol></nav>
+
+<h2 id="what">What the trainer does</h2>
+<p>The trainer is a web page. It turns a file of examples, questions and answers into an interactive lesson. The page marks the answers and shows which words are wrong. It needs no account.</p>
+<p>The file is called a <b>deck</b>. A deck can contain a <b>lesson</b> with steps, or only questions for mixed practice.</p>
+<p>There are two tabs. <b>Practise</b> is for the student. <b>Edit</b> is for you.</p>
+
+<h2 id="lesson">What a lesson looks like</h2>
+<p>A lesson has several steps. Each step teaches one new idea and has up to three parts:</p>
+<ol>
+<li><b>Read.</b> The student reads 4 to 6 Swedish sentences with English translations, then a question about what they have in common. The student thinks of an answer and asks to see yours.</li>
+<li><b>Practise.</b> The student answers the questions in the order you gave them. Most of them are English sentences to write in Swedish. The examples can be opened again at any time. Questions the student missed come once more at the end of the step.</li>
+<li><b>Write.</b> This part is optional. The student writes sentences of their own, then sees your checklist and an example answer. The page cannot correct free writing. A button copies the text so that the student can send it to you.</li>
+</ol>
+<h3>What happens after a wrong answer</h3>
+<p>The colours appear straight away, under the student's text:</p>
+<ul>
+<li><b class="g">Green</b>: the right word in the right place.</li>
+<li><b class="n">Amber</b>: the right word in the wrong place, or a word that is misspelt.</li>
+<li><b class="r">Red</b>: a word that is not in the answer.</li>
+</ul>
+<p>The student can edit the text while the colours are visible. The colours change when the student presses <b>Check</b> again. The answer is hidden until the student presses <b>Show me the answer</b>. Only the first attempt counts towards the score.</p>
+<p>If the page marks a right answer as wrong, the student can press <b>I was right</b>. Ask students to tell you when this happens, so that you can add their wording to the lesson.</p>
+
+<h2 id="make">Make a lesson</h2>
+<ol>
+<li>Open the <b>Edit</b> tab and press <b>New lesson from template</b>. To start from an existing lesson, open it on the Practise tab first, then choose it from the list on the Edit tab.</li>
+<li>Under <b>Deck</b>, change the title, the description and the level.</li>
+<li>Under <b>Lesson steps</b>, open a step. Write the examples one per line, with a bar between the languages: <code>Jag dricker kaffe. | I drink coffee.</code></li>
+<li>Write the question about the examples, and its answer.</li>
+<li>Under <b>Questions, in order</b>, press <b>Add a translation</b>. Type the English on the left and the Swedish on the right.</li>
+<li>In the <b>Questions</b> table further down, add explanations and other accepted answers. Other question types are added there too. Then put them in a step with <b>Add a question from the table</b>.</li>
+<li>Look at the panel at the top. Green means that the lesson will load. Red lists what must be fixed.</li>
+<li>Press <b>Load into practice</b> and try the lesson yourself.</li>
+<li>Press <b>Download .json</b> to save it.</li>
+</ol>
+<div class="box"><p><b>Download before you close the tab.</b> The Edit tab does not save your work by itself.</p></div>
+<h3>The questions table</h3>
+<div class="tbl"><table><tr><th>Column</th><th>What goes in it</th></tr>
+<tr><td>Question</td><td>What the student sees</td></tr>
+<tr><td>Answer</td><td>The right answer in green. Wrong options in amber, for the types that have them. Other right wordings under <b>Also accept</b>.</td></tr>
+<tr><td>Examples</td><td>Pairs of Swedish and English sentences, shown with the answer</td></tr>
+<tr><td>Explanation</td><td>The reason, shown with the answer</td></tr></table></div>
+<p>The ⋯ button at the end of a row opens the other settings: hint, topics, languages and ID. It also has buttons to try, move, copy and delete the question.</p>
+<p>To make a deck for mixed practice only, press <b>New blank deck</b> and leave out the lesson steps. 15 to 25 questions is enough for one session.</p>
+
+<h2 id="good">What makes a good lesson</h2>
+<ul>
+<li>One new idea in each step, and 4 to 7 steps in a lesson.</li>
+<li>Examples from different situations, with different people and things.</li>
+<li>Ask about the pattern before you explain it. Put the rule in the answer, not in the introduction.</li>
+<li>6 to 10 questions in each step. The first is close to an example. Later ones change the person, add <i>inte</i>, ask a question, or join two clauses.</li>
+<li>Use only words from the examples, or give the word in the hint. The questions should test the new idea.</li>
+<li>Make the English clear. "I put" can be present or past, so add <code>(present)</code> or <code>(past)</code>.</li>
+</ul>
+
+<h2 id="share">Share a lesson</h2>
+<h3>Send the file</h3>
+<p>Send the downloaded file by email or put it in a shared folder. The student opens the trainer and drops the file on the page. This works for any lesson.</p>
+<h3>Send a link</h3>
+<p>Published lessons are listed at the top of the Practise tab. Open one and press <b>Copy link for students</b>. The link opens the lesson directly.</p>
+<p>To have your own lesson published, send the file to the person who gave you this page. If you use GitHub, follow the <a href="https://github.com/Andy7475/interactive-lessons/blob/main/swedish/AUTHORING.md">steps for publishing</a>. Published lessons are public, so do not put students' names or other personal details in them.</p>
+
+<h2 id="check">Check a lesson made with AI</h2>
+<p>You or your students can make lessons with an AI tool. The result is usually right, but it can contain mistakes that a student will not notice. Open the file on the Edit tab with <b>Open a .json file</b>, correct it, and download it again.</p>
+<p>Look for these three problems:</p>
+<ol>
+<li><b>Sentences that are grammatical but that nobody says.</b></li>
+<li><b>Missing answers.</b> If only one of three right wordings is listed, the student is marked wrong for a right answer. Add the others under <b>Also accept</b>. Capital letters and punctuation are ignored, so you do not need versions for those.</li>
+<li><b>Invented reasons.</b> An explanation can sound right and be false. Delete it if you are not sure. No explanation is better than a wrong one.</li>
+</ol>
+
+<h2 id="types">The seven question types</h2>
+<div class="tbl"><table><tr><th>Type</th><th>The student</th><th>Good for</th></tr>
+<tr><td>Translation</td><td>writes the sentence in the other language</td><td>producing the language. The main type in a lesson.</td></tr>
+<tr><td>Multiple choice</td><td>picks an option</td><td>seeing a difference between two words or forms</td></tr>
+<tr><td>Fill the gap</td><td>types the missing word, or picks it from a list</td><td>spelling and single forms</td></tr>
+<tr><td>Sentence building</td><td>puts word tiles in order</td><td>word order</td></tr>
+<tr><td>Fix the mistake</td><td>corrects a sentence</td><td>mistakes that students often make</td></tr>
+<tr><td>Word forms</td><td>changes a word, for example <i>att gå</i> to <i>gick</i></td><td>verb and noun forms</td></tr>
+<tr><td>Flashcards</td><td>recalls the other side and marks it themselves</td><td>vocabulary</td></tr></table></div>
+<p><b>Multiple choice.</b> Each wrong option has a box for feedback. The student sees it only after picking that option.</p>
+<p><b>Fill the gap.</b> Type <code>___</code> for each missing word: <code>Igår ___ jag hem.</code> A box for the answer appears for each gap. If two words are right, put a bar between them: <code>gick|for</code>. If you add wrong options, the student picks from a list. If you do not, the student types.</p>
+<p><b>Fix the mistake.</b> If the sentence and the answer are the same, nothing is wrong and the student must see that. Include a few of these.</p>
+
+<h2 id="claude">Make lessons with Claude</h2>
+<p>The Claude skill is a set of instructions that Claude follows when it writes a lesson. The sample lesson has two steps and one question of each type.</p>
+<div class="row"><a class="btn p" href="swedish-deck-skill.zip" download>Download the Claude skill</a><a class="btn" href="sample-deck.json" download>Download the sample lesson</a></div>
+<h3>Install the skill</h3>
+<ol>
+<li>Download the zip. Do not unzip it.</li>
+<li>In Claude, open <b>Plugins</b> in the sidebar (<a href="https://claude.ai/plugins">claude.ai/plugins</a>), press <b>Add</b>, then <b>Upload plugin</b>, and choose the zip.</li>
+<li>In a new conversation, write for example: "Make a lesson on the past tense of <i>dricka</i> and <i>äta</i> for an A2 student."</li>
+</ol>
+<p>Code execution must be turned on in Claude's settings. The menus can change, so if yours look different, see Claude's help page <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a>. If you installed an earlier version of this skill, replace it with this one. The earlier version makes mixed decks without steps.</p>
+<h3>Change it for your student</h3>
+<p>The easiest way is to describe the student when you ask: "for an A1 student who is eleven and knows about 200 words".</p>
+<p>To change it permanently, unzip the file and open <code>SKILL.md</code> in a text editor. Change the line that starts with <b>Learner profile</b>. Zip the <code>swedish-deck</code> folder again and upload it. Do not change the field names in the code examples, because the trainer reads those names.</p>
+
+<h2 id="progress">Progress and IDs</h2>
+<p>Progress is saved in the student's own browser. It is not sent anywhere, so you cannot see it, and it does not follow the student to another device. <b>Export progress</b> and <b>Import progress</b>, at the bottom of the Practise tab, move the record of right and wrong answers between browsers.</p>
+<p>Each deck and each question has an ID, and progress is stored under those IDs. When you correct a lesson, leave the IDs as they are. When you make a new lesson from an old one, change the deck ID. Otherwise the new lesson replaces the old one in the student's list.</p>
+</main></body></html>
