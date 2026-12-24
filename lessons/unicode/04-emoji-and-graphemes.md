@@ -2,6 +2,7 @@
 title: Emoji and grapheme clusters
 description: Emoji sequences (skin tones, variation selectors, ZWJ, flags), grapheme clusters with the regex package, safe slicing and reversing, and the different ways to count length.
 packages: regex
+font-toggle: flags
 ---
 
 ```python setup
@@ -50,7 +51,7 @@ Many emoji are a **sequence** of code points that a font draws as one picture:
 | Skin tone modifier | `U+1F3FB`–`U+1F3FF` | Changes the skin colour of the emoji before it. |
 | Variation selector 16 | `U+FE0F` | Asks for the colour emoji form of the character before it. `U+FE0E` asks for the plain text form. `❤` without it can show as a black text heart. |
 | Zero width joiner (ZWJ) | `U+200D` | Joins two emoji into one picture, if the font has a picture for the pair. |
-| Regional indicators | `U+1F1E6`–`U+1F1FF` | 26 symbols for `A` to `Z`. Two of them form a flag, by the two-letter country code. |
+| Regional indicators | `U+1F1E6`–`U+1F1FF` | 26 symbols for `A` to `Z`. Two of them form a flag, by the two-letter country code. On Windows, Chrome and Edge show the two letters instead of the flag. The button **Flags: system font** next to each example switches the page to a web font that has flag pictures. A later step explains both. |
 | Keycap | `U+20E3` | Draws a key around the character before it, such as `1`. |
 
 The family emoji is five code points:
@@ -76,6 +77,88 @@ A phone shows `👨‍👩‍👧` as one family picture. A program with an olde
 ```
 
 This is also why the same message can look different on two phones. The code points are the same. The fonts are different.
+
+---
+
+## Flags on Windows
+
+On Windows, `🇸🇪` usually shows as two letters, `S` and `E`, in Chrome, Edge and most other programs. The text is correct: the two code points are the regional indicators for `S` and `E`. Copy the same text to a phone or a Mac, and it shows the Swedish flag.
+
+The cause is the font. Windows draws emoji with its own font, Segoe UI Emoji. That font has a picture for each single regional indicator (a letter in a box), but no pictures for the pairs that make country flags. Firefox includes its own emoji font, Twemoji Mozilla, which has the flags, so Firefox on Windows shows flags.
+
+### How a browser chooses a font for each character
+
+The CSS property `font-family` is a list of fonts. For each character, the browser uses the first font in the list that has a picture (a **glyph**) for that character. If no font in the list has one, the browser tries the fonts installed on the system.
+
+So a web page can show flags on Windows if it gives the browser a font that has flag glyphs, and lists that font before any font that draws the letters.
+
+### The fix in CSS
+
+```css
+@font-face {
+  font-family: "Twemoji Country Flags";
+  src: url("fonts/TwemojiCountryFlags.woff2") format("woff2");
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E007F;
+  font-display: swap;
+}
+
+body {
+  font-family: "Twemoji Country Flags", system-ui, sans-serif;
+}
+```
+
+- `@font-face` defines a web font: a font file that the browser downloads from the site.
+- `unicode-range` lists the code points that the font is used for: the regional indicators, the black flag `U+1F3F4`, and the tag characters for the England, Scotland and Wales flags. The browser downloads the file only when the page contains one of these code points, and uses the next font in the list for every other character.
+- `font-display: swap` shows the text in the next font while the file downloads, then changes to the web font.
+- The `body` rule puts the flag font first. Other characters are not in its `unicode-range`, so they use `system-ui`.
+
+The npm package `country-flag-emoji-polyfill` contains this font (77 kB, with flag pictures from Twitter's Twemoji set) and a short script. The script draws a flag on a hidden canvas to test whether the system can draw flags. It adds the `@font-face` rule only if the system cannot, so Mac and phone users do not download the file.
+
+### Try it on this page
+
+This page has the `@font-face` rule above. The button next to each example in this lesson adds the class `flag-font` to the page's `<body>`, or removes it. This CSS rule then puts the flag font first in the list:
+
+```css
+body.flag-font {
+  font-family: "Twemoji Country Flags", system-ui, sans-serif;
+}
+```
+
+The button shows **Flags: system font** when the class is off, and **Flags: web font (on)** when it is on. Run this code, then press the button and look at the output again. On Windows in Chrome or Edge, the letters change to flags. On a Mac or a phone, the flags change from the system's design to the Twemoji design.
+
+```python example
+print("🇸🇪 🇳🇴 🇬🇧 🇯🇵 🇧🇷")
+print("\U0001F3F4\U000E0067\U000E0062\U000E0073\U000E0063\U000E0074\U000E007F")  # the flag of Scotland (tag sequence)
+```
+
+### Other choices
+
+| Approach | Result |
+|---|---|
+| A flag-only web font, as above | Flags look the same everywhere. Other emoji keep the system's design. Small download. |
+| A full colour emoji web font, such as Noto Color Emoji | All emoji look the same on every system. Larger download, although `unicode-range` splits it into parts. |
+| Images instead of emoji, for example SVG flag files in a country picker | Full control of size and design. The flag is no longer text, so give each image an `alt` text, such as "Sweden". |
+
+Whichever you choose, test the page on Windows. The text is the same on every system, so a test on a Mac does not show this problem.
+
+A page has this CSS, and the `@font-face` rule from above:
+
+```css
+body {
+  font-family: "Segoe UI", "Segoe UI Emoji", "Twemoji Country Flags", sans-serif;
+}
+```
+
+On Windows, flags still show as letters. Why?
+
+```choice
+- The font file is not downloaded, because `unicode-range` blocks it
+  : `unicode-range` causes a download when the page contains one of the listed code points. The flag code points are in the list.
++ Segoe UI Emoji comes first in the list and has a glyph for each regional indicator, so the browser uses it
+  : The browser takes the first font that has a glyph for the character. Segoe UI Emoji has letter glyphs for the regional indicators, so the flag font is never reached. Move `"Twemoji Country Flags"` to the start of the list.
+- Windows browsers cannot show colour web fonts
+  : Chrome, Edge and Firefox on Windows show colour fonts. The order of the list is the problem.
+```
 
 ---
 

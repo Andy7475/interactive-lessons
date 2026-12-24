@@ -40,6 +40,7 @@ Text...
 | `description` | One line. |
 | `packages` | Comma-separated. A name such as `numpy` loads that package from the Pyodide distribution. A path to a `.whl` file loads that wheel from this site. A wheel loaded by path does not load its dependencies, so list them too. |
 | `files` | Comma-separated paths, relative to the lesson file. Each file is copied into Python's working folder, so code can open it by its file name. |
+| `font-toggle` | Optional. `flags` adds a button next to each example that switches the page between the system emoji font and the bundled flag web font (`vendor/fonts/TwemojiCountryFlags.woff2`). The choice is saved in the browser. |
 
 ### Steps
 

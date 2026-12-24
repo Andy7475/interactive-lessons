@@ -248,6 +248,7 @@
       description: meta.description || "",
       packages: splitList(meta.packages),
       files: splitList(meta.files),
+      fontToggle: meta["font-toggle"] || "",
       setup: lessonSetup,
       steps: buildSteps(tokenSteps),
     };

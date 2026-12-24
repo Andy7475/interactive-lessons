@@ -267,6 +267,30 @@
 
   const currentFiles = (stepFiles) => Object.fromEntries(Object.entries(stepFiles).map(([name, get]) => [name, get()]));
 
+  // Lessons with "font-toggle: flags" in the front matter get a button next to each example.
+  // It switches the whole page between the system emoji font and the bundled flag web font.
+  const FLAG_FONT_KEY = "flag-font";
+  const fontToggleButtons = [];
+
+  function fontToggleLabel() {
+    return document.body.classList.contains("flag-font") ? "Flags: web font (on)" : "Flags: system font";
+  }
+
+  function fontToggleButton() {
+    if (lesson.fontToggle !== "flags") return null;
+    const btn = h("button", {
+      class: "btn link font-toggle",
+      title: "Switch between the system emoji font and the Twemoji Country Flags web font",
+      onclick: () => {
+        const on = document.body.classList.toggle("flag-font");
+        localStorage.setItem(FLAG_FONT_KEY, on ? "on" : "off");
+        fontToggleButtons.forEach((b) => (b.textContent = fontToggleLabel()));
+      },
+    }, fontToggleLabel());
+    fontToggleButtons.push(btn);
+    return btn;
+  }
+
   function renderExample(step, block, key, stepFiles) {
     const wrap = h("div", { class: "block example" });
     const editorEl = h("div", { class: "editor" });
@@ -276,7 +300,7 @@
     const run = () => execute(runBtn, out, { setup: setupFor(step), code: editor.get(), mode: "run", files: currentFiles(stepFiles) });
     const runBtn = h("button", { class: "btn", onclick: run }, "Run");
     const resetBtn = h("button", { class: "btn link", onclick: () => editor.set(block.code) }, "Reset code");
-    wrap.append(h("div", { class: "block-label" }, "Example: edit and run this code"), editorEl, h("div", { class: "actions" }, runBtn, resetBtn), out);
+    wrap.append(h("div", { class: "block-label" }, "Example: edit and run this code"), editorEl, h("div", { class: "actions" }, runBtn, resetBtn, fontToggleButton()), out);
     editor = createEditor(editorEl, saved ?? block.code, {
       onChange: (v) => {
         progress.code[key] = v;
@@ -604,6 +628,7 @@
     const resp = await fetch(lessonUrl);
     if (!resp.ok) throw new Error(`Lesson not found: ${lessonId}`);
     lesson = LessonParser.parseLesson(await resp.text());
+    if (lesson.fontToggle === "flags" && localStorage.getItem(FLAG_FONT_KEY) === "on") document.body.classList.add("flag-font");
 
     document.title = `${lesson.title} · Interactive lessons`;
     $("#course-title").textContent = course ? course.title : "";
