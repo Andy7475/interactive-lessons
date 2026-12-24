@@ -2,6 +2,7 @@
 title: Emoji and grapheme clusters
 description: Emoji sequences (skin tones, variation selectors, ZWJ, flags), grapheme clusters with the regex package, safe slicing and reversing, and the different ways to count length.
 packages: regex
+font-toggle: flags
 ---
 
 ```python setup
@@ -50,7 +51,7 @@ Many emoji are a **sequence** of code points that a font draws as one picture:
 | Skin tone modifier | `U+1F3FB`–`U+1F3FF` | Changes the skin colour of the emoji before it. |
 | Variation selector 16 | `U+FE0F` | Asks for the colour emoji form of the character before it. `U+FE0E` asks for the plain text form. `❤` without it can show as a black text heart. |
 | Zero width joiner (ZWJ) | `U+200D` | Joins two emoji into one picture, if the font has a picture for the pair. |
-| Regional indicators | `U+1F1E6`–`U+1F1FF` | 26 symbols for `A` to `Z`. Two of them form a flag, by the two-letter country code. On Windows, Chrome and Edge show the two letters instead of the flag. A later step explains why. |
+| Regional indicators | `U+1F1E6`–`U+1F1FF` | 26 symbols for `A` to `Z`. Two of them form a flag, by the two-letter country code. On Windows, Chrome and Edge show the two letters instead of the flag. The button **Flags: system font** next to each example switches the page to a web font that has flag pictures. A later step explains both. |
 | Keycap | `U+20E3` | Draws a key around the character before it, such as `1`. |
 
 The family emoji is five code points:
@@ -112,6 +113,23 @@ body {
 - The `body` rule puts the flag font first. Other characters are not in its `unicode-range`, so they use `system-ui`.
 
 The npm package `country-flag-emoji-polyfill` contains this font (77 kB, with flag pictures from Twitter's Twemoji set) and a short script. The script draws a flag on a hidden canvas to test whether the system can draw flags. It adds the `@font-face` rule only if the system cannot, so Mac and phone users do not download the file.
+
+### Try it on this page
+
+This page has the `@font-face` rule above. The button next to each example in this lesson adds the class `flag-font` to the page's `<body>`, or removes it. This CSS rule then puts the flag font first in the list:
+
+```css
+body.flag-font {
+  font-family: "Twemoji Country Flags", system-ui, sans-serif;
+}
+```
+
+The button shows **Flags: system font** when the class is off, and **Flags: web font (on)** when it is on. Run this code, then press the button and look at the output again. On Windows in Chrome or Edge, the letters change to flags. On a Mac or a phone, the flags change from the system's design to the Twemoji design.
+
+```python example
+print("🇸🇪 🇳🇴 🇬🇧 🇯🇵 🇧🇷")
+print("\U0001F3F4\U000E0067\U000E0062\U000E0073\U000E0063\U000E0074\U000E007F")  # the flag of Scotland (tag sequence)
+```
 
 ### Other choices
 

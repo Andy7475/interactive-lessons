@@ -179,3 +179,16 @@ main { max-width: 760px; margin: 0 auto; padding: 1em 1em 40vh; }
 @media (max-width: 640px) {
   .mv-body { grid-template-columns: minmax(0, 1fr); gap: 1em; }
 }
+
+/* Flag web font, used only on pages whose body has the class flag-font (see font-toggle in AUTHORING.md).
+   unicode-range limits it to regional indicators, the black flag and tag characters, so other text keeps its font. */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  src: url("../vendor/fonts/TwemojiCountryFlags.woff2") format("woff2");
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E007F;
+  font-display: swap;
+}
+body.flag-font { font-family: "Twemoji Country Flags", system-ui, -apple-system, "Segoe UI", sans-serif; }
+body.flag-font code, body.flag-font pre, body.flag-font .CodeMirror, body.flag-font textarea, body.flag-font .out-table {
+  font-family: "Twemoji Country Flags", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
