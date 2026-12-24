@@ -19,12 +19,16 @@
     </div>
     <div class="topbar-right">
       <span id="python-status" data-state="loading">Loading Python…</span>
+      <a id="glossary-link" href="#glossary" hidden>Glossary</a>
       <button id="reset-lesson" class="btn link small">Reset lesson</button>
     </div>
     <div id="progress-bar"><div></div></div>
     <div id="progress-text"></div>
   </header>
-  <main id="steps"></main>
+  <main>
+    <div id="steps"></div>
+    <section id="glossary" class="glossary" hidden></section>
+  </main>
 
   <script src="vendor/marked.umd.js"></script>
   <script src="vendor/codemirror/codemirror.js"></script>
@@ -40,6 +44,7 @@
   <script src="js/output-tables.js"></script>
   <script src="js/output-visuals.js"></script>
   <script src="js/mapping-view.js"></script>
+  <script src="js/glossary.js"></script>
   <script src="js/progress.js"></script>
   <script src="js/python-runner.js"></script>
   <script src="js/lesson-app.js"></script>

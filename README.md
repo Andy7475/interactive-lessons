@@ -28,6 +28,7 @@ The `swedish/` folder has the Swedish Trainer, a separate page with its own less
 | Languages for highlighting | `js/languages.js` |
 | Python worker (Pyodide) | `js/python-runner.js`, `js/py-worker.js` |
 | Code that runs learner code and tests | `py/harness.py` |
+| Glossary | `lessons/<course>/glossary.md`; `js/glossary.js` links the terms and shows the tooltips (tests: `node --test tools/test-glossary.mjs`, checker: `tools/check-glossary.mjs`) |
 | Lesson checker | `tools/check-lessons.mjs` |
 
 Python runs in a Web Worker. If code runs for more than 10 seconds, the page stops the worker and starts a new one.
@@ -50,7 +51,8 @@ To check all lessons with local Python:
 ```bash
 pip install -r requirements.txt
 node tools/check-lessons.mjs
-node --test tools/test-parser.mjs tools/test-output-tables.mjs tools/test-output-visuals.mjs
+node tools/check-glossary.mjs
+node --test tools/test-parser.mjs tools/test-output-tables.mjs tools/test-output-visuals.mjs tools/test-glossary.mjs
 python -m pytest tools/tests
 ```
 
