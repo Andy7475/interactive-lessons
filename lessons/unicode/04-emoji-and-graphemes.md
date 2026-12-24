@@ -247,10 +247,13 @@ Indexes and slices of a `str` count code points. A slice can cut a grapheme clus
 print("👍🏽"[:1])              # the thumb loses its skin tone
 print("🇸🇪🇳🇴"[1:3])           # E + N: not a flag, shown as two letters
 print("🇸🇪"[::-1])             # S E reversed is E S: the flag of Spain
-print(repr("cafe\u0301"[::-1]))  # the accent is now first, with no letter before it
+print(repr("cafe\u0301"[::-1]))  # the accent is now first
+show("cafe\u0301"[::-1])       # the code points, in order
 ```
 
 The text still contains valid code points, so there is no error. The output is wrong.
+
+The last two lines need a closer look. After the reverse, the combining accent `U+0301` is the first code point, and the `e` comes after it. The accent is drawn on the character before it. In the output of `repr()`, the character before it is the opening quote `'`, so the accent is drawn over the quote. Depending on the font, it can look as if it is over the `e` next to the quote. `show()` lists the code points, which shows the true order: the accent, then `e`, `f`, `a`, `c`.
 
 ---
 
