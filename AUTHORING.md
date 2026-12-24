@@ -4,8 +4,9 @@ A lesson is one Markdown file in `lessons/<course>/`. To add a lesson:
 
 1. Write the file, for example `lessons/rdflib/02-looking-up-triples.md`.
 2. Add an entry for it to `lessons/catalog.json`. The `id` is the path without `lessons/` and without `.md`. A new course also needs its own entry in `courses`, with an `id` (the course folder name), a `title` and a `description`. The home page builds its contents list from these entries and links each one to `#<course id>`, so check that the new course appears in the contents list and that its link scrolls to it.
-3. Run `node tools/check-lessons.mjs`. It checks that every solution passes its tests and that every starter code fails them. Each run uses a new temporary folder that contains only the lesson files and the step's file blocks, as in the browser.
-4. Push to `main`. The GitHub Action checks the lessons again and publishes the site.
+3. Add the lesson's terms to the course glossary, `lessons/<course>/glossary.md`, and run `node tools/check-glossary.mjs`. See [Glossary](#glossary).
+4. Run `node tools/check-lessons.mjs`. It checks that every solution passes its tests and that every starter code fails them. Each run uses a new temporary folder that contains only the lesson files and the step's file blocks, as in the browser.
+5. Push to `main`. The GitHub Action checks the lessons again and publishes the site.
 
 ## File structure
 
@@ -265,6 +266,48 @@ To add another kind of picture:
 3. Load the file in `lesson.html`, after `js/output-visuals.js`.
 
 When you add a block to a published lesson, put it after the step's existing editors, and do not insert a new step before existing ones. Saved progress and code are stored by step number and block number.
+
+## Glossary
+
+Each course has one glossary file, `lessons/<course>/glossary.md`. The page finds the terms in the lesson text and makes them links with a dotted underline. Do not mark terms in the lesson files.
+
+- The pointer over a term, or keyboard focus on it, shows the definition in a tooltip. On a touch screen, the first tap shows it.
+- A click on the term, or a second tap, goes to its entry in the **Glossary** section below the steps. A button in the entry goes back to the step. The link **Glossary** at the top of the page goes to the start of the section.
+
+````markdown
+# Glossary
+
+## code point
+The number that Unicode gives to one character. It is written as `U+` and hexadecimal digits.
+
+## zero width joiner
+Also: ZWJ
+The invisible code point `U+200D`.
+
+## `sys.path`
+The list of folders that Python searches, in order, when it imports a module.
+
+## script
+Only: scripts, one script, any script
+A set of letters and signs used to write one or more languages.
+````
+
+- `## <term>` starts an entry. The text below it is the definition, in Markdown. The order in the file does not matter: the page sorts the entries.
+- `Also:` lists more names for the term, separated by commas. `Only:` gives the names to find **instead of** the term itself. Use `Only:` when the word also has another meaning in the course, for example "record" as a noun and as a verb.
+- A name with an added `s` is found too. Write other plurals under `Also:`.
+- Upper and lower case are ignored, except for a name that contains a capital letter, such as `ASCII` or `NULL`.
+- A name in backticks matches only inline code with exactly that text. A name without backticks matches only normal text.
+- A term is linked at its first use in the prose of each step, in explanations of answers and in hints. It is not linked in headings, code or answer buttons.
+- A lesson shows only the entries that its text uses.
+
+Guidelines:
+
+- Aim for 5 to 30 terms in each lesson, depending on the lesson. Choose the words that are specific to the subject. Assume that the reader has general programming knowledge: do not define words such as "function", "file" or "list".
+- Write one to three short, literal sentences for each term, and an example where it helps. The first sentence must make sense without the rest of the lesson. Do not define a term only with other terms that the reader may not know.
+- Do not write the answer to a question of the lesson in a definition. The learner can read the glossary before the question.
+- When you add a lesson to a course, add its new terms to the glossary.
+
+Run `node tools/check-glossary.mjs`. It fails if a course has no glossary, if a lesson has fewer than 5 or more than 30 terms, or if no lesson uses a term. With a course name, `node tools/check-glossary.mjs unicode`, it also prints every place where it finds each term. Read this list, to see words that are found with the wrong meaning.
 
 ## Writing style
 

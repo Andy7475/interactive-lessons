@@ -70,6 +70,8 @@
   const params = new URLSearchParams(location.search);
   const lessonId = params.get("l");
   let lesson, course, catalogEntry, nextEntry, runner, progress;
+  // Replaced in main() if the course has a glossary. See js/glossary.js.
+  let linkTerms = () => {};
 
   function saveProgress() {
     Progress.save(lessonId, progress);
@@ -317,6 +319,7 @@
     let solved = false;
     block.options.forEach((opt, i) => {
       const why = h("div", { class: "why", hidden: true, html: opt.why ? mdInline(opt.why) : "" });
+      linkTerms(why);
       const btn = h("button", { class: "option", html: mdInline(opt.text) });
       const pick = () => {
         if (solved) return;
@@ -368,7 +371,9 @@
     };
 
     hintBtn.addEventListener("click", () => {
-      hintsEl.append(h("div", { class: "hint", html: md(block.hints[hintsShown]) }));
+      const hint = h("div", { class: "hint", html: md(block.hints[hintsShown]) });
+      linkTerms(hint);
+      hintsEl.append(hint);
       hintsShown++;
       updateHelpButtons();
     });
@@ -483,6 +488,7 @@
     if (status === "skipped") section.classList.add("skipped");
 
     const gates = [];
+    const seenTerms = new Set(); // each glossary term is linked once in the prose of a step
     const refreshers = [];
     // { file name: function that returns the current text } for the editable files of this step.
     const stepFiles = {};
@@ -502,7 +508,9 @@
       const passed = status === "passed";
       let r;
       if (block.type === "md") {
-        section.append(h("div", { class: "prose", html: md(block.text) }));
+        const prose = h("div", { class: "prose", html: md(block.text) });
+        linkTerms(prose, seenTerms);
+        section.append(prose);
         return;
       } else if (block.type === "mermaid") {
         r = renderMermaid(block);
@@ -610,6 +618,20 @@
     return new URL(path, base).href;
   }
 
+  // A lesson works without its glossary, so a problem with the file does not stop the page.
+  async function loadGlossary() {
+    try {
+      const resp = await fetch(`lessons/${course.id}/glossary.md`);
+      if (!resp.ok) return;
+      const entries = Glossary.termsInLesson(lesson, Glossary.parseGlossary(await resp.text()));
+      if (!entries.length) return;
+      linkTerms = Glossary.attach($("#glossary"), entries).link;
+      $("#glossary-link").hidden = false;
+    } catch (err) {
+      console.error("The glossary did not load:", err);
+    }
+  }
+
   async function main() {
     if (!lessonId) {
       location.href = "index.html";
@@ -630,6 +652,10 @@
     lesson = LessonParser.parseLesson(await resp.text());
     if (lesson.fontToggle === "flags" && localStorage.getItem(FLAG_FONT_KEY) === "on") document.body.classList.add("flag-font");
 
+    // The top bar covers the start of the page, and its height depends on the title and the screen width.
+    const topbar = $(".topbar");
+    new ResizeObserver(() => document.documentElement.style.setProperty("--topbar-height", `${topbar.offsetHeight}px`)).observe(topbar);
+
     document.title = `${lesson.title} · Interactive lessons`;
     $("#course-title").textContent = course ? course.title : "";
     $("#lesson-title").textContent = lesson.title;
@@ -640,12 +666,18 @@
     runner = new PythonRunner({ packages, files, onStatus: setPythonStatus });
     runner.ready.catch(() => {});
 
+    if (course) await loadGlossary();
+
     progress = Progress.get(lessonId);
     progress.reached = Math.min(progress.reached, lesson.steps.length - 1);
     updateProgressBar();
     for (let i = 0; i <= progress.reached; i++) renderStep(i);
     if (progress.done) renderComplete(false);
-    if (progress.reached > 0 && !location.hash) {
+    // The page is built after the browser has read the address, so go to a glossary entry here.
+    const linkedEntry = location.hash.startsWith("#glossary") && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (linkedEntry) {
+      linkedEntry.scrollIntoView({ block: "start" });
+    } else if (progress.reached > 0 && !location.hash) {
       document.getElementById(`step-${progress.reached + 1}`)?.scrollIntoView({ block: "start" });
     }
 
