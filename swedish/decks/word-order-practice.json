@@ -1,0 +1,1496 @@
+{
+  "deck": {
+    "id": "lesson-word-order-practice",
+    "title": "Lesson: word order in practice",
+    "description": "Practice on Swedish word order: long first elements, fronted clauses, conjunctions that do not count, indirect questions, inte in subordinate clauses, and pronouns before inte.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "word-order"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Summary",
+      "body": "The verb is the second element, which is not always the second word.\nEfter en lång dag på jobbet vill jag bara sova. (The time phrase is one element.)\nNär jag kom hem ringde telefonen. (The clause is one element.)\n\nOch, men, eller, för and så (meaning so) do not count: men jag gick. Ändå, dessutom and sedan do count: ändå gick jag.\n\nIndirect questions and other subordinate clauses: subject, then inte, then verb. Jag undrar varför han inte kom. Vem som ringde.\n\nA pronoun comes before inte when the verb is one word: Jag känner honom inte. Igår kom han inte. With two verbs: Jag har inte sett honom."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "A long first element",
+        "body": "In each sentence, find the verb. Count the words that come before it.",
+        "examples": [
+          {
+            "sv": "Förra sommaren åkte vi till Gotland.",
+            "en": "Last summer we went to Gotland."
+          },
+          {
+            "sv": "Min bästa vän från skolan bor nu i Malmö.",
+            "en": "My best friend from school now lives in Malmö."
+          },
+          {
+            "sv": "Efter en lång dag på jobbet vill jag bara sova.",
+            "en": "After a long day at work I just want to sleep."
+          },
+          {
+            "sv": "Den gamla bilen som stod utanför huset har försvunnit.",
+            "en": "The old car that was parked outside the house has disappeared."
+          },
+          {
+            "sv": "Varje morgon klockan sex går hon ut med hunden.",
+            "en": "Every morning at six she takes the dog out."
+          },
+          {
+            "sv": "I en liten stuga vid sjön bodde en gammal man.",
+            "en": "In a small cottage by the lake lived an old man."
+          }
+        ],
+        "notice": {
+          "question": "The verb is not the second word in most of these sentences. What comes before it?",
+          "answer": "One element, however many words it has: a time phrase, a place phrase, or a long subject with a relative clause. The verb comes directly after that element. When the element is not the subject, the subject comes after the verb: åkte vi, vill jag, går hon, bodde en gammal man. A common mistake is to use English order after a long time phrase: Efter en lång dag på jobbet jag vill."
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h"
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "A clause as the first element",
+        "body": "Each sentence starts with a whole clause. Look at the first word after it.",
+        "examples": [
+          {
+            "sv": "När jag kom hem ringde telefonen.",
+            "en": "When I got home, the phone rang."
+          },
+          {
+            "sv": "Om du vill kan vi ses på fredag.",
+            "en": "If you want, we can meet on Friday."
+          },
+          {
+            "sv": "Eftersom det regnade stannade vi inne.",
+            "en": "Because it was raining, we stayed indoors."
+          },
+          {
+            "sv": "Innan hon gick till jobbet drack hon kaffe.",
+            "en": "Before she went to work, she drank coffee."
+          },
+          {
+            "sv": "Medan barnen sov städade vi köket.",
+            "en": "While the children slept, we tidied the kitchen."
+          },
+          {
+            "sv": "Att han ljög vet alla.",
+            "en": "Everyone knows that he lied."
+          }
+        ],
+        "notice": {
+          "question": "What is the first word after the subordinate clause?",
+          "answer": "The verb of the main clause. The whole subordinate clause is the first element, so the main verb comes straight after it, and then the subject: ringde telefonen, kan vi, stannade vi. A comma after the clause is optional in Swedish. The most common mistake is English order: När jag kom hem, jag ringde. Inside the subordinate clause the order is subject, then verb: när jag kom."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h"
+        ],
+        "write": {
+          "prompt": "Write four sentences about your day yesterday. Start each one with a different subordinate clause: när, innan, eftersom and medan.",
+          "checklist": [
+            "Does the main verb come directly after the subordinate clause?",
+            "Does the subject of the main clause come after its verb?",
+            "Inside the subordinate clause, does the subject come before the verb?"
+          ],
+          "model": "När jag vaknade regnade det. Innan jag åkte till jobbet drack jag två koppar kaffe. Eftersom tåget var sent kom jag för sent till mötet. Medan jag väntade på tåget läste jag nyheterna."
+        }
+      },
+      {
+        "id": "s3",
+        "title": "Words that do not count: och, men, eller, för, så",
+        "body": "Compare the word order after men, och, för and så with the word order after ändå and dessutom.",
+        "examples": [
+          {
+            "sv": "Jag var trött, men jag gick ändå på festen.",
+            "en": "I was tired, but I still went to the party."
+          },
+          {
+            "sv": "Hon ringde och vi pratade i en timme.",
+            "en": "She called and we talked for an hour."
+          },
+          {
+            "sv": "Vi stannade hemma, för det regnade.",
+            "en": "We stayed at home, because it was raining."
+          },
+          {
+            "sv": "Det regnade, så vi tog bussen.",
+            "en": "It was raining, so we took the bus."
+          },
+          {
+            "sv": "Jag var trött. Ändå gick jag på festen.",
+            "en": "I was tired. I still went to the party."
+          },
+          {
+            "sv": "Hon har ingen bil. Dessutom bor hon långt bort.",
+            "en": "She doesn't have a car. Besides, she lives a long way away."
+          }
+        ],
+        "notice": {
+          "question": "After men and så, the subject comes before the verb. After ändå and dessutom, the verb comes first. What is the difference between these words?",
+          "answer": "Och, men, eller, för and så join two main clauses. They are outside the clause, so the next clause starts with its own first element, usually the subject: men jag gick. Ändå, dessutom, sedan and därför are adverbs. They are the first element, so the verb comes next: ändå gick jag. A common mistake is to invert after men or och: men gick jag. Så has two uses. As a conjunction meaning so, it does not count: så vi tog bussen. As an adverb meaning then, it is the first element: Så kom polisen."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g",
+          "s3h"
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Direct and indirect questions",
+        "body": "Compare the direct questions with the indirect questions after jag vet inte, jag undrar and kan du säga.",
+        "examples": [
+          {
+            "sv": "Var bor du?",
+            "en": "Where do you live?"
+          },
+          {
+            "sv": "Jag vet inte var hon bor.",
+            "en": "I don't know where she lives."
+          },
+          {
+            "sv": "Varför kom han inte?",
+            "en": "Why didn't he come?"
+          },
+          {
+            "sv": "Jag undrar varför han inte kom.",
+            "en": "I wonder why he didn't come."
+          },
+          {
+            "sv": "Vem ringde?",
+            "en": "Who called?"
+          },
+          {
+            "sv": "Kan du säga vem som ringde?",
+            "en": "Can you tell me who called?"
+          }
+        ],
+        "notice": {
+          "question": "In the indirect questions, where is the verb, and where is inte?",
+          "answer": "An indirect question is a subordinate clause, so the subject comes first and the verb after it: var hon bor, varför han inte kom. Inte comes before the verb. In a direct question the verb is second: var bor du. When vem or vad is the subject, an indirect question adds som after it: vem som ringde, vad som hände. A direct question does not: Vem ringde? A common mistake is to keep the direct order in an indirect question: Jag vet inte var bor hon."
+        },
+        "practice": [
+          "s4a",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4f",
+          "s4g",
+          "s4h"
+        ],
+        "write": {
+          "prompt": "Write four sentences about things you don't know or wonder about. Use jag vet inte, jag undrar, and vem som or vad som.",
+          "checklist": [
+            "In each indirect question, does the subject come before the verb?",
+            "Is inte or aldrig before the verb in the indirect question?",
+            "Is som added after vem or vad when it is the subject?"
+          ],
+          "model": "Jag vet inte varför tåget alltid är försenat på måndagar. Jag undrar vem som bodde i vårt hus för hundra år sedan. Min dotter frågade mig vad som händer när permafrosten smälter. Jag vet inte heller var mina nycklar är."
+        }
+      },
+      {
+        "id": "s5",
+        "title": "inte, aldrig and alltid in subordinate clauses",
+        "body": "Look at the position of inte, aldrig and alltid in the clauses that start with att, eftersom, om and som.",
+        "examples": [
+          {
+            "sv": "Han sa att han inte kunde komma.",
+            "en": "He said that he couldn't come."
+          },
+          {
+            "sv": "Jag gick hem eftersom jag inte mådde bra.",
+            "en": "I went home because I didn't feel well."
+          },
+          {
+            "sv": "Hon är den enda som aldrig klagar.",
+            "en": "She is the only one who never complains."
+          },
+          {
+            "sv": "Om du inte har tid kan vi ses i morgon.",
+            "en": "If you don't have time, we can meet tomorrow."
+          },
+          {
+            "sv": "Jag vet att han alltid kommer för sent.",
+            "en": "I know that he is always late."
+          }
+        ],
+        "notice": {
+          "question": "Where do inte, aldrig and alltid come in these clauses? Compare a main clause such as Han kunde inte komma.",
+          "answer": "Before the verb. In a subordinate clause these adverbs come between the subject and the verb: att han inte kunde, som aldrig klagar. In a main clause they come after the verb: Han kunde inte komma. In speech you will also hear main clause order after att when someone reports what another person said: Han sa att han kunde inte komma. This is common in spoken Swedish. In written Swedish the standard order is inte before the verb, so use that when you write."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5f",
+          "s5g",
+          "s5h"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about things people in your life always or never do. Use att, som and eftersom.",
+          "checklist": [
+            "In each subordinate clause, do inte, aldrig and alltid come before the verb?",
+            "In each main clause, do they come after the verb?"
+          ],
+          "model": "Min dotter säger att hon aldrig får äta godis. Jag har en kollega som alltid kommer i tid. Vi åker sällan till London eftersom tågen inte går i tid. Jag tror att min bror aldrig har läst en bok på svenska."
+        }
+      },
+      {
+        "id": "s6",
+        "title": "Pronouns before inte",
+        "body": "Compare the position of inte when the subject or the object is a pronoun, and when it is a name or a noun.",
+        "examples": [
+          {
+            "sv": "Jag känner honom inte.",
+            "en": "I don't know him."
+          },
+          {
+            "sv": "Jag känner inte hans bror.",
+            "en": "I don't know his brother."
+          },
+          {
+            "sv": "Hon såg mig inte.",
+            "en": "She didn't see me."
+          },
+          {
+            "sv": "Igår kom han inte.",
+            "en": "Yesterday he didn't come."
+          },
+          {
+            "sv": "Igår kom inte Anna.",
+            "en": "Yesterday Anna didn't come."
+          },
+          {
+            "sv": "Jag har inte sett honom.",
+            "en": "I haven't seen him."
+          }
+        ],
+        "notice": {
+          "question": "When does a pronoun come before inte, and when after?",
+          "answer": "A short pronoun without stress comes before inte when the verb is one word: känner honom inte, såg mig inte. A subject pronoun after inversion does the same: Igår kom han inte. A noun or a name usually comes after inte: känner inte hans bror, kom inte Anna. With a name as the subject, Igår kom Anna inte is also correct. When the verb has two parts, such as har sett, the object comes after the second verb, so inte comes before it: har inte sett honom. With det, both orders are common in speech: Jag förstår det inte, Jag förstår inte det. If you stress the pronoun to contrast it, it comes after inte: Jag känner inte honom, men jag känner henne."
+        },
+        "practice": [
+          "s6a",
+          "s6b",
+          "s6c",
+          "s6d",
+          "s6e",
+          "s6f",
+          "s6g",
+          "s6h"
+        ]
+      },
+      {
+        "id": "s7",
+        "title": "Everything together",
+        "body": "These sentences combine the patterns from this lesson.",
+        "examples": [
+          {
+            "sv": "När polisen kom fram var mannen redan borta, och ingen visste vart han hade tagit vägen.",
+            "en": "When the police arrived, the man was already gone, and nobody knew where he had gone."
+          },
+          {
+            "sv": "Eftersom tåget inte gick i morse tog jag bilen, men jag kom ändå för sent.",
+            "en": "Because the train wasn't running this morning, I took the car, but I was still late."
+          },
+          {
+            "sv": "Jag frågade henne varför hon aldrig svarar på mina mejl, men hon förstod mig inte.",
+            "en": "I asked her why she never answers my emails, but she didn't understand me."
+          },
+          {
+            "sv": "Förra året flyttade familjen som bodde bredvid till Norge, så nu står huset tomt.",
+            "en": "Last year the family who lived next door moved to Norway, so now the house is empty."
+          },
+          {
+            "sv": "Om du inte har läst boken kan du låna min.",
+            "en": "If you haven't read the book, you can borrow mine."
+          }
+        ],
+        "notice": {
+          "question": "Find one example of each: a fronted clause, a conjunction that does not count, an indirect question, and a pronoun before inte.",
+          "answer": "Fronted clause: När polisen kom fram var mannen, Eftersom tåget inte gick tog jag, Om du inte har läst boken kan du. Conjunctions that do not count: och ingen visste, men jag kom, så nu står huset. After så, nu is the first element, so står comes next. Indirect questions: vart han hade tagit vägen, varför hon aldrig svarar. Pronoun before inte: förstod mig inte."
+        },
+        "practice": [
+          "s7a",
+          "s7b",
+          "s7c",
+          "s7d",
+          "s7e",
+          "s7f",
+          "s7g",
+          "s7h"
+        ],
+        "write": {
+          "prompt": "Write a short message of four or five sentences to a friend about something that went wrong this week. Use a fronted clause, men or så, an indirect question, and inte with a pronoun.",
+          "checklist": [
+            "After a fronted phrase or clause, does the verb come next?",
+            "After men, och or så, does the clause start with its subject or its own first element?",
+            "In the indirect question, does the subject come before the verb?",
+            "Does a pronoun object come before inte when the verb is one word?"
+          ],
+          "model": "När jag kom till stationen i måndags var tåget inställt, så jag tog bilen i stället. Eftersom det var mycket trafik kom jag en timme för sent. Min chef frågade varför jag inte hade ringt, men jag hade glömt telefonen hemma. Jag hittade den inte förrän på kvällen."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "type": "translate",
+      "question": "Last winter we went to Kiruna.",
+      "answer": {
+        "correct": [
+          "Förra vintern åkte vi till Kiruna."
+        ]
+      },
+      "alt_answers": [
+        "Vi åkte till Kiruna förra vintern."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Förra vintern is the first element, so the verb comes next and the subject after it.",
+      "id": "s1a",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "After a long meeting I just want to go home.",
+      "answer": {
+        "correct": [
+          "Efter ett långt möte vill jag bara åka hem."
+        ]
+      },
+      "alt_answers": [
+        "Efter ett långt möte vill jag bara gå hem."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Efter ett långt möte is one element. Vill comes straight after it.",
+      "id": "s1b",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My oldest friend from university now works in Stockholm.",
+      "answer": {
+        "correct": [
+          "Min äldsta vän från universitetet jobbar nu i Stockholm."
+        ]
+      },
+      "alt_answers": [
+        "Min äldsta kompis från universitetet jobbar nu i Stockholm.",
+        "Min äldsta vän från universitetet bor och jobbar nu i Stockholm.",
+        "Min äldsta vän från universitetet arbetar nu i Stockholm.",
+        "Min äldsta kompis från universitetet arbetar nu i Stockholm.",
+        "Min äldsta vän från universitetet bor och arbetar nu i Stockholm."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "äldsta = oldest",
+      "explanation": "The whole subject comes first. Nu comes after the verb, in the same position as inte.",
+      "id": "s1c",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "build",
+      "question": "Every evening after dinner my daughter does her homework.",
+      "answer": {
+        "correct": [
+          "Varje kväll",
+          "efter middagen",
+          "gör",
+          "min dotter",
+          "sina läxor"
+        ],
+        "other_options": [
+          "hennes"
+        ]
+      },
+      "alt_answers": [
+        "Min dotter gör sina läxor varje kväll efter middagen"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Varje kväll efter middagen is one element, so gör comes next. Sina refers back to the subject, min dotter.",
+      "id": "s1d",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "On the island there are no cars.",
+      "answer": {
+        "correct": [
+          "På ön finns det inga bilar."
+        ]
+      },
+      "alt_answers": [
+        "På ön finns inga bilar.",
+        "Det finns inga bilar på ön."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "På ön is the first element, so finns comes next.",
+      "id": "s1e",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Efter en lång dag på jobbet jag vill bara sova.",
+      "answer": {
+        "correct": [
+          "Efter en lång dag på jobbet vill jag bara sova."
+        ]
+      },
+      "explanation": "The time phrase is the first element. The verb must come next, and jag after it.",
+      "id": "s1f",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The man who lives next door has bought a new car.",
+      "answer": {
+        "correct": [
+          "Mannen som bor bredvid har köpt en ny bil."
+        ]
+      },
+      "alt_answers": [
+        "Mannen som bor i huset bredvid har köpt en ny bil."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Mannen som bor bredvid is one element, the subject. The verb har comes after the whole of it.",
+      "id": "s1g",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "In a small village in the north of Sweden there is a school with only twelve pupils.",
+      "answer": {
+        "correct": [
+          "I en liten by i norra Sverige finns det en skola med bara tolv elever."
+        ]
+      },
+      "alt_answers": [
+        "I en liten by i norra Sverige finns en skola med bara tolv elever."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "norra Sverige = the north of Sweden",
+      "explanation": "The place phrase has eight words, but it is one element. Finns is the second element.",
+      "id": "s1h",
+      "tags": [
+        "word-order",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When I got home, the phone rang.",
+      "answer": {
+        "correct": [
+          "När jag kom hem ringde telefonen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The när clause is the first element, so ringde comes next.",
+      "id": "s2a",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If you want, we can eat at seven.",
+      "answer": {
+        "correct": [
+          "Om du vill kan vi äta klockan sju."
+        ]
+      },
+      "alt_answers": [
+        "Om du vill kan vi äta vid sju."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s2b",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Because it was cold, we stayed indoors.",
+      "answer": {
+        "correct": [
+          "Eftersom det var kallt stannade vi inne."
+        ]
+      },
+      "alt_answers": [
+        "Eftersom det var kallt stannade vi inomhus."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s2c",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "När vi kom fram, vi åt middag.",
+      "answer": {
+        "correct": [
+          "När vi kom fram åt vi middag."
+        ]
+      },
+      "explanation": "The main verb åt comes directly after the när clause. The comma does not change this.",
+      "id": "s2d",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Before he left, he locked the door.",
+      "answer": {
+        "correct": [
+          "Innan han gick låste han dörren."
+        ]
+      },
+      "alt_answers": [
+        "Innan han åkte låste han dörren."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inside the innan clause: han gick. In the main clause: låste han.",
+      "id": "s2e",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "While she was talking on the phone, the children ate all the biscuits.",
+      "answer": {
+        "correct": [
+          "Medan hon pratade i telefon åt barnen upp alla kakorna."
+        ]
+      },
+      "alt_answers": [
+        "Medan hon pratade i telefon åt barnen alla kakorna.",
+        "Medan hon pratade i telefonen åt barnen upp alla kakorna.",
+        "Medan hon pratade i telefon åt barnen upp alla kexen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "äta upp = eat up",
+      "id": "s2f",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Everyone knows that he lied. (Start with Att.)",
+      "answer": {
+        "correct": [
+          "Att han ljög vet alla."
+        ]
+      },
+      "alt_answers": [
+        "Alla vet att han ljög."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "An att clause can also be the first element. The verb vet comes next, then the subject alla.",
+      "id": "s2g",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If the train is late again tomorrow, I will take the car.",
+      "answer": {
+        "correct": [
+          "Om tåget är försenat igen i morgon tar jag bilen."
+        ]
+      },
+      "alt_answers": [
+        "Om tåget är sent igen i morgon tar jag bilen.",
+        "Om tåget är försenat igen i morgon ska jag ta bilen.",
+        "Om tåget är försenat igen i morgon kommer jag att ta bilen.",
+        "Om tåget är försenat igen imorgon tar jag bilen.",
+        "Om tåget är sent igen imorgon tar jag bilen.",
+        "Om tåget är försenat igen imorgon ska jag ta bilen.",
+        "Om tåget är försenat igen imorgon kommer jag att ta bilen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Everything up to i morgon belongs to the om clause. The main verb tar comes next.",
+      "id": "s2h",
+      "tags": [
+        "word-order",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I was tired, but I went to work.",
+      "answer": {
+        "correct": [
+          "Jag var trött, men jag gick till jobbet."
+        ]
+      },
+      "alt_answers": [
+        "Jag var trött, men jag åkte till jobbet."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Men does not count, so the clause starts with its subject: men jag gick.",
+      "id": "s3a",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I was tired. Still, I went to work.",
+      "answer": {
+        "correct": [
+          "Jag var trött. Ändå gick jag till jobbet."
+        ]
+      },
+      "alt_answers": [
+        "Jag var trött. Ändå åkte jag till jobbet."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ändå is an adverb and the first element, so gick comes next.",
+      "id": "s3b",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Det regnade, så ___ bussen.",
+      "answer": {
+        "correct": [
+          "vi tog"
+        ],
+        "other_options": [
+          "tog vi"
+        ]
+      },
+      "explanation": "Så meaning so is a conjunction. The clause after it starts with its subject.",
+      "translation": "It was raining, so we took the bus.",
+      "option_notes": {
+        "tog vi": "Så here means so and joins two clauses. It does not count as the first element."
+      },
+      "id": "s3c",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Hon har ingen bil, och dessutom hon bor långt bort.",
+      "answer": {
+        "correct": [
+          "Hon har ingen bil, och dessutom bor hon långt bort."
+        ]
+      },
+      "explanation": "Och does not count, but dessutom does. Dessutom is the first element, so bor comes next.",
+      "id": "s3d",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "We ate dinner and then we watched a film.",
+      "answer": {
+        "correct": [
+          "Vi åt middag och sedan tittade vi på en film."
+        ]
+      },
+      "alt_answers": [
+        "Vi åt middag och sen tittade vi på en film.",
+        "Vi åt middag och sedan såg vi en film.",
+        "Vi åt middag och sen såg vi en film."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Och does not count. Sedan is the first element, so tittade comes next.",
+      "id": "s3e",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He didn't come, because he was ill. (Use för.)",
+      "answer": {
+        "correct": [
+          "Han kom inte, för han var sjuk."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "För meaning because joins two main clauses. The clause after it has normal order: han var.",
+      "id": "s3f",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Then the police arrived. (Start with Så.)",
+      "answer": {
+        "correct": [
+          "Så kom polisen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Here så means then. It is an adverb and the first element, so kom comes next.",
+      "id": "s3g",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The hotel was expensive and the room was small, but we still had a lovely week.",
+      "answer": {
+        "correct": [
+          "Hotellet var dyrt och rummet var litet, men vi hade ändå en underbar vecka."
+        ]
+      },
+      "alt_answers": [
+        "Hotellet var dyrt och rummet var litet, men vi hade en underbar vecka ändå.",
+        "Hotellet var dyrt och rummet var litet, men ändå hade vi en underbar vecka.",
+        "Hotellet var dyrt och rummet var litet, men vi hade ändå en härlig vecka."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After men the subject comes first: men vi hade. If you put ändå first, it is the first element: men ändå hade vi.",
+      "id": "s3h",
+      "tags": [
+        "word-order",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Where does she work?",
+      "answer": {
+        "correct": [
+          "Var jobbar hon?"
+        ]
+      },
+      "alt_answers": [
+        "Var arbetar hon?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "A direct question: the verb is second.",
+      "id": "s4a",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I don't know where she works.",
+      "answer": {
+        "correct": [
+          "Jag vet inte var hon jobbar."
+        ]
+      },
+      "alt_answers": [
+        "Jag vet inte var hon arbetar."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "An indirect question: the subject comes before the verb.",
+      "id": "s4b",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Jag undrar varför kom han inte.",
+      "answer": {
+        "correct": [
+          "Jag undrar varför han inte kom."
+        ]
+      },
+      "explanation": "After jag undrar, the question is a subordinate clause. The subject comes first, and inte comes before the verb.",
+      "id": "s4c",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "What happened?",
+      "answer": {
+        "correct": [
+          "Vad hände?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Vad is the subject, so the verb follows directly.",
+      "id": "s4d",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Nobody knows what happened.",
+      "answer": {
+        "correct": [
+          "Ingen vet vad som hände."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In an indirect question, som is added when vad is the subject.",
+      "id": "s4e",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "build",
+      "question": "Can you tell me when the train leaves?",
+      "answer": {
+        "correct": [
+          "Kan",
+          "du",
+          "säga",
+          "när",
+          "tåget",
+          "går"
+        ],
+        "other_options": [
+          "går tåget"
+        ]
+      },
+      "alt_answers": [
+        "Kan du säga mig när tåget går",
+        "Kan du säga när tåget avgår"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Kan du säga is a direct question, so kan comes first. När tåget går is indirect, so tåget comes before går.",
+      "id": "s4f",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Do you know who took my keys?",
+      "answer": {
+        "correct": [
+          "Vet du vem som tog mina nycklar?"
+        ]
+      },
+      "alt_answers": [
+        "Vet ni vem som tog mina nycklar?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Vem is the subject of the indirect question, so som follows it.",
+      "id": "s4g",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I asked him why he never calls his mother.",
+      "answer": {
+        "correct": [
+          "Jag frågade honom varför han aldrig ringer sin mamma."
+        ]
+      },
+      "alt_answers": [
+        "Jag frågade honom varför han aldrig ringer till sin mamma.",
+        "Jag frågade honom varför han aldrig ringer sin mor."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the indirect question, aldrig comes before the verb. Sin refers to han, the subject of that clause.",
+      "id": "s4h",
+      "tags": [
+        "word-order",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He said that he couldn't come.",
+      "answer": {
+        "correct": [
+          "Han sa att han inte kunde komma."
+        ]
+      },
+      "alt_answers": [
+        "Han sade att han inte kunde komma."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the att clause, inte comes before kunde.",
+      "id": "s5a",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I went home because I didn't feel well.",
+      "answer": {
+        "correct": [
+          "Jag gick hem eftersom jag inte mådde bra."
+        ]
+      },
+      "alt_answers": [
+        "Jag åkte hem eftersom jag inte mådde bra."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5b",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Hon är den enda som klagar aldrig.",
+      "answer": {
+        "correct": [
+          "Hon är den enda som aldrig klagar."
+        ]
+      },
+      "explanation": "In a som clause, aldrig comes before the verb.",
+      "id": "s5c",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If you don't have time, we can meet tomorrow.",
+      "answer": {
+        "correct": [
+          "Om du inte har tid kan vi ses i morgon."
+        ]
+      },
+      "alt_answers": [
+        "Om du inte har tid kan vi träffas i morgon.",
+        "Om du inte har tid kan vi ses imorgon.",
+        "Om du inte har tid kan vi träffas imorgon."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inside the om clause, inte comes before har. After the clause, the main verb kan comes next.",
+      "id": "s5d",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Jag vet att han ___ för sent.",
+      "answer": {
+        "correct": [
+          "alltid kommer"
+        ],
+        "other_options": [
+          "kommer alltid"
+        ]
+      },
+      "explanation": "In a subordinate clause, adverbs such as alltid come before the verb.",
+      "translation": "I know that he is always late.",
+      "option_notes": {
+        "kommer alltid": "In an att clause, alltid comes before the verb in written Swedish. You may hear this order in speech."
+      },
+      "id": "s5e",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "It's a pity that you can't stay longer.",
+      "answer": {
+        "correct": [
+          "Det är synd att du inte kan stanna längre."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "synd = a pity",
+      "id": "s5f",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The man who never says hello lives on the third floor.",
+      "answer": {
+        "correct": [
+          "Mannen som aldrig säger hej bor på tredje våningen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Aldrig comes before säger in the som clause. The whole subject comes before bor.",
+      "id": "s5g",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She was angry because her colleague had not read the report, although he had promised.",
+      "answer": {
+        "correct": [
+          "Hon var arg eftersom hennes kollega inte hade läst rapporten, fast han hade lovat."
+        ]
+      },
+      "alt_answers": [
+        "Hon var arg eftersom hennes kollega inte hade läst rapporten, trots att han hade lovat.",
+        "Hon var arg eftersom hennes kollega inte hade läst rapporten, fast han hade lovat det.",
+        "Hon var arg eftersom hennes kollega inte hade läst rapporten, trots att han hade lovat det."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "fast or trots att = although",
+      "explanation": "Inte comes before hade, the first verb in the eftersom clause.",
+      "id": "s5h",
+      "tags": [
+        "word-order",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I don't know him.",
+      "answer": {
+        "correct": [
+          "Jag känner honom inte."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Honom is an unstressed pronoun and the verb is one word, so honom comes before inte.",
+      "id": "s6a",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I don't understand it.",
+      "answer": {
+        "correct": [
+          "Jag förstår det inte."
+        ]
+      },
+      "alt_answers": [
+        "Jag förstår inte det."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Both orders are used with det.",
+      "id": "s6b",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She didn't see me.",
+      "answer": {
+        "correct": [
+          "Hon såg mig inte."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6c",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I haven't seen her.",
+      "answer": {
+        "correct": [
+          "Jag har inte sett henne."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The verb has two parts, so the object comes after sett and inte comes before it.",
+      "id": "s6d",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Yesterday he didn't come.",
+      "answer": {
+        "correct": [
+          "Igår kom han inte."
+        ]
+      },
+      "alt_answers": [
+        "I går kom han inte."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After inversion, the subject pronoun han comes before inte.",
+      "id": "s6e",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Igår kom inte Anna.",
+      "answer": {
+        "correct": [
+          "Igår kom inte Anna."
+        ]
+      },
+      "alt_answers": [
+        "Igår kom Anna inte.",
+        "I går kom inte Anna.",
+        "I går kom Anna inte."
+      ],
+      "explanation": "Nothing is wrong. With a name as the subject, inte can come before or after it.",
+      "id": "s6f",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "build",
+      "question": "Today we don't need it.",
+      "answer": {
+        "correct": [
+          "Idag",
+          "behöver",
+          "vi",
+          "det",
+          "inte"
+        ],
+        "other_options": [
+          "vi inte"
+        ]
+      },
+      "alt_answers": [
+        "Vi behöver det inte idag",
+        "Idag behöver vi inte det"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After idag, behöver comes next, then the subject vi. The object det comes before inte.",
+      "id": "s6g",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When I called my sister yesterday, she didn't recognise my voice, and she didn't believe me.",
+      "answer": {
+        "correct": [
+          "När jag ringde min syster igår kände hon inte igen min röst, och hon trodde mig inte."
+        ]
+      },
+      "alt_answers": [
+        "När jag ringde till min syster igår kände hon inte igen min röst, och hon trodde mig inte.",
+        "När jag ringde min syster igår kände hon inte igen min röst och hon trodde inte på mig.",
+        "När jag ringde min syster i går kände hon inte igen min röst, och hon trodde mig inte.",
+        "När jag ringde till min syster i går kände hon inte igen min röst, och hon trodde mig inte.",
+        "När jag ringde min syster i går kände hon inte igen min röst och hon trodde inte på mig."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "känna igen = recognise",
+      "explanation": "After the när clause: kände hon. Min röst is a noun, so it comes after inte igen. Mig is a pronoun, so trodde mig inte.",
+      "id": "s6h",
+      "tags": [
+        "word-order",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the police arrived, the man was already gone.",
+      "answer": {
+        "correct": [
+          "När polisen kom fram var mannen redan borta."
+        ]
+      },
+      "alt_answers": [
+        "När polisen kom var mannen redan borta."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s7a",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Nobody knew where he had gone.",
+      "answer": {
+        "correct": [
+          "Ingen visste vart han hade tagit vägen."
+        ]
+      },
+      "alt_answers": [
+        "Ingen visste vart han hade gått.",
+        "Ingen visste vart han hade försvunnit.",
+        "Ingen visste var han hade tagit vägen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "ta vägen = go (somewhere)",
+      "explanation": "Vart asks about direction. In the indirect question, han comes before hade.",
+      "id": "s7b",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Because the train wasn't running, I took the car, but I was still late.",
+      "answer": {
+        "correct": [
+          "Eftersom tåget inte gick tog jag bilen, men jag kom ändå för sent."
+        ]
+      },
+      "alt_answers": [
+        "Eftersom tåget inte gick tog jag bilen, men jag kom för sent ändå.",
+        "Eftersom tåget inte gick tog jag bilen, men ändå kom jag för sent."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s7c",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I asked her why she never answers my emails.",
+      "answer": {
+        "correct": [
+          "Jag frågade henne varför hon aldrig svarar på mina mejl."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s7d",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Last year the family who lived next door moved to Norway, so now the house is empty.",
+      "answer": {
+        "correct": [
+          "Förra året flyttade familjen som bodde bredvid till Norge, så nu står huset tomt."
+        ]
+      },
+      "alt_answers": [
+        "Förra året flyttade familjen som bodde bredvid till Norge, så nu är huset tomt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After förra året: flyttade familjen. After så: nu is the first element, so står comes next.",
+      "id": "s7e",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If you haven't read the book, you can borrow mine.",
+      "answer": {
+        "correct": [
+          "Om du inte har läst boken kan du låna min."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s7f",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My colleague says that she has never met him, but I don't believe her.",
+      "answer": {
+        "correct": [
+          "Min kollega säger att hon aldrig har träffat honom, men jag tror henne inte."
+        ]
+      },
+      "alt_answers": [
+        "Min kollega säger att hon aldrig har träffat honom, men jag tror inte på henne."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Aldrig before har in the att clause. Henne is a pronoun, so tror henne inte.",
+      "id": "s7g",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Yesterday after the meeting my boss told me that the project would not be ready before the summer.",
+      "answer": {
+        "correct": [
+          "Igår efter mötet sa min chef att projektet inte skulle bli klart före sommaren."
+        ]
+      },
+      "alt_answers": [
+        "Igår efter mötet sa min chef till mig att projektet inte skulle bli klart före sommaren.",
+        "Igår efter mötet berättade min chef för mig att projektet inte skulle bli klart före sommaren.",
+        "Igår efter mötet sa min chef att projektet inte skulle vara klart före sommaren.",
+        "Igår efter mötet sa min chef att projektet inte skulle bli färdigt före sommaren.",
+        "I går efter mötet sa min chef att projektet inte skulle bli klart före sommaren.",
+        "I går efter mötet sade min chef att projektet inte skulle bli klart före sommaren.",
+        "Igår efter mötet sade min chef att projektet inte skulle bli klart före sommaren.",
+        "I går efter mötet sa min chef till mig att projektet inte skulle bli klart före sommaren.",
+        "I går efter mötet sade min chef till mig att projektet inte skulle bli klart före sommaren.",
+        "Igår efter mötet sade min chef till mig att projektet inte skulle bli klart före sommaren.",
+        "I går efter mötet berättade min chef för mig att projektet inte skulle bli klart före sommaren.",
+        "I går efter mötet sa min chef att projektet inte skulle vara klart före sommaren.",
+        "I går efter mötet sade min chef att projektet inte skulle vara klart före sommaren.",
+        "Igår efter mötet sade min chef att projektet inte skulle vara klart före sommaren.",
+        "I går efter mötet sa min chef att projektet inte skulle bli färdigt före sommaren.",
+        "I går efter mötet sade min chef att projektet inte skulle bli färdigt före sommaren.",
+        "Igår efter mötet sade min chef att projektet inte skulle bli färdigt före sommaren."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Igår efter mötet is one time element, so sa comes next. In the att clause, inte comes before skulle.",
+      "id": "s7h",
+      "tags": [
+        "word-order",
+        "s7"
+      ]
+    }
+  ]
+}
