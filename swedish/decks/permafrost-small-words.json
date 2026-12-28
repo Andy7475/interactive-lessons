@@ -1,0 +1,1187 @@
+{
+  "deck": {
+    "id": "lesson-permafrost-small-words",
+    "title": "Lesson: Permafrost, small words",
+    "description": "Short words from the film Permafrost: inte ens, inte heller, aning, upp and uppe, bakåt, the -t adverb, adjectives such as fri, färdig and tokig, and nouns such as fara, fart and kaos.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "vocabulary",
+      "permafrost"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Summary",
+      "body": "Inte ens: not even. Inte heller: not either. Jag har ingen aning: I have no idea.\nUpp with movement, uppe with being in a place: Hon gick upp. Hon är uppe.\nThe -t form describes a verb or an adjective: extremt kallt, de kom samtidigt. No -t before an en-word: en otrolig resa.\nAdjectives agree: han är fri, ett fritt land, vi är tysta.\nI fara (in danger), i hög fart (at high speed), det blev kaos, en släng av förkylning."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "inte ens, inte heller, ingen aning",
+        "body": "Look at the words that come after inte, and at what they add.",
+        "examples": [
+          {
+            "sv": "Han sa inte ens hej.",
+            "en": "He didn't even say hello."
+          },
+          {
+            "sv": "Jag vet inte ens vad hon heter.",
+            "en": "I don't even know her name."
+          },
+          {
+            "sv": "Jag har inte sett filmen. Inte jag heller.",
+            "en": "I haven't seen the film. Me neither."
+          },
+          {
+            "sv": "Hon kom inte heller.",
+            "en": "She didn't come either."
+          },
+          {
+            "sv": "Jag har ingen aning.",
+            "en": "I have no idea."
+          },
+          {
+            "sv": "Har du någon aning om var han är?",
+            "en": "Do you have any idea where he is?"
+          }
+        ],
+        "notice": {
+          "question": "Ens, heller and aning appear after a negative or in a question. What does each one add?",
+          "answer": "Inte ens means not even. Inte heller means not either. Heller is the negative partner of också: Jag också means me too, and Inte jag heller means me neither. En aning is an idea or a notion. It is used mostly in Jag har ingen aning and in questions with någon. Ens and heller come in the same position as inte."
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about things you have never done, and things other people have not done either.",
+          "checklist": [
+            "Do inte ens and inte heller come in the same position as inte?",
+            "Is heller used after a negative, and också after a positive?"
+          ],
+          "model": "Jag har aldrig varit i Norrland. Min bror har inte varit där heller. Jag har inte ens sett norrsken. Mina kollegor har ingen aning om hur kallt det är där."
+        }
+      },
+      {
+        "id": "s2",
+        "title": "upp, uppe, bakåt",
+        "body": "Compare the sentences with upp and the sentences with uppe. Look at the verbs.",
+        "examples": [
+          {
+            "sv": "Hon gick upp på vinden.",
+            "en": "She went up to the attic."
+          },
+          {
+            "sv": "Hon är uppe på vinden.",
+            "en": "She is up in the attic."
+          },
+          {
+            "sv": "Är du fortfarande uppe?",
+            "en": "Are you still up?"
+          },
+          {
+            "sv": "Vi klättrade upp på berget.",
+            "en": "We climbed up the mountain."
+          },
+          {
+            "sv": "Vi stod uppe på berget i en timme.",
+            "en": "We stood up on the mountain for an hour."
+          },
+          {
+            "sv": "Han tog ett steg bakåt.",
+            "en": "He took a step back."
+          }
+        ],
+        "notice": {
+          "question": "What kind of verb comes with upp, and what kind with uppe?",
+          "answer": "Upp comes with verbs of movement: gick upp, klättrade upp. Uppe comes with verbs of being in a place: är uppe, stod uppe. Uppe also means awake and out of bed. Swedish has the same pairs for in and inne, ut and ute, ner and nere, hem and hemma. The forms with -e go back to Old Norse adverbs of place. Bakåt means backwards: bak, back, + åt, towards. Framåt is made the same way."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h"
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "extremt, samtidigt, otroligt, främst",
+        "body": "Look at the -t on these words, and at what each word describes.",
+        "examples": [
+          {
+            "sv": "Det var extremt kallt i natt.",
+            "en": "It was extremely cold last night."
+          },
+          {
+            "sv": "De kom fram samtidigt.",
+            "en": "They arrived at the same time."
+          },
+          {
+            "sv": "Det var otroligt bra.",
+            "en": "It was incredibly good."
+          },
+          {
+            "sv": "Det var en otrolig resa.",
+            "en": "It was an incredible trip."
+          },
+          {
+            "sv": "Jag kan inte göra två saker samtidigt.",
+            "en": "I can't do two things at once."
+          },
+          {
+            "sv": "Först och främst vill jag tacka er.",
+            "en": "First and foremost, I want to thank you."
+          }
+        ],
+        "notice": {
+          "question": "Otroligt has -t in one sentence, and otrolig has no -t in another. What does each one describe?",
+          "answer": "Otroligt describes bra, an adjective, so it takes -t. Otrolig describes resa, an en-word, so it has no -t. The -t form of an adjective is used to describe a verb or another adjective: extremt kallt, kom fram samtidigt. Your subtitle tool listed samtidig, but samtidigt is the form you will meet most often. Främst means first in position or in importance. Först och främst means first and foremost."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g",
+          "s3h"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about a trip. Use extremt, otroligt and samtidigt.",
+          "checklist": [
+            "Does the word take -t when it describes a verb or an adjective?",
+            "Is there no -t before an en-word?"
+          ],
+          "model": "I februari åkte vi till Kiruna. Det var extremt kallt, men otroligt vackert. Vi såg norrsken och åt middag samtidigt. Det var en otrolig resa."
+        }
+      },
+      {
+        "id": "s4",
+        "title": "fri, färdig, tyst, tokig, känslig, beklaglig",
+        "body": "Look at the ending of each adjective, and at what it describes.",
+        "examples": [
+          {
+            "sv": "Efter tio år i fängelse är han fri igen.",
+            "en": "After ten years in prison he is free again."
+          },
+          {
+            "sv": "Sverige är ett fritt land.",
+            "en": "Sweden is a free country."
+          },
+          {
+            "sv": "Är du färdig? Vi måste vara tysta nu.",
+            "en": "Are you finished? We have to be quiet now."
+          },
+          {
+            "sv": "Är du tokig? Det här är känslig information!",
+            "en": "Are you mad? This is sensitive information!"
+          },
+          {
+            "sv": "Det är beklagligt att ingen ringde.",
+            "en": "It is regrettable that no one called."
+          },
+          {
+            "sv": "Han blev hållen fången i tre dagar.",
+            "en": "He was held captive for three days."
+          }
+        ],
+        "notice": {
+          "question": "Fri appears as fri and fritt, and tyst as tysta. When does each one take an ending?",
+          "answer": "Each adjective agrees with what it describes: fri for one person, ett fritt land, vi måste vara tysta. Fri ends in a stressed vowel, so the t is doubled: fritt, the same as nytt. Beklagligt takes -t because it describes det. Hållen is the participle of hålla, held, and it agrees like an adjective: hållen, hållet, hållna. Han hölls fången means the same and is more common. Tokig means crazy, in a mild way. Känslig comes from känsla, feeling. Beklaglig is formal and means regrettable."
+        },
+        "practice": [
+          "s4a",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4f",
+          "s4g",
+          "s4h"
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "fara, fart, kaos, släng, blipp, frälsning",
+        "body": "Look at which of these nouns have en in front, and which do not.",
+        "examples": [
+          {
+            "sv": "Barnen är i fara.",
+            "en": "The children are in danger."
+          },
+          {
+            "sv": "Bilen körde i hög fart genom byn.",
+            "en": "The car drove through the village at high speed."
+          },
+          {
+            "sv": "Det blev totalt kaos när strömmen gick.",
+            "en": "There was total chaos when the power went out."
+          },
+          {
+            "sv": "Jag har en släng av förkylning.",
+            "en": "I have a touch of a cold."
+          },
+          {
+            "sv": "En blipp syntes på skärmen och försvann.",
+            "en": "A blip appeared on the screen and disappeared."
+          },
+          {
+            "sv": "Han sökte frälsning i kyrkan.",
+            "en": "He looked for salvation in the church."
+          }
+        ],
+        "notice": {
+          "question": "Which of these nouns appear without en or ett, and in which phrases?",
+          "answer": "Fara, fart, kaos and frälsning have no article in these fixed phrases: i fara, i hög fart, det blev kaos, söka frälsning. En fara is a danger and en fart is speed. The two words differ by one letter. En släng av means a mild case of, and it is used for illness. It is the same word as the verb slänga. En blipp is a short signal on a screen. The verb blippa means to tap a card on a reader. Frälsning means salvation, from frälsa, to save in a religious sense."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5f",
+          "s5g",
+          "s5h"
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "All the words together",
+        "body": "Each sentence uses words from at least two steps.",
+        "examples": [
+          {
+            "sv": "Han sa inte ens förlåt, och hans bror sa inte heller något.",
+            "en": "He didn't even say sorry, and his brother didn't say anything either."
+          },
+          {
+            "sv": "När polisen kom upp på vinden var det extremt tyst.",
+            "en": "When the police came up to the attic, it was extremely quiet."
+          },
+          {
+            "sv": "Båda bilarna körde i hög fart och kom fram samtidigt.",
+            "en": "Both cars were going at high speed and arrived at the same time."
+          },
+          {
+            "sv": "Det är beklagligt att ingen förstod att barnen var i fara.",
+            "en": "It is regrettable that no one understood that the children were in danger."
+          },
+          {
+            "sv": "Först och främst måste vi vara tysta, annars blir det kaos.",
+            "en": "First and foremost we have to be quiet, otherwise there will be chaos."
+          }
+        ],
+        "notice": {
+          "question": "Find inte ens, heller and upp in these examples. Why is it upp and not uppe?",
+          "answer": "Inte ens and inte heller come in the same position as inte would. It is upp because kom shows movement to the attic."
+        },
+        "practice": [
+          "s6a",
+          "s6b",
+          "s6c",
+          "s6d",
+          "s6e",
+          "s6f",
+          "s6g"
+        ],
+        "write": {
+          "prompt": "Write a short summary of four or five sentences of a scene from Permafrost, or from another thriller you have seen.",
+          "checklist": [
+            "Are inte ens and inte heller in the same position as inte?",
+            "Is it upp with movement and uppe with being in a place?",
+            "Does the word take -t when it describes a verb or an adjective?",
+            "After a fronted phrase or clause, does the verb come second?"
+          ],
+          "model": "I början av filmen hittar en forskare en kropp i isen. Ingen har någon aning om vem mannen är. Polisen kommer med helikopter, och snart blir det kaos på ön. Forskaren är i fara, men hon vill inte ens prata med polisen. Hon har inte heller berättat för sina kollegor vad hon har hittat."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "type": "translate",
+      "question": "She didn't even say hello.",
+      "answer": {
+        "correct": [
+          "Hon sa inte ens hej."
+        ]
+      },
+      "alt_answers": [
+        "Hon sade inte ens hej."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte ens comes in the same position as inte.",
+      "id": "s1a",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I have no idea.",
+      "answer": {
+        "correct": [
+          "Jag har ingen aning."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1b",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He didn't come either.",
+      "answer": {
+        "correct": [
+          "Han kom inte heller."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1c",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "A: Jag har inte sett filmen.\nB: Inte jag ___.",
+      "answer": {
+        "correct": [
+          "heller"
+        ],
+        "other_options": [
+          "också",
+          "ens"
+        ]
+      },
+      "explanation": "Heller is the negative partner of också.",
+      "translation": "A: I haven't seen the film. B: Me neither.",
+      "option_notes": {
+        "också": "Också answers a positive sentence. After a negative, use heller.",
+        "ens": "Ens means even. Inte jag ens is not a Swedish phrase."
+      },
+      "id": "s1d",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Do you have any idea where she is?",
+      "answer": {
+        "correct": [
+          "Har du någon aning om var hon är?"
+        ]
+      },
+      "alt_answers": [
+        "Har ni någon aning om var hon är?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the clause var hon är, the subject comes before the verb.",
+      "id": "s1e",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Yesterday he didn't even call.",
+      "answer": {
+        "correct": [
+          "Igår ringde han inte ens."
+        ]
+      },
+      "alt_answers": [
+        "I går ringde han inte ens."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After igår, the verb comes second, and inte ens follows the subject.",
+      "id": "s1f",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I don't know either, but my colleague knows.",
+      "answer": {
+        "correct": [
+          "Jag vet inte heller, men min kollega vet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1g",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She has no idea that the police know, and she doesn't even want to know.",
+      "answer": {
+        "correct": [
+          "Hon har ingen aning om att polisen vet, och hon vill inte ens veta."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Aning om att: an idea that. Vill is a modal, so veta follows with no att.",
+      "id": "s1h",
+      "tags": [
+        "permafrost-small-words",
+        "s1"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Hon är ___ på vinden.",
+      "answer": {
+        "correct": [
+          "uppe"
+        ],
+        "other_options": [
+          "upp"
+        ]
+      },
+      "explanation": "Är shows there is no movement, so uppe.",
+      "translation": "She is up in the attic.",
+      "option_notes": {
+        "upp": "Upp is for movement. She is already there, so use uppe."
+      },
+      "id": "s2a",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Hon gick ___ på vinden.",
+      "answer": {
+        "correct": [
+          "upp"
+        ],
+        "other_options": [
+          "uppe"
+        ]
+      },
+      "explanation": "Gick shows movement, so upp.",
+      "translation": "She went up to the attic.",
+      "option_notes": {
+        "uppe": "Uppe is for being in a place. Gick shows movement, so use upp."
+      },
+      "id": "s2b",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Are you still up?",
+      "answer": {
+        "correct": [
+          "Är du fortfarande uppe?"
+        ]
+      },
+      "alt_answers": [
+        "Är ni fortfarande uppe?",
+        "Är du fortfarande vaken?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Uppe also means awake and out of bed.",
+      "id": "s2c",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He went up to the attic.",
+      "answer": {
+        "correct": [
+          "Han gick upp på vinden."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Movement, so upp.",
+      "id": "s2d",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Take a step back!",
+      "answer": {
+        "correct": [
+          "Ta ett steg bakåt!"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ta is the imperative of ta. The infinitive and the stem are the same.",
+      "id": "s2e",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "We weren't up on the mountain.",
+      "answer": {
+        "correct": [
+          "Vi var inte uppe på berget."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Var shows being in a place, so uppe.",
+      "id": "s2f",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "At midnight the children were still up.",
+      "answer": {
+        "correct": [
+          "Vid midnatt var barnen fortfarande uppe."
+        ]
+      },
+      "alt_answers": [
+        "Vid midnatt var barnen fortfarande vakna.",
+        "Barnen var fortfarande uppe vid midnatt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After vid midnatt, the verb comes second: var barnen.",
+      "id": "s2g",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When he went up to the attic, his sister was already up there.",
+      "answer": {
+        "correct": [
+          "När han gick upp på vinden var hans syster redan där uppe."
+        ]
+      },
+      "alt_answers": [
+        "När han gick upp på vinden var hans syster redan uppe där.",
+        "När han gick upp på vinden var hans syster redan uppe."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Gick upp is movement. Var där uppe is being in a place.",
+      "id": "s2h",
+      "tags": [
+        "permafrost-small-words",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "It was extremely cold.",
+      "answer": {
+        "correct": [
+          "Det var extremt kallt."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Extremt describes kallt, so it takes -t.",
+      "id": "s3a",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "They arrived at the same time.",
+      "answer": {
+        "correct": [
+          "De kom fram samtidigt."
+        ]
+      },
+      "alt_answers": [
+        "Dom kom fram samtidigt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Samtidigt describes the verb, so it takes -t.",
+      "id": "s3b",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Det var en otroligt resa.",
+      "answer": {
+        "correct": [
+          "Det var en otrolig resa."
+        ]
+      },
+      "explanation": "Otrolig describes resa, an en-word, so there is no -t.",
+      "id": "s3c",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Det var otroligt bra.",
+      "answer": {
+        "correct": [
+          "Det var otroligt bra."
+        ]
+      },
+      "explanation": "Nothing is wrong. Otroligt describes bra, so it takes -t.",
+      "id": "s3d",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She is incredible.",
+      "answer": {
+        "correct": [
+          "Hon är otrolig."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Otrolig describes hon, one person, so there is no -t.",
+      "id": "s3e",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Can you do two things at once?",
+      "answer": {
+        "correct": [
+          "Kan du göra två saker samtidigt?"
+        ]
+      },
+      "alt_answers": [
+        "Kan ni göra två saker samtidigt?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s3f",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "First and foremost, I want to thank my colleagues.",
+      "answer": {
+        "correct": [
+          "Först och främst vill jag tacka mina kollegor."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Först och främst counts as the first element, so the verb comes next: vill jag.",
+      "id": "s3g",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The book is mainly for beginners, but it is extremely difficult.",
+      "answer": {
+        "correct": [
+          "Boken är främst för nybörjare, men den är extremt svår."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "nybörjare = beginners",
+      "explanation": "Främst also means mainly.",
+      "id": "s3h",
+      "tags": [
+        "permafrost-small-words",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "After five years he is free again.",
+      "answer": {
+        "correct": [
+          "Efter fem år är han fri igen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4a",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Is Sweden a free country?",
+      "answer": {
+        "correct": [
+          "Är Sverige ett fritt land?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ett land, so fritt, with tt.",
+      "id": "s4b",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "inflect",
+      "question": "Make \"tyst\" agree with \"vi\" in \"Vi måste vara ___.\"",
+      "answer": {
+        "correct": [
+          "tysta"
+        ]
+      },
+      "explanation": "Vi is plural, so tysta.",
+      "id": "s4c",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Are you finished?",
+      "answer": {
+        "correct": [
+          "Är du färdig?"
+        ]
+      },
+      "alt_answers": [
+        "Är du klar?",
+        "Är ni färdiga?",
+        "Är ni klara?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Färdig and klar both mean finished or ready.",
+      "id": "s4d",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Är du ___? Du kan inte gå ut utan jacka!",
+      "answer": {
+        "correct": [
+          "tokig"
+        ],
+        "other_options": [
+          "tokigt",
+          "tokiga"
+        ]
+      },
+      "explanation": "Du is one person, so tokig.",
+      "translation": "Are you mad? You can't go out without a jacket!",
+      "option_notes": {
+        "tokigt": "The -t form is for ett-words and for describing verbs. Du is one person.",
+        "tokiga": "The -a form is for the plural and the definite form."
+      },
+      "id": "s4e",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "This information isn't sensitive.",
+      "answer": {
+        "correct": [
+          "Den här informationen är inte känslig."
+        ]
+      },
+      "alt_answers": [
+        "Informationen är inte känslig."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Information is an en-word, so känslig has no -t.",
+      "id": "s4f",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "It is regrettable that the police didn't call.",
+      "answer": {
+        "correct": [
+          "Det är beklagligt att polisen inte ringde."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "Think about where inte goes in an att clause.",
+      "explanation": "In the att clause, inte comes before the verb: polisen inte ringde.",
+      "id": "s4g",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The woman was held captive in a basement, but now she is free.",
+      "answer": {
+        "correct": [
+          "Kvinnan blev hållen fången i en källare, men nu är hon fri."
+        ]
+      },
+      "alt_answers": [
+        "Kvinnan hölls fången i en källare, men nu är hon fri."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Hölls fången is the more common form.",
+      "id": "s4h",
+      "tags": [
+        "permafrost-small-words",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The children are in danger.",
+      "answer": {
+        "correct": [
+          "Barnen är i fara."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5a",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The car was going at high speed.",
+      "answer": {
+        "correct": [
+          "Bilen körde i hög fart."
+        ]
+      },
+      "alt_answers": [
+        "Bilen körde med hög fart."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5b",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "cloze",
+      "question": "Bilen körde i hög ___ och barnen var i ___.",
+      "answer": {
+        "correct": [
+          "fart",
+          "fara"
+        ],
+        "other_options": [
+          "farten",
+          "faran"
+        ]
+      },
+      "explanation": "En fart is speed. En fara is danger. In these phrases there is no article.",
+      "translation": "The car was going at high speed and the children were in danger.",
+      "id": "s5c",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "There was total chaos.",
+      "answer": {
+        "correct": [
+          "Det blev totalt kaos."
+        ]
+      },
+      "alt_answers": [
+        "Det var totalt kaos."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Totalt takes -t because kaos is an ett-word.",
+      "id": "s5d",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I have a touch of flu.",
+      "answer": {
+        "correct": [
+          "Jag har en släng av influensa."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "En släng av is used for a mild illness.",
+      "id": "s5e",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Is there any danger?",
+      "answer": {
+        "correct": [
+          "Finns det någon fara?"
+        ]
+      },
+      "alt_answers": [
+        "Är det någon fara?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5f",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the blip disappeared from the screen, there was chaos in the room.",
+      "answer": {
+        "correct": [
+          "När blippen försvann från skärmen blev det kaos i rummet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After the när clause, the main verb comes next: blev det.",
+      "id": "s5g",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He looked for salvation in the church, because he had lost everything.",
+      "answer": {
+        "correct": [
+          "Han sökte frälsning i kyrkan eftersom han hade förlorat allt."
+        ]
+      },
+      "alt_answers": [
+        "Han sökte frälsning i kyrkan eftersom han hade förlorat allting."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5h",
+      "tags": [
+        "permafrost-small-words",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He didn't even say sorry.",
+      "answer": {
+        "correct": [
+          "Han sa inte ens förlåt."
+        ]
+      },
+      "alt_answers": [
+        "Han sade inte ens förlåt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6a",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "His brother didn't say anything either.",
+      "answer": {
+        "correct": [
+          "Hans bror sa inte heller något."
+        ]
+      },
+      "alt_answers": [
+        "Hans bror sa ingenting heller.",
+        "Hans bror sa inte något heller.",
+        "Hans bror sa inte heller nåt.",
+        "Hans bror sade inte heller något.",
+        "Hans bror sade inte heller nåt.",
+        "Hans bror sade ingenting heller.",
+        "Hans bror sa inte nåt heller.",
+        "Hans bror sade inte något heller.",
+        "Hans bror sade inte nåt heller."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6b",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the police came up to the attic, it was extremely quiet.",
+      "answer": {
+        "correct": [
+          "När polisen kom upp på vinden var det extremt tyst."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6c",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Both cars arrived at the same time.",
+      "answer": {
+        "correct": [
+          "Båda bilarna kom fram samtidigt."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6d",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Nobody had any idea that the children were in danger.",
+      "answer": {
+        "correct": [
+          "Ingen hade någon aning om att barnen var i fara."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6e",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "First and foremost we have to be quiet, otherwise there will be chaos.",
+      "answer": {
+        "correct": [
+          "Först och främst måste vi vara tysta, annars blir det kaos."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6f",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "After three days the man was free again, but he didn't even know where he was.",
+      "answer": {
+        "correct": [
+          "Efter tre dagar var mannen fri igen, men han visste inte ens var han var."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6g",
+      "tags": [
+        "permafrost-small-words",
+        "s6"
+      ]
+    }
+  ]
+}

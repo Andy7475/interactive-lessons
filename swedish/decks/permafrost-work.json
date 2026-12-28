@@ -1,0 +1,1208 @@
+{
+  "deck": {
+    "id": "lesson-permafrost-work",
+    "title": "Lesson: Permafrost, work and workplaces",
+    "description": "Workplace words from the film Permafrost: anställd, läkemedelsbolag, kollega, avdelning, HR, arkiv, amatör, Karolinska, logistik, kapital, ackreditering, åhörare and gäst.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "vocabulary",
+      "permafrost"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Summary",
+      "body": "En anställd, de anställda. Hon är anställd på ett läkemedelsbolag.\nEn kollega, kollegor. En avdelning, avdelningar. Ett arkiv, arkiv.\nWith a job after vara there is often no article: Han är amatör. Hon är läkare på Karolinska.\nLogistik, kapital and ackreditering have no article when they are general: Han jobbar med logistik.\nEn åhörare, hundra åhörare, åhörarna. En gäst, gäster, gästerna."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "anställd, de anställda",
+        "body": "Anställd appears in all these sentences. Look at its ending.",
+        "examples": [
+          {
+            "sv": "Hon är anställd på ett läkemedelsbolag.",
+            "en": "She is employed at a pharmaceutical company."
+          },
+          {
+            "sv": "Företaget har tvåhundra anställda.",
+            "en": "The company has two hundred employees."
+          },
+          {
+            "sv": "De anställda fick ett mejl från chefen.",
+            "en": "The employees got an email from the boss."
+          },
+          {
+            "sv": "En anställd hittade dörren öppen.",
+            "en": "An employee found the door open."
+          },
+          {
+            "sv": "Jag har varit anställd här i tolv år.",
+            "en": "I have been employed here for twelve years."
+          }
+        ],
+        "notice": {
+          "question": "Anställd describes a person and also names a person. What ending does it have when it means several people?",
+          "answer": "-a: de anställda, tvåhundra anställda. Anställd is the participle of anställa, to employ. It agrees like an adjective, and it is also used as a noun for a person: en anställd, de anställda. Swedish uses på with a workplace: anställd på ett läkemedelsbolag. Läkemedelsbolag is läkemedel, medicine, + s + bolag, company."
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about where you work and how many people work there.",
+          "checklist": [
+            "Is it anställd after är, and anställda for people in the plural?",
+            "Is på used with the workplace?",
+            "After a fronted phrase such as sedan förra året, does the verb come second?"
+          ],
+          "model": "Jag är anställd på ett konsultföretag i London. Företaget har flera tusen anställda. Sedan förra året jobbar jag mest med data och AI. De anställda på min avdelning bor i hela landet."
+        }
+      },
+      {
+        "id": "s2",
+        "title": "kollega, avdelning, HR, arkiv",
+        "body": "These are four words from an office. Look at the plurals.",
+        "examples": [
+          {
+            "sv": "Min kollega jobbar på samma avdelning som jag.",
+            "en": "My colleague works in the same department as me."
+          },
+          {
+            "sv": "Jag ska fråga mina kollegor.",
+            "en": "I'll ask my colleagues."
+          },
+          {
+            "sv": "Avdelningen har flyttat till tredje våningen.",
+            "en": "The department has moved to the third floor."
+          },
+          {
+            "sv": "Jag måste prata med HR om min semester.",
+            "en": "I have to talk to HR about my holiday."
+          },
+          {
+            "sv": "Dokumenten finns i polisens arkiv.",
+            "en": "The documents are in the police archive."
+          }
+        ],
+        "notice": {
+          "question": "What are the plurals of kollega and avdelning? Is there an article with HR?",
+          "answer": "En kollega, kollegor: en-words that end in -a change the -a to -or. En avdelning, avdelningar: words that end in -ning take -ar. HR has no article, the same as in English. People say the Swedish letters, hå-är. The Swedish word is personalavdelningen. Ett arkiv, två arkiv: no plural ending, the same as skott."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h"
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "amatör, läkare, polis",
+        "body": "Look at the words for roles and jobs. Which ones have en in front?",
+        "examples": [
+          {
+            "sv": "Han är amatör, inte proffs.",
+            "en": "He is an amateur, not a professional."
+          },
+          {
+            "sv": "Hon är läkare på Karolinska.",
+            "en": "She is a doctor at Karolinska."
+          },
+          {
+            "sv": "Min pappa var polis i trettio år.",
+            "en": "My dad was a police officer for thirty years."
+          },
+          {
+            "sv": "Det här är inte gjort av en amatör.",
+            "en": "This was not done by an amateur."
+          },
+          {
+            "sv": "Han forskar på Karolinska Institutet i Stockholm.",
+            "en": "He does research at the Karolinska Institute in Stockholm."
+          }
+        ],
+        "notice": {
+          "question": "When does Swedish leave out en before amatör, läkare and polis?",
+          "answer": "After vara or bli, when the word names a role or a job: Han är amatör. Hon är läkare. With en, the sentence is also correct. En is common when the word is a judgement, as in Han är en riktig amatör. In other positions en is needed: gjort av en amatör. Karolinska usually means Karolinska Institutet, a medical university in Stockholm, or the Karolinska university hospital. Swedish uses på with workplaces: på Karolinska."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g",
+          "s3h"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about the jobs of people in your family.",
+          "checklist": [
+            "Is there no en after är or var with a job?",
+            "Is på used with the workplace?"
+          ],
+          "model": "Min pappa var ingenjör i fyrtio år. Min syster är sjuksköterska på ett stort sjukhus. Jag är konsult och jobbar mest med data. Min dotter går fortfarande i skolan."
+        }
+      },
+      {
+        "id": "s4",
+        "title": "logistik, kapital, ackreditering",
+        "body": "These nouns name an activity or an amount. Look at when they have an ending.",
+        "examples": [
+          {
+            "sv": "Hon jobbar med logistik.",
+            "en": "She works in logistics."
+          },
+          {
+            "sv": "Logistiken fungerade inte under festivalen.",
+            "en": "The logistics did not work during the festival."
+          },
+          {
+            "sv": "Företaget behöver mer kapital.",
+            "en": "The company needs more capital."
+          },
+          {
+            "sv": "Utan ackreditering får man inte komma in.",
+            "en": "Without accreditation you are not allowed in."
+          },
+          {
+            "sv": "Journalisterna fick sin ackreditering en vecka innan.",
+            "en": "The journalists got their accreditation a week before."
+          }
+        ],
+        "notice": {
+          "question": "These nouns often have no en or ett. When do they have the definite ending?",
+          "answer": "They have no article when they are general: jobba med logistik, mer kapital, utan ackreditering. They take the definite ending, or a possessive, when one particular case is meant: logistiken under festivalen, sin ackreditering. Logistik is singular in Swedish. English logistics has -s."
+        },
+        "practice": [
+          "s4a",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4f",
+          "s4g"
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "åhörare, gäst",
+        "body": "These are words for people who come to an event. Compare the plurals.",
+        "examples": [
+          {
+            "sv": "Åhörarna lyssnade under tystnad.",
+            "en": "The audience listened in silence."
+          },
+          {
+            "sv": "Det satt hundra åhörare i salen.",
+            "en": "There were a hundred listeners in the hall."
+          },
+          {
+            "sv": "En åhörare ställde en svår fråga.",
+            "en": "A member of the audience asked a difficult question."
+          },
+          {
+            "sv": "Vi har gäster i helgen.",
+            "en": "We have guests this weekend."
+          },
+          {
+            "sv": "Gästerna kom klockan sju.",
+            "en": "The guests came at seven."
+          }
+        ],
+        "notice": {
+          "question": "One åhörare, a hundred åhörare. One gäst, several gäster. What is the difference?",
+          "answer": "En-words that end in -are and name a person who does something have no plural ending: en åhörare, hundra åhörare, åhörarna. Lärare and läkare follow the same pattern. Gäst takes -er: gäster, gästerna. En åhörare is a person who listens to a talk or a lecture. It comes from åhöra, a formal verb meaning to listen to."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5f",
+          "s5g"
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "All the words together",
+        "body": "Each sentence uses words from at least two steps.",
+        "examples": [
+          {
+            "sv": "Alla anställda måste ha ackreditering för att komma in i arkivet.",
+            "en": "All employees must have accreditation to get into the archive."
+          },
+          {
+            "sv": "Min kollega på HR säger att avdelningen ska flyttas.",
+            "en": "My colleague in HR says that the department is going to be moved."
+          },
+          {
+            "sv": "Föreläsaren var amatör, men åhörarna älskade honom.",
+            "en": "The speaker was an amateur, but the audience loved him."
+          },
+          {
+            "sv": "Läkemedelsbolaget behövde mer kapital och sålde ett av sina labb.",
+            "en": "The pharmaceutical company needed more capital and sold one of its labs."
+          },
+          {
+            "sv": "Gästerna från Karolinska kom en timme för sent.",
+            "en": "The guests from Karolinska arrived an hour late."
+          }
+        ],
+        "notice": {
+          "question": "Which nouns in these sentences have no article, and why?",
+          "answer": "Anställda after alla, ackreditering and kapital because they are general, HR because it is a name, and amatör because it is a role after var. Arkivet, avdelningen, åhörarna, läkemedelsbolaget and gästerna are definite because particular ones are meant."
+        },
+        "practice": [
+          "s6a",
+          "s6b",
+          "s6c",
+          "s6d",
+          "s6e",
+          "s6f",
+          "s6g",
+          "s6h"
+        ],
+        "write": {
+          "prompt": "Write four or five sentences about a conference or event you have been to.",
+          "checklist": [
+            "Does åhörare have no plural ending: trehundra åhörare?",
+            "Is there no article with a role after var?",
+            "After a fronted phrase such as i oktober, does the verb come second?"
+          ],
+          "model": "I oktober var jag på en konferens om AI i London. Det satt trehundra åhörare i salen. Den första talaren var en forskare från Karolinska. Logistiken fungerade inte så bra, så lunchen kom en timme för sent."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "type": "translate",
+      "question": "He is employed at a pharmaceutical company.",
+      "answer": {
+        "correct": [
+          "Han är anställd på ett läkemedelsbolag."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1a",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The company has fifty employees.",
+      "answer": {
+        "correct": [
+          "Företaget har femtio anställda."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Plural, so anställda.",
+      "id": "s1b",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "An employee found the door open.",
+      "answer": {
+        "correct": [
+          "En anställd hittade dörren öppen."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "One person, so anställd.",
+      "id": "s1c",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The employees did not get an email.",
+      "answer": {
+        "correct": [
+          "De anställda fick inget mejl."
+        ]
+      },
+      "alt_answers": [
+        "De anställda fick inte något mejl.",
+        "De anställda fick inte ett mejl.",
+        "De anställda fick inget e-postmeddelande.",
+        "Dom anställda fick inget mejl.",
+        "De anställda fick inte nåt mejl.",
+        "Dom anställda fick inte något mejl.",
+        "Dom anställda fick inte nåt mejl.",
+        "Dom anställda fick inte ett mejl.",
+        "Dom anställda fick inget e-postmeddelande."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inget often replaces inte något.",
+      "id": "s1d",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Are you employed here?",
+      "answer": {
+        "correct": [
+          "Är du anställd här?"
+        ]
+      },
+      "alt_answers": [
+        "Är ni anställda här?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Use anställda for more than one person.",
+      "id": "s1e",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Since 2015 she has been employed at a bank.",
+      "answer": {
+        "correct": [
+          "Sedan 2015 har hon varit anställd på en bank."
+        ]
+      },
+      "alt_answers": [
+        "Hon har varit anställd på en bank sedan 2015."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After sedan 2015, the verb comes second: har hon.",
+      "id": "s1f",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The employees who work at night must have a card.",
+      "answer": {
+        "correct": [
+          "De anställda som jobbar på natten måste ha ett kort."
+        ]
+      },
+      "alt_answers": [
+        "De anställda som jobbar på nätterna måste ha ett kort.",
+        "De anställda som jobbar nattetid måste ha ett kort.",
+        "De anställda som arbetar på natten måste ha ett kort.",
+        "Dom anställda som arbetar på natten måste ha ett kort.",
+        "Dom anställda som jobbar på natten måste ha ett kort.",
+        "De anställda som arbetar på nätterna måste ha ett kort.",
+        "Dom anställda som arbetar på nätterna måste ha ett kort.",
+        "Dom anställda som jobbar på nätterna måste ha ett kort.",
+        "De anställda som arbetar nattetid måste ha ett kort.",
+        "Dom anställda som arbetar nattetid måste ha ett kort.",
+        "Dom anställda som jobbar nattetid måste ha ett kort."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1g",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My brother has been employed at the same pharmaceutical company for twenty years.",
+      "answer": {
+        "correct": [
+          "Min bror har varit anställd på samma läkemedelsbolag i tjugo år."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After samma, the noun has no definite ending: samma läkemedelsbolag.",
+      "id": "s1h",
+      "tags": [
+        "permafrost-work",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My colleague works in the same department.",
+      "answer": {
+        "correct": [
+          "Min kollega jobbar på samma avdelning."
+        ]
+      },
+      "alt_answers": [
+        "Min kollega arbetar på samma avdelning."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s2a",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I'll ask my colleagues.",
+      "answer": {
+        "correct": [
+          "Jag ska fråga mina kollegor."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "En kollega, kollegor.",
+      "id": "s2b",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The department has moved.",
+      "answer": {
+        "correct": [
+          "Avdelningen har flyttat."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s2c",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "inflect",
+      "question": "Put \"en avdelning\" into the indefinite plural.",
+      "answer": {
+        "correct": [
+          "avdelningar"
+        ]
+      },
+      "explanation": "Words that end in -ning take -ar.",
+      "id": "s2d",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Have you talked to HR?",
+      "answer": {
+        "correct": [
+          "Har du pratat med HR?"
+        ]
+      },
+      "alt_answers": [
+        "Har ni pratat med HR?",
+        "Har du talat med HR?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s2e",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The documents are not in the archive.",
+      "answer": {
+        "correct": [
+          "Dokumenten finns inte i arkivet."
+        ]
+      },
+      "alt_answers": [
+        "Dokumenten är inte i arkivet."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Finnas is often used for where a thing is.",
+      "id": "s2f",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Tomorrow my colleagues are moving to another department.",
+      "answer": {
+        "correct": [
+          "I morgon flyttar mina kollegor till en annan avdelning."
+        ]
+      },
+      "alt_answers": [
+        "Mina kollegor flyttar till en annan avdelning i morgon.",
+        "Imorgon flyttar mina kollegor till en annan avdelning.",
+        "Mina kollegor flyttar till en annan avdelning imorgon."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After i morgon, the verb comes second.",
+      "id": "s2g",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I have to talk to HR, because my colleague has been ill for three weeks.",
+      "answer": {
+        "correct": [
+          "Jag måste prata med HR eftersom min kollega har varit sjuk i tre veckor."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the eftersom clause, the subject comes before the verb.",
+      "id": "s2h",
+      "tags": [
+        "permafrost-work",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She is an amateur.",
+      "answer": {
+        "correct": [
+          "Hon är amatör."
+        ]
+      },
+      "alt_answers": [
+        "Hon är en amatör."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After vara, a role often has no article.",
+      "id": "s3a",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He is a doctor at Karolinska.",
+      "answer": {
+        "correct": [
+          "Han är läkare på Karolinska."
+        ]
+      },
+      "alt_answers": [
+        "Han är läkare vid Karolinska."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s3b",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My mother was a teacher for twenty years.",
+      "answer": {
+        "correct": [
+          "Min mamma var lärare i tjugo år."
+        ]
+      },
+      "alt_answers": [
+        "Min mor var lärare i tjugo år."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s3c",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Hon jobbar ___ Karolinska.",
+      "answer": {
+        "correct": [
+          "på"
+        ],
+        "other_options": [
+          "i",
+          "till"
+        ]
+      },
+      "explanation": "På with workplaces: på Karolinska, på ett läkemedelsbolag. In formal texts, vid is also used.",
+      "translation": "She works at Karolinska.",
+      "option_notes": {
+        "i": "Swedish uses på with a workplace.",
+        "till": "Till shows movement towards a place."
+      },
+      "id": "s3d",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Is he a police officer?",
+      "answer": {
+        "correct": [
+          "Är han polis?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Polis is a role here, so there is no en.",
+      "id": "s3e",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "This was not done by an amateur.",
+      "answer": {
+        "correct": [
+          "Det här är inte gjort av en amatör."
+        ]
+      },
+      "alt_answers": [
+        "Det här gjordes inte av en amatör."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After av, the noun needs en.",
+      "id": "s3f",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Since last year she has been doing research at the Karolinska Institute.",
+      "answer": {
+        "correct": [
+          "Sedan förra året forskar hon på Karolinska Institutet."
+        ]
+      },
+      "alt_answers": [
+        "Sedan förra året har hon forskat på Karolinska Institutet.",
+        "Sedan förra året forskar hon vid Karolinska Institutet."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Swedish often uses the present with sedan for something that is still going on.",
+      "id": "s3g",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police think that the murderer was not an amateur.",
+      "answer": {
+        "correct": [
+          "Polisen tror att mördaren inte var någon amatör."
+        ]
+      },
+      "alt_answers": [
+        "Polisen tror att mördaren inte var en amatör.",
+        "Polisen tror att mördaren inte var amatör."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "mördaren = the murderer",
+      "explanation": "In the att clause, inte comes before the verb.",
+      "id": "s3h",
+      "tags": [
+        "permafrost-work",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He works in logistics.",
+      "answer": {
+        "correct": [
+          "Han jobbar med logistik."
+        ]
+      },
+      "alt_answers": [
+        "Han arbetar med logistik."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Jobba med is the usual way to say which field you work in.",
+      "id": "s4a",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The company doesn't need more capital.",
+      "answer": {
+        "correct": [
+          "Företaget behöver inte mer kapital."
+        ]
+      },
+      "alt_answers": [
+        "Företaget behöver inte mera kapital."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4b",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Without accreditation you can't come in.",
+      "answer": {
+        "correct": [
+          "Utan ackreditering kan man inte komma in."
+        ]
+      },
+      "alt_answers": [
+        "Utan ackreditering får man inte komma in.",
+        "Utan ackreditering kan du inte komma in."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Utan ackreditering counts as the first element, so the verb comes next: kan man.",
+      "id": "s4c",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Did you get your accreditation?",
+      "answer": {
+        "correct": [
+          "Fick du din ackreditering?"
+        ]
+      },
+      "alt_answers": [
+        "Har du fått din ackreditering?",
+        "Fick ni er ackreditering?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4d",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The logistics did not work.",
+      "answer": {
+        "correct": [
+          "Logistiken fungerade inte."
+        ]
+      },
+      "alt_answers": [
+        "Logistiken funkade inte."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "One particular case, so the definite form: logistiken.",
+      "id": "s4e",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Next year the company will need more capital.",
+      "answer": {
+        "correct": [
+          "Nästa år behöver företaget mer kapital."
+        ]
+      },
+      "alt_answers": [
+        "Nästa år kommer företaget att behöva mer kapital.",
+        "Företaget behöver mer kapital nästa år."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4f",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The festival was a success, because the logistics worked perfectly.",
+      "answer": {
+        "correct": [
+          "Festivalen blev en succé eftersom logistiken fungerade perfekt."
+        ]
+      },
+      "alt_answers": [
+        "Festivalen var en succé eftersom logistiken fungerade perfekt.",
+        "Festivalen blev en succé eftersom logistiken funkade perfekt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4g",
+      "tags": [
+        "permafrost-work",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The audience listened in silence.",
+      "answer": {
+        "correct": [
+          "Åhörarna lyssnade under tystnad."
+        ]
+      },
+      "alt_answers": [
+        "Åhörarna lyssnade i tystnad."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Under tystnad is the usual phrase for in silence.",
+      "id": "s5a",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "We have guests tonight.",
+      "answer": {
+        "correct": [
+          "Vi har gäster i kväll."
+        ]
+      },
+      "alt_answers": [
+        "Vi har gäster ikväll."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "En gäst, gäster.",
+      "id": "s5b",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "There were fifty listeners in the hall.",
+      "answer": {
+        "correct": [
+          "Det satt femtio åhörare i salen."
+        ]
+      },
+      "alt_answers": [
+        "Det var femtio åhörare i salen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Swedish often uses sitta for people who are seated somewhere.",
+      "id": "s5c",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "inflect",
+      "question": "Put \"en åhörare\" into the definite plural.",
+      "answer": {
+        "correct": [
+          "åhörarna"
+        ]
+      },
+      "explanation": "Åhörare, åhörare, åhörarna: the same pattern as lärare.",
+      "id": "s5d",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Did a member of the audience ask a question?",
+      "answer": {
+        "correct": [
+          "Ställde en åhörare en fråga?"
+        ]
+      },
+      "alt_answers": [
+        "Var det någon åhörare som ställde en fråga?",
+        "Ställde någon åhörare en fråga?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ställa en fråga means to ask a question.",
+      "id": "s5e",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the guests arrived, the food was not ready.",
+      "answer": {
+        "correct": [
+          "När gästerna kom var maten inte klar."
+        ]
+      },
+      "alt_answers": [
+        "När gästerna kom var maten inte färdig.",
+        "När gästerna kom fram var maten inte klar."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5f",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The lecture was so boring that half of the audience left.",
+      "answer": {
+        "correct": [
+          "Föreläsningen var så tråkig att hälften av åhörarna gick."
+        ]
+      },
+      "alt_answers": [
+        "Föreläsningen var så tråkig att hälften av åhörarna gick därifrån."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "föreläsning = lecture",
+      "id": "s5g",
+      "tags": [
+        "permafrost-work",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "All employees must have accreditation.",
+      "answer": {
+        "correct": [
+          "Alla anställda måste ha ackreditering."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6a",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My colleague in HR says that the department is moving.",
+      "answer": {
+        "correct": [
+          "Min kollega på HR säger att avdelningen ska flytta."
+        ]
+      },
+      "alt_answers": [
+        "Min kollega på HR säger att avdelningen flyttar."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6b",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The speaker was an amateur, but the audience loved him.",
+      "answer": {
+        "correct": [
+          "Föreläsaren var amatör, men åhörarna älskade honom."
+        ]
+      },
+      "alt_answers": [
+        "Föreläsaren var en amatör, men åhörarna älskade honom."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "föreläsaren = the speaker",
+      "id": "s6c",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Does the company need more capital?",
+      "answer": {
+        "correct": [
+          "Behöver företaget mer kapital?"
+        ]
+      },
+      "alt_answers": [
+        "Behöver företaget mera kapital?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6d",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The guests from Karolinska did not have accreditation.",
+      "answer": {
+        "correct": [
+          "Gästerna från Karolinska hade ingen ackreditering."
+        ]
+      },
+      "alt_answers": [
+        "Gästerna från Karolinska hade inte ackreditering.",
+        "Gästerna från Karolinska hade inte någon ackreditering."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6e",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Last week the pharmaceutical company employed fifty new people.",
+      "answer": {
+        "correct": [
+          "Förra veckan anställde läkemedelsbolaget femtio nya personer."
+        ]
+      },
+      "alt_answers": [
+        "Förra veckan anställde läkemedelsbolaget femtio nya medarbetare.",
+        "Läkemedelsbolaget anställde femtio nya personer förra veckan."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "anställa, anställde = to employ, employed",
+      "explanation": "Anställa is in the split cluster, -de half.",
+      "id": "s6f",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If you want to see the documents, you have to talk to my colleague in the archive.",
+      "answer": {
+        "correct": [
+          "Om du vill se dokumenten måste du prata med min kollega på arkivet."
+        ]
+      },
+      "alt_answers": [
+        "Om du vill se dokumenten måste du prata med min kollega i arkivet."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After the om clause, the main verb comes next: måste du.",
+      "id": "s6g",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The employees who work in logistics are moving to another department next year.",
+      "answer": {
+        "correct": [
+          "De anställda som jobbar med logistik flyttar till en annan avdelning nästa år."
+        ]
+      },
+      "alt_answers": [
+        "De anställda som jobbar med logistik ska flytta till en annan avdelning nästa år.",
+        "Nästa år flyttar de anställda som jobbar med logistik till en annan avdelning.",
+        "De anställda som arbetar med logistik flyttar till en annan avdelning nästa år.",
+        "Dom anställda som arbetar med logistik flyttar till en annan avdelning nästa år.",
+        "Dom anställda som jobbar med logistik flyttar till en annan avdelning nästa år.",
+        "De anställda som arbetar med logistik ska flytta till en annan avdelning nästa år.",
+        "Dom anställda som arbetar med logistik ska flytta till en annan avdelning nästa år.",
+        "Dom anställda som jobbar med logistik ska flytta till en annan avdelning nästa år.",
+        "Nästa år flyttar de anställda som arbetar med logistik till en annan avdelning.",
+        "Nästa år flyttar dom anställda som arbetar med logistik till en annan avdelning.",
+        "Nästa år flyttar dom anställda som jobbar med logistik till en annan avdelning."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6h",
+      "tags": [
+        "permafrost-work",
+        "s6"
+      ]
+    }
+  ]
+}

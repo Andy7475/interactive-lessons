@@ -6,6 +6,48 @@
       "title": "Lesson: ställa and sätta",
       "description": "Two Swedish verbs for \"put\". Examples first, then writing, from short sentences to long ones.",
       "level": "B1"
+    },
+    {
+      "file": "permafrost-a-crowd-verbs.json",
+      "id": "lesson-permafrost-a-crowd-verbs",
+      "title": "Lesson: Permafrost, new -a crowd verbs",
+      "description": "Ten -a crowd verbs from the film Permafrost: forska, skydda, vägra, skåla, mörda, identifiera, förvara, invänta, välkomna and klaffa.",
+      "level": "B1"
+    },
+    {
+      "file": "permafrost-verb-forms.json",
+      "id": "lesson-permafrost-verb-forms",
+      "title": "Lesson: Permafrost, släng, stals, kräks and other verb forms",
+      "description": "Verb forms from the film Permafrost: the imperatives släpp, släng and säg, the passive stals, the deponent kräkas, satte, smälta and uppge.",
+      "level": "B1"
+    },
+    {
+      "file": "permafrost-crime.json",
+      "id": "lesson-permafrost-crime",
+      "title": "Lesson: Permafrost, crime and investigation",
+      "description": "Words for crime and investigation from the film Permafrost: utredning, åtala, fängelse, skott, narkotika, jaktkniv, sekretess, säkerhet, falsk, kappvändare and löpeld.",
+      "level": "B1"
+    },
+    {
+      "file": "permafrost-work.json",
+      "id": "lesson-permafrost-work",
+      "title": "Lesson: Permafrost, work and workplaces",
+      "description": "Workplace words from the film Permafrost: anställd, läkemedelsbolag, kollega, avdelning, HR, arkiv, amatör, Karolinska, logistik, kapital, ackreditering, åhörare and gäst.",
+      "level": "B1"
+    },
+    {
+      "file": "permafrost-people-places.json",
+      "id": "lesson-permafrost-people-places",
+      "title": "Lesson: Permafrost, people, places and things",
+      "description": "Everyday words from the film Permafrost: places, informal words for people, the body and health, food, and measures.",
+      "level": "B1"
+    },
+    {
+      "file": "permafrost-small-words.json",
+      "id": "lesson-permafrost-small-words",
+      "title": "Lesson: Permafrost, small words",
+      "description": "Short words from the film Permafrost: inte ens, inte heller, aning, upp and uppe, bakåt, the -t adverb, adjectives such as fri, färdig and tokig, and nouns such as fara, fart and kaos.",
+      "level": "B1"
     }
   ]
 }

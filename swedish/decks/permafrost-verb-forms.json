@@ -1,0 +1,1174 @@
+{
+  "deck": {
+    "id": "lesson-permafrost-verb-forms",
+    "title": "Lesson: Permafrost, släng, stals, kräks and other verb forms",
+    "description": "Verb forms from the film Permafrost: the imperatives släpp, släng and säg, the passive stals, the deponent kräkas, satte, smälta and uppge.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "verbs",
+      "permafrost"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Summary",
+      "body": "The imperative is the stem: släppa, släpp. slänga, släng. säga, säg.\n\nThe past passive adds -s to the past form: stal, stals. Bilen stals i natt.\n\nKräkas is a deponent. It always ends in -s and the meaning is active: Barnet kräks.\n\nSätta is a wildcard: sätta, sätter, satte, satt. Hon satte sig.\n\nSmälta: smälter, smälte, smält. Uppge has the forms of ge: uppger, uppgav, uppgett."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "släpp, släng, säg",
+        "body": "These are commands. Compare each verb with its infinitive: släppa, slänga, säga.",
+        "examples": [
+          {
+            "sv": "Släpp vapnet!",
+            "en": "Drop the weapon!"
+          },
+          {
+            "sv": "Släpp mig! Du gör mig illa!",
+            "en": "Let go of me! You're hurting me!"
+          },
+          {
+            "sv": "Släng den i soporna.",
+            "en": "Throw it in the bin."
+          },
+          {
+            "sv": "Släng inte maten, den är fortfarande god.",
+            "en": "Don't throw the food away, it's still good."
+          },
+          {
+            "sv": "Säg något!",
+            "en": "Say something!"
+          },
+          {
+            "sv": "Säg inte till mamma att jag var här.",
+            "en": "Don't tell Mum that I was here."
+          }
+        ],
+        "notice": {
+          "question": "Remove the -a from släppa, slänga and säga. What do you get?",
+          "answer": "Släpp, släng, säg. The imperative is the stem, in every cluster. In the split cluster the stem is the infinitive without -a. Släppa is in the -te half (släppte) and slänga in the -de half (slängde). Säga is a wildcard, and its imperative is still the stem. For a negative command, put inte after the imperative: Släng inte!"
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h"
+        ],
+        "write": {
+          "prompt": "Write four short commands you might give at home, to a child, a pet or a guest. Use släpp, släng and säg, and use inte at least once.",
+          "checklist": [
+            "Is each imperative the stem, with no -a?",
+            "Does inte come directly after the imperative?"
+          ],
+          "model": "Släpp bollen! Släng inte pappret på golvet. Säg tack till farmor. Släng soporna innan du går."
+        }
+      },
+      {
+        "id": "s2",
+        "title": "stals",
+        "body": "In these sentences we are not told who did the action. Look at the end of each verb.",
+        "examples": [
+          {
+            "sv": "Bilen stals i natt.",
+            "en": "The car was stolen last night."
+          },
+          {
+            "sv": "Två tavlor stals från museet förra veckan.",
+            "en": "Two paintings were stolen from the museum last week."
+          },
+          {
+            "sv": "Mannen mördades i sitt hem.",
+            "en": "The man was murdered in his home."
+          },
+          {
+            "sv": "Kroppen identifierades efter tre dagar.",
+            "en": "The body was identified after three days."
+          },
+          {
+            "sv": "Pengarna stals medan vi sov.",
+            "en": "The money was stolen while we were sleeping."
+          }
+        ],
+        "notice": {
+          "question": "What is the same at the end of stals, mördades and identifierades?",
+          "answer": "Each one ends in -s. For the past passive, add -s to the past form: stal becomes stals, mördade becomes mördades. Stjäla is a vowel changer in the ä family: stjäla, stjäl, stal, stulit. The -s passive is common in the news, where the person who did the action is often unknown."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h"
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "kräks",
+        "body": "Kräks also ends in -s. Compare it with stals from step 2.",
+        "examples": [
+          {
+            "sv": "Barnet kräks i bilen.",
+            "en": "The child is being sick in the car."
+          },
+          {
+            "sv": "Han mådde illa och kräktes hela natten.",
+            "en": "He felt ill and was sick all night."
+          },
+          {
+            "sv": "Jag tror att jag ska kräkas.",
+            "en": "I think I'm going to be sick."
+          },
+          {
+            "sv": "Hon kräks varje gång hon åker båt.",
+            "en": "She is sick every time she goes on a boat."
+          },
+          {
+            "sv": "Vi hoppas att det går bra.",
+            "en": "We hope it goes well."
+          }
+        ],
+        "notice": {
+          "question": "In Barnet kräks, who does the action? In Bilen stals, who does it?",
+          "answer": "In Barnet kräks the child does the action. In Bilen stals someone else does it to the car. Kräkas is a deponent verb: it always ends in -s, but the meaning is active, the same as hoppas. The forms are kräkas, kräks, kräktes, kräkts. The stem kräk ends in k, so it is in the -te half of the split cluster."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g"
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "satte",
+        "body": "Satte is the past of sätta. Look at whether the sentence is about a person or a thing.",
+        "examples": [
+          {
+            "sv": "Hon satte sig vid bordet.",
+            "en": "She sat down at the table."
+          },
+          {
+            "sv": "Han satte sig i bilen och åkte.",
+            "en": "He got into the car and drove off."
+          },
+          {
+            "sv": "Jag satte nyckeln i låset.",
+            "en": "I put the key in the lock."
+          },
+          {
+            "sv": "Vi satte upp en lapp på dörren.",
+            "en": "We put up a note on the door."
+          },
+          {
+            "sv": "Sätt dig, kaffet är klart.",
+            "en": "Sit down, the coffee is ready."
+          }
+        ],
+        "notice": {
+          "question": "Which sentences are about a person, and which are about a thing?",
+          "answer": "Satte sig is for a person who sits down. Satte with a thing means the thing is then fixed in or on something. Sätta is a wildcard: sätta, sätter, satte, satt. The vowel changes from ä to a in the past. Sitta is the verb for being seated: Hon satt vid bordet means she was sitting at the table."
+        },
+        "practice": [
+          "s4a",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4f",
+          "s4g"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about arriving somewhere yesterday: a train, a meeting or a restaurant. Use satte sig at least twice.",
+          "checklist": [
+            "Is satte sig used for sitting down, and satt for being seated?",
+            "After igår at the start, does the verb come before the subject?"
+          ],
+          "model": "Igår tog jag tåget till London. Jag satte mig vid fönstret och läste. På mötet satte sig alla runt ett stort bord. Jag satt där i tre timmar."
+        }
+      },
+      {
+        "id": "s5",
+        "title": "smälte, uppgav",
+        "body": "Look at the past forms smälte and uppgav.",
+        "examples": [
+          {
+            "sv": "Isen smälter snabbare nu än för tio år sedan.",
+            "en": "The ice is melting faster now than ten years ago."
+          },
+          {
+            "sv": "Snön smälte på en dag.",
+            "en": "The snow melted in one day."
+          },
+          {
+            "sv": "Glassen har smält i solen.",
+            "en": "The ice cream has melted in the sun."
+          },
+          {
+            "sv": "Vittnet uppgav att hon hade sett en bil.",
+            "en": "The witness stated that she had seen a car."
+          },
+          {
+            "sv": "Enligt polisen uppger mannen att han var hemma.",
+            "en": "According to the police, the man states that he was at home."
+          }
+        ],
+        "notice": {
+          "question": "Smälte and uppgav are both past forms. How is each one made?",
+          "answer": "Smälta is in the split cluster, -te half. Its stem smält already ends in t, so the t is written once: smälte, not smältte. The supine is smält. Gifta, gifte, gift has the same pattern. Uppge is ge with upp in front, so it has the forms of ge: uppge, uppger, uppgav, uppgett. Uppge means to state or report. It is common in police and news language."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5f",
+          "s5g",
+          "s5h"
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "All the forms together",
+        "body": "Each sentence has one of the forms from this lesson.",
+        "examples": [
+          {
+            "sv": "Polisen uppgav att bilen stals under natten.",
+            "en": "The police stated that the car was stolen during the night."
+          },
+          {
+            "sv": "Släpp honom! Säg vad du vet!",
+            "en": "Let him go! Tell me what you know!"
+          },
+          {
+            "sv": "Han satte sig på golvet eftersom han trodde att han skulle kräkas.",
+            "en": "He sat down on the floor because he thought he was going to be sick."
+          },
+          {
+            "sv": "När snön smälte hittade de det som stals i vintras.",
+            "en": "When the snow melted, they found what had been stolen last winter."
+          },
+          {
+            "sv": "Släng inte lappen, den är viktig.",
+            "en": "Don't throw the note away, it's important."
+          }
+        ],
+        "notice": {
+          "question": "Find the verbs that end in -s. Which one is a deponent?",
+          "answer": "Stals appears twice and kräkas once. Stals is a passive: someone else stole the car. Kräkas is a deponent: the man does the action himself."
+        },
+        "practice": [
+          "s6a",
+          "s6b",
+          "s6c",
+          "s6d",
+          "s6e",
+          "s6f",
+          "s6g",
+          "s6h"
+        ],
+        "write": {
+          "prompt": "Write a short police report of four or five sentences about an invented theft. Use stals, uppgav and one command in direct speech.",
+          "checklist": [
+            "Does the passive past end in -s: stals?",
+            "Is uppgav the past of uppge?",
+            "Is the command the bare stem of the verb?",
+            "After a fronted phrase, does the verb come second?"
+          ],
+          "model": "I natt stals en röd bil utanför stationen. Ägaren uppgav att han hade parkerat den klockan tio. Ett vittne såg en man som satte sig i bilen och körde iväg. Polisen säger: Ring oss om ni ser bilen!"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "type": "translate",
+      "question": "Drop the knife!",
+      "answer": {
+        "correct": [
+          "Släpp kniven!"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Släppa, släpp: the stem with no -a.",
+      "id": "s1a",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Throw it away!",
+      "answer": {
+        "correct": [
+          "Släng den!"
+        ]
+      },
+      "alt_answers": [
+        "Släng bort den!",
+        "Släng det!",
+        "Släng bort det!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Den for an en-word, det for an ett-word. Släng bort adds the meaning away.",
+      "id": "s1b",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Say something!",
+      "answer": {
+        "correct": [
+          "Säg något!"
+        ]
+      },
+      "alt_answers": [
+        "Säg nåt!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Säga is a wildcard, but the imperative is the stem: säg.",
+      "id": "s1c",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Don't let go!",
+      "answer": {
+        "correct": [
+          "Släpp inte!"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte comes after the imperative.",
+      "id": "s1d",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Don't throw the bread away.",
+      "answer": {
+        "correct": [
+          "Släng inte brödet."
+        ]
+      },
+      "alt_answers": [
+        "Släng inte bort brödet."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1e",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Say that you understand!",
+      "answer": {
+        "correct": [
+          "Säg att du förstår!"
+        ]
+      },
+      "alt_answers": [
+        "Säg att ni förstår!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s1f",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Let go of me, or I'll call the police!",
+      "answer": {
+        "correct": [
+          "Släpp mig, annars ringer jag polisen!"
+        ]
+      },
+      "alt_answers": [
+        "Släpp mig, annars ringer jag till polisen!",
+        "Släpp mig, annars ringer jag efter polisen!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "annars = or else",
+      "explanation": "Annars counts as the first element, so the verb comes next: ringer jag.",
+      "id": "s1g",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Don't say anything to the police before the lawyer arrives.",
+      "answer": {
+        "correct": [
+          "Säg ingenting till polisen innan advokaten kommer."
+        ]
+      },
+      "alt_answers": [
+        "Säg inget till polisen innan advokaten kommer.",
+        "Säg inte något till polisen innan advokaten kommer.",
+        "Säg inte nåt till polisen innan advokaten kommer."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the innan clause, the subject comes before the verb: advokaten kommer.",
+      "id": "s1h",
+      "tags": [
+        "permafrost-verb-forms",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The bike was stolen last night.",
+      "answer": {
+        "correct": [
+          "Cykeln stals i natt."
+        ]
+      },
+      "alt_answers": [
+        "Cykeln stals igår kväll.",
+        "Cykeln stals i går kväll.",
+        "Cykeln stals inatt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Stal + s = stals.",
+      "id": "s2a",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The woman was murdered in her home.",
+      "answer": {
+        "correct": [
+          "Kvinnan mördades i sitt hem."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Mördade + s = mördades. Sitt refers back to the subject, kvinnan.",
+      "id": "s2b",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Two cars were stolen.",
+      "answer": {
+        "correct": [
+          "Två bilar stals."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The passive has the same form in the singular and the plural.",
+      "id": "s2c",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "inflect",
+      "question": "Rewrite \"Någon stal pengarna.\" in the passive, without \"någon\".",
+      "answer": {
+        "correct": [
+          "Pengarna stals."
+        ]
+      },
+      "alt_answers": [
+        "Pengarna stals"
+      ],
+      "explanation": "The object pengarna becomes the subject, and stal takes -s.",
+      "id": "s2d",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Was the bike stolen at the station?",
+      "answer": {
+        "correct": [
+          "Stals cykeln vid stationen?"
+        ]
+      },
+      "alt_answers": [
+        "Stals cykeln på stationen?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In a yes/no question the verb comes first, also in the passive.",
+      "id": "s2e",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Bilen ___ i natt.",
+      "answer": {
+        "correct": [
+          "stals"
+        ],
+        "other_options": [
+          "stal",
+          "stjäls",
+          "stulits"
+        ]
+      },
+      "explanation": "Stal + s = stals.",
+      "translation": "The car was stolen last night.",
+      "option_notes": {
+        "stal": "Stal is active: someone stole something. Here the car is the thing stolen, so the verb needs -s.",
+        "stjäls": "Stjäls is the present passive, is stolen. The sentence is about last night.",
+        "stulits": "Stulits is the supine and needs har or hade in front of it."
+      },
+      "id": "s2f",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Last week three bikes were stolen from the station.",
+      "answer": {
+        "correct": [
+          "Förra veckan stals tre cyklar från stationen."
+        ]
+      },
+      "alt_answers": [
+        "Förra veckan stals tre cyklar vid stationen.",
+        "Tre cyklar stals från stationen förra veckan."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After förra veckan, the verb comes second: stals tre cyklar.",
+      "id": "s2g",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The money was stolen while the family was on holiday.",
+      "answer": {
+        "correct": [
+          "Pengarna stals medan familjen var på semester."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Pengarna is plural in Swedish, but the passive verb form is the same.",
+      "id": "s2h",
+      "tags": [
+        "permafrost-verb-forms",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The child is being sick.",
+      "answer": {
+        "correct": [
+          "Barnet kräks."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Kräks is the present of kräkas.",
+      "id": "s3a",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I was sick all night.",
+      "answer": {
+        "correct": [
+          "Jag kräktes hela natten."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The past is kräktes: the stem kräk + te + s.",
+      "id": "s3b",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Hunden kräker på mattan.",
+      "answer": {
+        "correct": [
+          "Hunden kräks på mattan."
+        ]
+      },
+      "explanation": "Kräkas has no form without -s.",
+      "id": "s3c",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Are you going to be sick?",
+      "answer": {
+        "correct": [
+          "Ska du kräkas?"
+        ]
+      },
+      "alt_answers": [
+        "Kommer du att kräkas?",
+        "Måste du kräkas?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After ska, the infinitive kräkas follows.",
+      "id": "s3d",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She is no longer sick when she goes on a boat.",
+      "answer": {
+        "correct": [
+          "Hon kräks inte längre när hon åker båt."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte längre means no longer.",
+      "id": "s3e",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Han mådde illa och ___ i bilen.",
+      "answer": {
+        "correct": [
+          "kräktes"
+        ],
+        "other_options": [
+          "kräkade",
+          "kräks"
+        ]
+      },
+      "explanation": "Kräkas, kräks, kräktes, kräkts.",
+      "translation": "He felt ill and was sick in the car.",
+      "option_notes": {
+        "kräkade": "Kräkas is in the split cluster, -te half, and it always keeps the -s.",
+        "kräks": "Kräks is the present. Mådde shows the sentence is in the past."
+      },
+      "id": "s3f",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He felt ill and was sick before the plane landed.",
+      "answer": {
+        "correct": [
+          "Han mådde illa och kräktes innan planet landade."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the innan clause the subject comes first: planet landade.",
+      "id": "s3g",
+      "tags": [
+        "permafrost-verb-forms",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He sat down at the table.",
+      "answer": {
+        "correct": [
+          "Han satte sig vid bordet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Sätta sig, satte sig: to sit down.",
+      "id": "s4a",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "They got into the car.",
+      "answer": {
+        "correct": [
+          "De satte sig i bilen."
+        ]
+      },
+      "alt_answers": [
+        "Dom satte sig i bilen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Swedish describes getting into a car as sitting down in it.",
+      "id": "s4b",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "I put the key in the lock. (past)",
+      "answer": {
+        "correct": [
+          "Jag satte nyckeln i låset."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The key is then fixed in the lock, so the verb is sätta.",
+      "id": "s4c",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Hon kom in och ___ sig i soffan.",
+      "answer": {
+        "correct": [
+          "satte"
+        ],
+        "other_options": [
+          "satt",
+          "sätte"
+        ]
+      },
+      "explanation": "Sätta sig, satte sig.",
+      "translation": "She came in and sat down on the sofa.",
+      "option_notes": {
+        "satt": "Satt is the past of sitta: she was sitting. Here she sits down, so use satte sig.",
+        "sätte": "Sätta is a wildcard. The past is satte, with a."
+      },
+      "id": "s4d",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Sit down!",
+      "answer": {
+        "correct": [
+          "Sätt dig!"
+        ]
+      },
+      "alt_answers": [
+        "Sätt er!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Sätt is the stem of sätta. Use er for more than one person.",
+      "id": "s4e",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the police arrived, everyone sat down.",
+      "answer": {
+        "correct": [
+          "När polisen kom satte sig alla."
+        ]
+      },
+      "alt_answers": [
+        "När polisen kom satte alla sig."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After the när clause, the main verb comes next: satte.",
+      "id": "s4f",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She sat down next to me and said nothing.",
+      "answer": {
+        "correct": [
+          "Hon satte sig bredvid mig och sa ingenting."
+        ]
+      },
+      "alt_answers": [
+        "Hon satte sig bredvid mig och sa inget.",
+        "Hon satte sig bredvid mig och sa inte något.",
+        "Hon satte sig bredvid mig och sade ingenting.",
+        "Hon satte sig bredvid mig och sade inget.",
+        "Hon satte sig bredvid mig och sa inte nåt.",
+        "Hon satte sig bredvid mig och sade inte något.",
+        "Hon satte sig bredvid mig och sade inte nåt."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4g",
+      "tags": [
+        "permafrost-verb-forms",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The snow is melting.",
+      "answer": {
+        "correct": [
+          "Snön smälter."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Smälta drops -a and adds -er in the present.",
+      "id": "s5a",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The ice melted in one day.",
+      "answer": {
+        "correct": [
+          "Isen smälte på en dag."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The stem smält ends in t, so the past is smälte.",
+      "id": "s5b",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "inflect",
+      "question": "Change \"att smälta\" to the simple past.",
+      "answer": {
+        "correct": [
+          "smälte"
+        ]
+      },
+      "explanation": "Split cluster, -te half. The t is written only once.",
+      "id": "s5c",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Vittnet uppgivde att hon hade sett en bil.",
+      "answer": {
+        "correct": [
+          "Vittnet uppgav att hon hade sett en bil."
+        ]
+      },
+      "explanation": "Uppge has the forms of ge: ge, gav, gett. So uppge, uppgav, uppgett.",
+      "id": "s5d",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The man states that he was at home.",
+      "answer": {
+        "correct": [
+          "Mannen uppger att han var hemma."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Ge, ger: uppge, uppger.",
+      "id": "s5e",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Has the snow melted?",
+      "answer": {
+        "correct": [
+          "Har snön smält?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The supine is smält, with one t.",
+      "id": "s5f",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Yesterday the witness stated that she had heard two voices.",
+      "answer": {
+        "correct": [
+          "Igår uppgav vittnet att hon hade hört två röster."
+        ]
+      },
+      "alt_answers": [
+        "Igår uppgav vittnet att hon hörde två röster.",
+        "Vittnet uppgav igår att hon hade hört två röster.",
+        "I går uppgav vittnet att hon hade hört två röster.",
+        "I går uppgav vittnet att hon hörde två röster.",
+        "Vittnet uppgav i går att hon hade hört två röster."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After igår, the verb comes before the subject: uppgav vittnet.",
+      "id": "s5g",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the ice melted, the police found a car in the lake.",
+      "answer": {
+        "correct": [
+          "När isen smälte hittade polisen en bil i sjön."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After the när clause, the main verb comes next: hittade polisen.",
+      "id": "s5h",
+      "tags": [
+        "permafrost-verb-forms",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Let him go!",
+      "answer": {
+        "correct": [
+          "Släpp honom!"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6a",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Tell me what you know!",
+      "answer": {
+        "correct": [
+          "Säg vad du vet!"
+        ]
+      },
+      "alt_answers": [
+        "Berätta vad du vet!",
+        "Säg vad ni vet!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Säg is the imperative of säga.",
+      "id": "s6b",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police stated that the car was stolen during the night.",
+      "answer": {
+        "correct": [
+          "Polisen uppgav att bilen stals under natten."
+        ]
+      },
+      "alt_answers": [
+        "Polisen uppgav att bilen hade stulits under natten."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6c",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Don't throw the note away!",
+      "answer": {
+        "correct": [
+          "Släng inte lappen!"
+        ]
+      },
+      "alt_answers": [
+        "Släng inte bort lappen!"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6d",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Did she sit down?",
+      "answer": {
+        "correct": [
+          "Satte hon sig?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In a question, the verb comes first and sig comes after the subject.",
+      "id": "s6e",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the snow melted, they found the bike that was stolen.",
+      "answer": {
+        "correct": [
+          "När snön smälte hittade de cykeln som stals."
+        ]
+      },
+      "alt_answers": [
+        "När snön smälte hittade de cykeln som hade stulits.",
+        "När snön smälte hittade dom cykeln som stals.",
+        "När snön smälte hittade dom cykeln som hade stulits."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6f",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He sat down because he thought he was going to be sick.",
+      "answer": {
+        "correct": [
+          "Han satte sig eftersom han trodde att han skulle kräkas."
+        ]
+      },
+      "alt_answers": [
+        "Han satte sig ner eftersom han trodde att han skulle kräkas."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s6g",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The witness stated that the man threw the knife into the lake.",
+      "answer": {
+        "correct": [
+          "Vittnet uppgav att mannen slängde kniven i sjön."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Slänga, slängde: split cluster, -de half.",
+      "id": "s6h",
+      "tags": [
+        "permafrost-verb-forms",
+        "s6"
+      ]
+    }
+  ]
+}

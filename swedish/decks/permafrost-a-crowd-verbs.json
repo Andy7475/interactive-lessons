@@ -1,0 +1,1065 @@
+{
+  "deck": {
+    "id": "lesson-permafrost-a-crowd-verbs",
+    "title": "Lesson: Permafrost, new -a crowd verbs",
+    "description": "Ten -a crowd verbs from the film Permafrost: forska, skydda, vägra, skåla, mörda, identifiera, förvara, invänta, välkomna and klaffa.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "verbs",
+      "permafrost"
+    ]
+  },
+  "notes": [
+    {
+      "title": "Summary",
+      "body": "All ten verbs are in the -a crowd. The stem is the whole infinitive, so the forms are regular.\nforska, forskar, forskade, forskat\nidentifiera, identifierar, identifierade, identifierat\n\nHan vägrade svara. (He refused to answer.)\nVi inväntar svar. (We are waiting for an answer.) Invänta has no på.\nDet klaffade inte. (It didn't work out.)\n\nYour subtitle tool listed one verb as \"välkomn\". The full verb is välkomna, to welcome."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "forskar, skyddar, vägrar",
+        "body": "Read these sentences. Look at the end of each verb.",
+        "examples": [
+          {
+            "sv": "Hon forskar på permafrost vid universitetet.",
+            "en": "She does research on permafrost at the university."
+          },
+          {
+            "sv": "Vi forskar om hur isen förändras.",
+            "en": "We are researching how the ice is changing."
+          },
+          {
+            "sv": "Handskarna skyddar händerna.",
+            "en": "The gloves protect the hands."
+          },
+          {
+            "sv": "Polisen skyddar vittnet.",
+            "en": "The police are protecting the witness."
+          },
+          {
+            "sv": "Han vägrar svara på frågan.",
+            "en": "He refuses to answer the question."
+          },
+          {
+            "sv": "Barnen vägrar gå och lägga sig.",
+            "en": "The children refuse to go to bed."
+          }
+        ],
+        "notice": {
+          "question": "What ending do forskar, skyddar and vägrar have, and what is left when you remove the -r?",
+          "answer": "Each one ends in -ar. Without the -r you have the whole infinitive: forska, skydda, vägra. These are -a crowd verbs. The stem is the whole infinitive, and the present is the stem + r. After vägra, the next verb is an infinitive, with or without att."
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h"
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "skålade, mördade, identifierade",
+        "body": "These sentences are in the past. Look at the end of each verb.",
+        "examples": [
+          {
+            "sv": "Vi skålade för bruden och brudgummen.",
+            "en": "We drank a toast to the bride and groom."
+          },
+          {
+            "sv": "Alla skålade när klockan slog tolv.",
+            "en": "Everyone raised their glasses when the clock struck twelve."
+          },
+          {
+            "sv": "Någon mördade honom i hans eget hem.",
+            "en": "Someone murdered him in his own home."
+          },
+          {
+            "sv": "Polisen identifierade mannen på en timme.",
+            "en": "The police identified the man in an hour."
+          },
+          {
+            "sv": "Han forskade i tjugo år.",
+            "en": "He did research for twenty years."
+          },
+          {
+            "sv": "Hon vägrade svara på frågorna.",
+            "en": "She refused to answer the questions."
+          }
+        ],
+        "notice": {
+          "question": "What ending does the past tense have in skålade, mördade and identifierade?",
+          "answer": "-ade. In the -a crowd the past is the stem + de, and the stem already ends in -a. Every verb that ends in -era, such as identifiera, is in the -a crowd. The supine is the stem + t: har skålat, har mördat, har identifierat."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about a party or celebration you went to. Say who people toasted and what someone refused to do.",
+          "checklist": [
+            "Do the past forms end in -ade: skålade, vägrade?",
+            "After a fronted time phrase, does the verb come before the subject?",
+            "After vägrade, is the next verb an infinitive?"
+          ],
+          "model": "Förra sommaren var jag på ett bröllop i Kent. Vi skålade för bruden och brudgummen. Min dotter vägrade dansa, men hon åt mycket tårta. Klockan ett skålade alla en sista gång."
+        }
+      },
+      {
+        "id": "s3",
+        "title": "förvarar, inväntar, välkomnar",
+        "body": "These three verbs are more formal than the words you would use at home. Compare inväntar with väntar på.",
+        "examples": [
+          {
+            "sv": "Vi förvarar proverna i frysen.",
+            "en": "We keep the samples in the freezer."
+          },
+          {
+            "sv": "Var förvarar du dina papper?",
+            "en": "Where do you keep your papers?"
+          },
+          {
+            "sv": "Vi inväntar svar från labbet.",
+            "en": "We are waiting for an answer from the lab."
+          },
+          {
+            "sv": "Polisen inväntade förstärkning.",
+            "en": "The police waited for back-up."
+          },
+          {
+            "sv": "Hon välkomnade gästerna vid dörren.",
+            "en": "She welcomed the guests at the door."
+          },
+          {
+            "sv": "Vi vill välkomna vår nya kollega.",
+            "en": "We want to welcome our new colleague."
+          }
+        ],
+        "notice": {
+          "question": "Compare inväntar svar with väntar på svar. What is missing after inväntar?",
+          "answer": "På is missing. Invänta has the same meaning as vänta på, and the object comes directly after it. Förvara means to keep or store. Välkomna means to welcome. All three are formal and common in official language and the news. All three are -a crowd verbs."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g",
+          "s3h"
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "klaffar",
+        "body": "Klaffa is an informal verb. Look at what the subject is in each sentence.",
+        "examples": [
+          {
+            "sv": "Det klaffade inte den här gången.",
+            "en": "It didn't work out this time."
+          },
+          {
+            "sv": "Allt klaffade och vi kom fram i tid.",
+            "en": "Everything worked out and we arrived on time."
+          },
+          {
+            "sv": "Om tiderna klaffar kan vi ses på fredag.",
+            "en": "If the times fit, we can meet on Friday."
+          },
+          {
+            "sv": "Hans berättelse klaffar inte med vad vittnet sa.",
+            "en": "His story doesn't match what the witness said."
+          },
+          {
+            "sv": "Det måste klaffa varje gång.",
+            "en": "It has to work every time."
+          }
+        ],
+        "notice": {
+          "question": "What kind of subject does klaffa have in these sentences?",
+          "answer": "A thing, a plan or a time: det, allt, tiderna, berättelsen. Klaffa means that things fit together or happen as planned. Klaffa med means to match. It is an -a crowd verb: klaffar, klaffade, klaffat."
+        },
+        "practice": [
+          "s4a",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4f",
+          "s4g"
+        ],
+        "write": {
+          "prompt": "Write three or four sentences about a trip or a project where something worked out, or did not.",
+          "checklist": [
+            "Is the subject of klaffa a thing, a plan or a time?",
+            "Does inte come after klaffade in a main clause?",
+            "After a fronted phrase, does the verb come second?"
+          ],
+          "model": "Förra veckan skulle jag åka till London för ett möte. Tåget var sent, men allt klaffade ändå. Mötet började tio minuter senare än planerat, så jag kom i tid. På vägen hem klaffade ingenting."
+        }
+      },
+      {
+        "id": "s5",
+        "title": "All ten verbs",
+        "body": "These sentences are of the kind you find in a news report. Each one has at least one verb from this lesson.",
+        "examples": [
+          {
+            "sv": "Forskarna vägrade uttala sig innan polisen hade identifierat kroppen.",
+            "en": "The researchers refused to comment before the police had identified the body."
+          },
+          {
+            "sv": "Familjen välkomnade beslutet att skydda området.",
+            "en": "The family welcomed the decision to protect the area."
+          },
+          {
+            "sv": "Polisen förvarar bevisen i ett låst rum.",
+            "en": "The police keep the evidence in a locked room."
+          },
+          {
+            "sv": "Vi inväntar fortfarande svar från labbet.",
+            "en": "We are still waiting for an answer from the lab."
+          },
+          {
+            "sv": "Efter rättegången skålade familjen för advokaten.",
+            "en": "After the trial the family drank a toast to the lawyer."
+          }
+        ],
+        "notice": {
+          "question": "Which verbs are in the past, and how can you tell?",
+          "answer": "Vägrade, hade identifierat, välkomnade and skålade. The past ends in -ade and the supine in -at, because all these verbs are in the -a crowd. After vägrade and inväntar, the next word follows directly: vägrade uttala sig, inväntar svar."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5f",
+          "s5g",
+          "s5h",
+          "s5i"
+        ],
+        "write": {
+          "prompt": "Write a short news report of four or five sentences about an invented crime or a research discovery. Use at least four verbs from this lesson.",
+          "checklist": [
+            "Do the past forms end in -ade?",
+            "After a fronted phrase or clause, does the verb come second?",
+            "Is there no att after vill, måste or ska?",
+            "Does invänta have no på after it?"
+          ],
+          "model": "I går identifierade polisen en man som hade försvunnit i oktober. Familjen vägrade prata med journalisterna. Polisen inväntar nu svar från labbet. Forskare vid universitetet hjälper polisen med utredningen."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "type": "translate",
+      "question": "She refuses to answer the question.",
+      "answer": {
+        "correct": [
+          "Hon vägrar svara på frågan."
+        ]
+      },
+      "alt_answers": [
+        "Hon vägrar att svara på frågan."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Vägrar is the stem vägra + r. The next verb, svara, is an infinitive.",
+      "id": "s1a",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The helmet protects the head.",
+      "answer": {
+        "correct": [
+          "Hjälmen skyddar huvudet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "hjälmen = the helmet",
+      "explanation": "Skyddar is the stem skydda + r. Swedish uses the definite form for the part of the body: huvudet.",
+      "id": "s1b",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He does research on permafrost.",
+      "answer": {
+        "correct": [
+          "Han forskar på permafrost."
+        ]
+      },
+      "alt_answers": [
+        "Han forskar om permafrost."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Forska på and forska om both mean to research a subject.",
+      "id": "s1c",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "They don't protect the witnesses.",
+      "answer": {
+        "correct": [
+          "De skyddar inte vittnena."
+        ]
+      },
+      "alt_answers": [
+        "Dom skyddar inte vittnena."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "ett vittne, vittnena",
+      "explanation": "Inte comes immediately after the verb in a main clause.",
+      "id": "s1d",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Do you do research on the climate?",
+      "answer": {
+        "correct": [
+          "Forskar du på klimatet?"
+        ]
+      },
+      "alt_answers": [
+        "Forskar du om klimatet?",
+        "Forskar ni på klimatet?",
+        "Forskar ni om klimatet?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In a yes/no question the verb comes first.",
+      "id": "s1e",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Today the police are protecting the witness.",
+      "answer": {
+        "correct": [
+          "Idag skyddar polisen vittnet."
+        ]
+      },
+      "alt_answers": [
+        "Polisen skyddar vittnet idag.",
+        "I dag skyddar polisen vittnet.",
+        "Polisen skyddar vittnet i dag."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After a fronted time phrase, the verb comes second and the subject after it: skyddar polisen.",
+      "id": "s1f",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She refuses to talk to the police because she is afraid.",
+      "answer": {
+        "correct": [
+          "Hon vägrar prata med polisen eftersom hon är rädd."
+        ]
+      },
+      "alt_answers": [
+        "Hon vägrar att prata med polisen eftersom hon är rädd.",
+        "Hon vägrar prata med polisen för att hon är rädd."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the eftersom clause, the subject comes before the verb: hon är.",
+      "id": "s1g",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "My sister researches the ice in the Arctic, and she travels there every summer.",
+      "answer": {
+        "correct": [
+          "Min syster forskar om isen i Arktis, och hon reser dit varje sommar."
+        ]
+      },
+      "alt_answers": [
+        "Min syster forskar på isen i Arktis, och hon reser dit varje sommar.",
+        "Min syster forskar om isen i Arktis och reser dit varje sommar."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "the Arctic = Arktis",
+      "explanation": "Dit means to there. Där means in that place.",
+      "id": "s1h",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s1"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "They drank a toast to the bride.",
+      "answer": {
+        "correct": [
+          "De skålade för bruden."
+        ]
+      },
+      "alt_answers": [
+        "Dom skålade för bruden."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Skåla, skålade: the stem + de.",
+      "id": "s2a",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police identified the woman.",
+      "answer": {
+        "correct": [
+          "Polisen identifierade kvinnan."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "All verbs ending in -era are in the -a crowd: identifierade.",
+      "id": "s2b",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "He refused to answer. (past)",
+      "answer": {
+        "correct": [
+          "Han vägrade svara."
+        ]
+      },
+      "alt_answers": [
+        "Han vägrade att svara."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Vägra, vägrade.",
+      "id": "s2c",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "We didn't drink a toast.",
+      "answer": {
+        "correct": [
+          "Vi skålade inte."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Inte comes after the verb.",
+      "id": "s2d",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Who murdered him?",
+      "answer": {
+        "correct": [
+          "Vem mördade honom?"
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "When vem is the subject, the verb comes straight after it.",
+      "id": "s2e",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Last year she did research on permafrost in Sweden.",
+      "answer": {
+        "correct": [
+          "Förra året forskade hon på permafrost i Sverige."
+        ]
+      },
+      "alt_answers": [
+        "Förra året forskade hon om permafrost i Sverige.",
+        "Hon forskade på permafrost i Sverige förra året."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After the fronted phrase förra året, the verb comes before the subject: forskade hon.",
+      "id": "s2f",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police have identified the man who murdered her.",
+      "answer": {
+        "correct": [
+          "Polisen har identifierat mannen som mördade henne."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "The supine of an -a crowd verb is the stem + t: identifierat.",
+      "id": "s2g",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "When the clock struck twelve, everyone drank a toast.",
+      "answer": {
+        "correct": [
+          "När klockan slog tolv skålade alla."
+        ]
+      },
+      "alt_answers": [
+        "Alla skålade när klockan slog tolv."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "slå, slog = strike, struck",
+      "explanation": "A när clause at the start counts as the first element, so the main verb comes next: skålade alla.",
+      "id": "s2h",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s2"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "We are waiting for an answer from the police.",
+      "answer": {
+        "correct": [
+          "Vi inväntar svar från polisen."
+        ]
+      },
+      "alt_answers": [
+        "Vi väntar på svar från polisen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Invänta takes the object directly, with no på.",
+      "id": "s3a",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Where do you keep the keys?",
+      "answer": {
+        "correct": [
+          "Var förvarar du nycklarna?"
+        ]
+      },
+      "alt_answers": [
+        "Var förvarar ni nycklarna?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Var asks about a place. The verb comes second, after var.",
+      "id": "s3b",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She welcomed the guests.",
+      "answer": {
+        "correct": [
+          "Hon välkomnade gästerna."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Välkomna, välkomnade.",
+      "id": "s3c",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "mc",
+      "question": "Vi ___ svar från labbet.",
+      "answer": {
+        "correct": [
+          "inväntar"
+        ],
+        "other_options": [
+          "inväntar på",
+          "väntar"
+        ]
+      },
+      "explanation": "Invänta has the same meaning as vänta på.",
+      "translation": "We are waiting for an answer from the lab.",
+      "option_notes": {
+        "inväntar på": "Invänta takes its object directly. There is no på after it.",
+        "väntar": "Vänta needs på before the object: Vi väntar på svar."
+      },
+      "id": "s3d",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "correct",
+      "question": "Vi inväntade på förstärkning.",
+      "answer": {
+        "correct": [
+          "Vi inväntade förstärkning."
+        ]
+      },
+      "explanation": "Invänta takes the object directly. Remove på.",
+      "id": "s3e",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "They don't keep the samples in the freezer.",
+      "answer": {
+        "correct": [
+          "De förvarar inte proverna i frysen."
+        ]
+      },
+      "alt_answers": [
+        "Dom förvarar inte proverna i frysen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "ett prov, proverna; frysen = the freezer",
+      "explanation": "Inte comes after the verb in a main clause.",
+      "id": "s3f",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Tomorrow we will welcome our new colleague.",
+      "answer": {
+        "correct": [
+          "I morgon ska vi välkomna vår nya kollega."
+        ]
+      },
+      "alt_answers": [
+        "I morgon välkomnar vi vår nya kollega.",
+        "Vi ska välkomna vår nya kollega i morgon.",
+        "Imorgon ska vi välkomna vår nya kollega.",
+        "Imorgon välkomnar vi vår nya kollega.",
+        "Vi ska välkomna vår nya kollega imorgon."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After the fronted phrase i morgon, the verb comes second: ska vi.",
+      "id": "s3g",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police waited for back-up before they went into the house.",
+      "answer": {
+        "correct": [
+          "Polisen inväntade förstärkning innan de gick in i huset."
+        ]
+      },
+      "alt_answers": [
+        "Polisen väntade på förstärkning innan de gick in i huset.",
+        "Polisen inväntade förstärkning innan dom gick in i huset.",
+        "Polisen väntade på förstärkning innan dom gick in i huset."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In the innan clause, the subject comes before the verb: de gick.",
+      "id": "s3h",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s3"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "It didn't work out.",
+      "answer": {
+        "correct": [
+          "Det klaffade inte."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Klaffa, klaffade. Inte comes after the verb.",
+      "id": "s4a",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Everything worked out.",
+      "answer": {
+        "correct": [
+          "Allt klaffade."
+        ]
+      },
+      "alt_answers": [
+        "Allting klaffade."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s4b",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Did everything work out?",
+      "answer": {
+        "correct": [
+          "Klaffade allt?"
+        ]
+      },
+      "alt_answers": [
+        "Klaffade allting?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In a yes/no question the verb comes first.",
+      "id": "s4c",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Her story doesn't match the facts.",
+      "answer": {
+        "correct": [
+          "Hennes berättelse klaffar inte med fakta."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "fakta = the facts",
+      "explanation": "Klaffa med means to match.",
+      "id": "s4d",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Yesterday nothing worked out.",
+      "answer": {
+        "correct": [
+          "Igår klaffade ingenting."
+        ]
+      },
+      "alt_answers": [
+        "Igår klaffade inget.",
+        "Ingenting klaffade igår.",
+        "Inget klaffade igår.",
+        "I går klaffade ingenting.",
+        "I går klaffade inget.",
+        "Ingenting klaffade i går.",
+        "Inget klaffade i går."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After igår, the verb comes before the subject: klaffade ingenting.",
+      "id": "s4e",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If everything works out, we will arrive at eight.",
+      "answer": {
+        "correct": [
+          "Om allt klaffar kommer vi fram klockan åtta."
+        ]
+      },
+      "alt_answers": [
+        "Om allt klaffar är vi framme klockan åtta.",
+        "Om allt klaffar kommer vi fram vid åtta."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "An om clause at the start counts as the first element, so the main verb comes next: kommer vi.",
+      "id": "s4f",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The plan has to work, because we only have one chance.",
+      "answer": {
+        "correct": [
+          "Planen måste klaffa eftersom vi bara har en chans."
+        ]
+      },
+      "alt_answers": [
+        "Planen måste klaffa för vi har bara en chans."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "In an eftersom clause, bara comes before the verb: vi bara har.",
+      "id": "s4g",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s4"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The researchers refused to comment.",
+      "answer": {
+        "correct": [
+          "Forskarna vägrade uttala sig."
+        ]
+      },
+      "alt_answers": [
+        "Forskarna vägrade att uttala sig."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "uttala sig = to comment",
+      "id": "s5a",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police keep the evidence in a locked room.",
+      "answer": {
+        "correct": [
+          "Polisen förvarar bevisen i ett låst rum."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "hint": "bevisen = the evidence",
+      "id": "s5b",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "Have the police identified the man yet?",
+      "answer": {
+        "correct": [
+          "Har polisen identifierat mannen än?"
+        ]
+      },
+      "alt_answers": [
+        "Har polisen identifierat mannen ännu?"
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Polisen is singular in Swedish. Än and ännu both mean yet.",
+      "id": "s5c",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "We didn't welcome the decision.",
+      "answer": {
+        "correct": [
+          "Vi välkomnade inte beslutet."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "id": "s5d",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "After the meeting we drank a toast to the new boss.",
+      "answer": {
+        "correct": [
+          "Efter mötet skålade vi för den nya chefen."
+        ]
+      },
+      "alt_answers": [
+        "Efter mötet skålade vi för den nye chefen."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "After efter mötet, the verb comes before the subject.",
+      "id": "s5e",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The family wants to protect the children from the journalists.",
+      "answer": {
+        "correct": [
+          "Familjen vill skydda barnen från journalisterna."
+        ]
+      },
+      "alt_answers": [
+        "Familjen vill skydda barnen mot journalisterna."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Vill is a modal verb, so skydda follows with no att.",
+      "id": "s5f",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "She refused to say anything, because she was waiting for her lawyer.",
+      "answer": {
+        "correct": [
+          "Hon vägrade säga något eftersom hon inväntade sin advokat."
+        ]
+      },
+      "alt_answers": [
+        "Hon vägrade att säga något eftersom hon inväntade sin advokat.",
+        "Hon vägrade säga något eftersom hon väntade på sin advokat.",
+        "Hon vägrade säga nåt eftersom hon inväntade sin advokat.",
+        "Hon vägrade att säga nåt eftersom hon inväntade sin advokat.",
+        "Hon vägrade säga nåt eftersom hon väntade på sin advokat."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Sin refers back to the subject, hon.",
+      "id": "s5g",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "The police never identified the man who murdered her.",
+      "answer": {
+        "correct": [
+          "Polisen identifierade aldrig mannen som mördade henne."
+        ]
+      },
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Aldrig comes in the same position as inte.",
+      "id": "s5h",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    },
+    {
+      "type": "translate",
+      "question": "If everything works out, the researchers will start next week.",
+      "answer": {
+        "correct": [
+          "Om allt klaffar börjar forskarna nästa vecka."
+        ]
+      },
+      "alt_answers": [
+        "Om allt klaffar ska forskarna börja nästa vecka.",
+        "Om allt klaffar kommer forskarna att börja nästa vecka."
+      ],
+      "question_lang": "en",
+      "answer_lang": "sv",
+      "explanation": "Swedish often uses the present for a planned future event: börjar.",
+      "id": "s5i",
+      "tags": [
+        "permafrost-a-crowd-verbs",
+        "s5"
+      ]
+    }
+  ]
+}
