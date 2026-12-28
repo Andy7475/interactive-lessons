@@ -48,6 +48,13 @@
       "title": "Lesson: Permafrost, small words",
       "description": "Short words from the film Permafrost: inte ens, inte heller, aning, upp and uppe, bakåt, the -t adverb, adjectives such as fri, färdig and tokig, and nouns such as fara, fart and kaos.",
       "level": "B1"
+    },
+    {
+      "file": "word-order-practice.json",
+      "id": "lesson-word-order-practice",
+      "title": "Lesson: word order in practice",
+      "description": "Practice on Swedish word order: long first elements, fronted clauses, conjunctions that do not count, indirect questions, inte in subordinate clauses, and pronouns before inte.",
+      "level": "B1"
     }
   ]
 }
