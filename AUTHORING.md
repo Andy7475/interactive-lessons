@@ -172,6 +172,8 @@ Exercise blocks that follow each other before the `tests` block are parts of **o
 
 `+` marks the correct answer. Use exactly one. Each answer and explanation can contain inline Markdown such as `` `code` ``. Write the question as text above the block.
 
+A lesson can have only text and questions. The page does not load Python for a lesson that has no `python example` block and no exercise.
+
 ### Code exercise
 
 ````markdown
