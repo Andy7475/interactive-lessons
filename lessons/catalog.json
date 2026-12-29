@@ -179,6 +179,18 @@
           "description": "Write an R2RML mapping and SHACL shapes for a web shop database. 12 checks cover all four lessons."
         }
       ]
+    },
+    {
+      "id": "etymology",
+      "title": "Etymology: the history of words",
+      "description": "Where words come from, how they change, and how to test a story about a word's origin. Questions only, no code.",
+      "lessons": [
+        {
+          "id": "etymology/01-word-histories",
+          "title": "1. Etymology 101: where words come from",
+          "description": "Reading a dictionary entry, inherited and borrowed words, word parts, sound changes, meaning changes, and false origin stories."
+        }
+      ]
     }
   ]
 }

@@ -660,11 +660,16 @@
     $("#course-title").textContent = course ? course.title : "";
     $("#lesson-title").textContent = lesson.title;
 
-    // Packages: a name from the Pyodide distribution, or a path to a wheel relative to the site root.
-    const packages = lesson.packages.map((p) => (p.includes("/") || p.endsWith(".whl") ? resolveUrl(p, location.href) : p));
-    const files = lesson.files.map((f) => ({ name: f.split("/").pop(), url: resolveUrl(f, lessonUrl) }));
-    runner = new PythonRunner({ packages, files, onStatus: setPythonStatus });
-    runner.ready.catch(() => {});
+    // A lesson that has only text and questions does not need Python, so do not download it.
+    if (lesson.steps.some((s) => s.blocks.some((b) => b.type === "example" || b.type === "exercise"))) {
+      // Packages: a name from the Pyodide distribution, or a path to a wheel relative to the site root.
+      const packages = lesson.packages.map((p) => (p.includes("/") || p.endsWith(".whl") ? resolveUrl(p, location.href) : p));
+      const files = lesson.files.map((f) => ({ name: f.split("/").pop(), url: resolveUrl(f, lessonUrl) }));
+      runner = new PythonRunner({ packages, files, onStatus: setPythonStatus });
+      runner.ready.catch(() => {});
+    } else {
+      $("#python-status").hidden = true;
+    }
 
     if (course) await loadGlossary();
 

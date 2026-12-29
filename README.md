@@ -11,6 +11,7 @@ Progress and your code are saved in the browser's local storage. They are not se
 - **Python imports, paths and pytest.** What Python does when it imports a module, the working folder, relative imports, project layout, and how pytest finds your code.
 - **R2RML and SHACL: from tables to checked RDF.** Map relational tables to RDF with R2RML, check the RDF with SHACL shapes, and read validation reports. The mapping and shapes files are edited in boxes with syntax highlighting.
 - **Unicode, character encodings and text in many languages.** Bits, bytes and code points, UTF-8 and UTF-16, decoding errors and mojibake, the `unicodedata` module, emoji and grapheme clusters, and regular expressions for any language.
+- **Etymology: the history of words.** How to read an etymological dictionary, how words are borrowed and how they change, and how to test a story about a word's origin. Questions only, no code.
 
 ## Swedish lessons
 
