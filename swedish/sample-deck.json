@@ -74,6 +74,7 @@
           "i1",
           "c1",
           "b1",
+          "k1",
           "x1"
         ],
         "write": {
@@ -180,6 +181,23 @@
         "Jag gick till affären igår."
       ],
       "explanation": "The verb is second, so jag comes after gick."
+    },
+    {
+      "id": "k1",
+      "type": "columns",
+      "question": "She walked to work because the bus did not come.",
+      "answer": {
+        "correct": [
+          "H Fundament: hon",
+          "H Verb 1: gick",
+          "H Plats: till jobbet",
+          "B Bisatsord: eftersom",
+          "B Subjekt: bussen",
+          "B Satsadverbial: inte",
+          "B Verb 1: kom"
+        ]
+      },
+      "explanation": "In the bisats the subject comes after eftersom, and inte comes before the verb."
     },
     {
       "id": "x1",

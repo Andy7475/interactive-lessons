@@ -1,0 +1,1799 @@
+{
+  "deck": {
+    "id": "lesson-bisats-columns",
+    "title": "Lesson: bisats in columns",
+    "description": "Swedish word order with a colour and a column for each part of the sentence. Place the parts, write in the columns, turn sentences round, then translate. Example sentences by Aso Asinger.",
+    "level": "B1",
+    "tags": [
+      "lesson",
+      "word-order",
+      "bisats"
+    ],
+    "credit": "The Swedish example sentences are from the worksheet \"Ordföljd i bisats\" by Aso Asinger, SFI teacher, Vuxenutbildningen/SFI Knivsta (www.lektion.se). Some of them are turned round here, as the worksheet asks. The lesson format, exercises, English translations, explanations and example answers were made for this trainer by Andy with Claude."
+  },
+  "notes": [
+    {
+      "title": "The order in a bisats",
+      "body": "A bisats starts with a bisatsord. Then come the subject, inte or another satsadverbial, verb 1 and verb 2.\nPer bor inte i Lund eftersom han inte ska studera.\nIn the huvudsats inte comes after bor. In the bisats it comes before ska."
+    },
+    {
+      "title": "The bisats first",
+      "body": "A bisats at the start of the sentence is the fundament of the huvudsats. Verb 1 comes straight after it, and then the subject.\nJag blir ledsen om du inte kommer imorgon.\nOm du inte kommer imorgon blir jag ledsen."
+    }
+  ],
+  "lesson": {
+    "steps": [
+      {
+        "id": "s1",
+        "title": "The bisats comes last",
+        "body": "Each sentence has a huvudsats (main clause) and then a bisats (subordinate clause). The bisats is inside the dashed outline. The colours show the parts of the sentence.",
+        "examples": [
+          {
+            "sv": "Jag åkte till jobbet trots att jag var sjuk.",
+            "en": "I went to work although I was ill.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: åkte",
+              "H Plats: till jobbet",
+              "B Bisatsord: trots att",
+              "B Subjekt: jag",
+              "B Verb 1: var",
+              "B Objekt: sjuk"
+            ]
+          },
+          {
+            "sv": "Han stannar hemma eftersom han har feber.",
+            "en": "He is staying at home because he has a fever.",
+            "parts": [
+              "H Fundament: han",
+              "H Verb 1: stannar",
+              "H Plats: hemma",
+              "B Bisatsord: eftersom",
+              "B Subjekt: han",
+              "B Verb 1: har",
+              "B Objekt: feber"
+            ]
+          },
+          {
+            "sv": "Barnen väntar hemma medan jag studerar i skolan.",
+            "en": "The children are waiting at home while I study at school.",
+            "parts": [
+              "H Fundament: barnen",
+              "H Verb 1: väntar",
+              "H Plats: hemma",
+              "B Bisatsord: medan",
+              "B Subjekt: jag",
+              "B Verb 1: studerar",
+              "B Plats: i skolan"
+            ]
+          },
+          {
+            "sv": "Jag vaknade när väckarklockan ringde.",
+            "en": "I woke up when the alarm clock rang.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: vaknade",
+              "B Bisatsord: när",
+              "B Subjekt: väckarklockan",
+              "B Verb 1: ringde"
+            ]
+          },
+          {
+            "sv": "Jag tror att du kommer från USA.",
+            "en": "I think that you come from the USA.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: tror",
+              "B Bisatsord: att",
+              "B Subjekt: du",
+              "B Verb 1: kommer",
+              "B Plats: från USA"
+            ]
+          }
+        ],
+        "notice": {
+          "question": "What is the first word in each bisats, and which part comes straight after it?",
+          "answer": "Each bisats starts with a bisatsord, such as trots att, eftersom, medan, när or att. The subject comes straight after it, and then the verb."
+        },
+        "practice": [
+          "s1a",
+          "s1b",
+          "s1c",
+          "s1d",
+          "s1e",
+          "s1f",
+          "s1g",
+          "s1h",
+          "s1i"
+        ]
+      },
+      {
+        "id": "s2",
+        "title": "inte in the bisats",
+        "body": "In four of these sentences inte is in the bisats. In one it is in the huvudsats. Compare the position of inte and verb 1.",
+        "examples": [
+          {
+            "sv": "Jag gör det fast jag inte vill.",
+            "en": "I do it although I do not want to.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: gör",
+              "H Objekt: det",
+              "B Bisatsord: fast",
+              "B Subjekt: jag",
+              "B Satsadverbial: inte",
+              "B Verb 1: vill"
+            ]
+          },
+          {
+            "sv": "Jag stannar hemma därför att jag inte mår bra.",
+            "en": "I am staying at home because I am not feeling well.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: stannar",
+              "H Plats: hemma",
+              "B Bisatsord: därför att",
+              "B Subjekt: jag",
+              "B Satsadverbial: inte",
+              "B Verb 1: mår",
+              "B Objekt: bra"
+            ]
+          },
+          {
+            "sv": "Idag tror jag att hon inte tittar på tv.",
+            "en": "Today I think that she is not watching TV.",
+            "parts": [
+              "H Fundament (Tid): idag",
+              "H Verb 1: tror",
+              "H Subjekt: jag",
+              "B Bisatsord: att",
+              "B Subjekt: hon",
+              "B Satsadverbial: inte",
+              "B Verb 1: tittar",
+              "B Objekt: på tv"
+            ]
+          },
+          {
+            "sv": "Föräldrarna vaknade inte när barnet grät.",
+            "en": "The parents did not wake up when the child cried.",
+            "parts": [
+              "H Fundament: föräldrarna",
+              "H Verb 1: vaknade",
+              "H Satsadverbial: inte",
+              "B Bisatsord: när",
+              "B Subjekt: barnet",
+              "B Verb 1: grät"
+            ]
+          },
+          {
+            "sv": "Hon berättade för alla trots att han inte ville.",
+            "en": "She told everyone although he did not want her to.",
+            "parts": [
+              "H Fundament: hon",
+              "H Verb 1: berättade",
+              "H Objekt: för alla",
+              "B Bisatsord: trots att",
+              "B Subjekt: han",
+              "B Satsadverbial: inte",
+              "B Verb 1: ville"
+            ]
+          }
+        ],
+        "notice": {
+          "question": "Is inte before or after verb 1 in the huvudsats? And in the bisats?",
+          "answer": "In the huvudsats inte comes after verb 1: vaknade inte. In the bisats inte comes before verb 1: inte vill. The same is true of aldrig, alltid, ofta and sällan. Swedish schools call this the BIFF rule: i Bisats kommer Inte Före det Finita verbet. The finite verb is verb 1."
+        },
+        "practice": [
+          "s2a",
+          "s2b",
+          "s2c",
+          "s2d",
+          "s2e",
+          "s2f",
+          "s2g",
+          "s2h",
+          "s2i",
+          "s2j"
+        ],
+        "write": {
+          "prompt": "These beginnings are from the worksheet. Finish each sentence with a bisats, and use the word in brackets.\n\nMin gamla faster vet att ... (inte)\nMan kan bli magsjuk om ... (sällan)\nFatima kom sent eftersom ... (inte)\nKalle gifte sig trots att ... (inte)",
+          "checklist": [
+            "Does the subject come straight after att, om, eftersom and trots att?",
+            "Do inte and sällan come before verb 1 in each bisats?"
+          ],
+          "model": "Min gamla faster vet att jag inte äter kött. Man kan bli magsjuk om man sällan tvättar händerna. Fatima kom sent eftersom hon inte hörde väckarklockan. Kalle gifte sig trots att han inte hade några pengar."
+        }
+      },
+      {
+        "id": "s3",
+        "title": "Two verbs in one clause",
+        "body": "Some clauses here have two verbs. Find verb 1 and verb 2, and look at the position of inte.",
+        "examples": [
+          {
+            "sv": "Kvinnan vaknade när barnet började gråta.",
+            "en": "The woman woke up when the child started to cry.",
+            "parts": [
+              "H Fundament: kvinnan",
+              "H Verb 1: vaknade",
+              "B Bisatsord: när",
+              "B Subjekt: barnet",
+              "B Verb 1: började",
+              "B Verb 2: gråta"
+            ]
+          },
+          {
+            "sv": "Sandra sa att hon skulle komma.",
+            "en": "Sandra said that she would come.",
+            "parts": [
+              "H Fundament: Sandra",
+              "H Verb 1: sa",
+              "B Bisatsord: att",
+              "B Subjekt: hon",
+              "B Verb 1: skulle",
+              "B Verb 2: komma"
+            ]
+          },
+          {
+            "sv": "Jag kan hjälpa dig om du är trött.",
+            "en": "I can help you if you are tired.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: kan",
+              "H Verb 2: hjälpa",
+              "H Objekt: dig",
+              "B Bisatsord: om",
+              "B Subjekt: du",
+              "B Verb 1: är",
+              "B Objekt: trött"
+            ]
+          },
+          {
+            "sv": "Vi börjar inte äta förrän alla har kommit.",
+            "en": "We do not start eating until everyone has come.",
+            "parts": [
+              "H Fundament: vi",
+              "H Verb 1: börjar",
+              "H Satsadverbial: inte",
+              "H Verb 2: äta",
+              "B Bisatsord: förrän",
+              "B Subjekt: alla",
+              "B Verb 1: har",
+              "B Verb 2: kommit"
+            ]
+          },
+          {
+            "sv": "Per bor inte i Lund eftersom han inte ska studera.",
+            "en": "Per does not live in Lund because he is not going to study.",
+            "parts": [
+              "H Fundament: Per",
+              "H Verb 1: bor",
+              "H Satsadverbial: inte",
+              "H Plats: i Lund",
+              "B Bisatsord: eftersom",
+              "B Subjekt: han",
+              "B Satsadverbial: inte",
+              "B Verb 1: ska",
+              "B Verb 2: studera"
+            ]
+          }
+        ],
+        "notice": {
+          "question": "Which of the two verbs shows the tense? Where is inte when a clause has two verbs?",
+          "answer": "Verb 1 shows the tense: började, skulle, kan, har. Verb 2 is an infinitive, such as gråta. After har it is the supine, such as kommit. In the huvudsats inte is between the verbs: börjar inte äta. In the bisats inte is before both verbs: inte ska studera."
+        },
+        "practice": [
+          "s3a",
+          "s3b",
+          "s3c",
+          "s3d",
+          "s3e",
+          "s3f",
+          "s3g",
+          "s3h",
+          "s3i",
+          "s3j"
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "The bisats comes first",
+        "body": "These sentences start with the bisats. Look at the two parts that come straight after the dashed outline.",
+        "examples": [
+          {
+            "sv": "När barnet började gråta vaknade föräldrarna.",
+            "en": "When the child started to cry, the parents woke up.",
+            "parts": [
+              "B Bisatsord: när",
+              "B Subjekt: barnet",
+              "B Verb 1: började",
+              "B Verb 2: gråta",
+              "H Verb 1: vaknade",
+              "H Subjekt: föräldrarna"
+            ]
+          },
+          {
+            "sv": "Om solen skiner spelar Kalle fotboll ute.",
+            "en": "If the sun shines, Kalle plays football outdoors.",
+            "parts": [
+              "B Bisatsord: om",
+              "B Subjekt: solen",
+              "B Verb 1: skiner",
+              "H Verb 1: spelar",
+              "H Subjekt: Kalle",
+              "H Objekt: fotboll",
+              "H Plats: ute"
+            ]
+          },
+          {
+            "sv": "När jag inte kan sova, läser jag en bok.",
+            "en": "When I cannot sleep, I read a book.",
+            "parts": [
+              "B Bisatsord: när",
+              "B Subjekt: jag",
+              "B Satsadverbial: inte",
+              "B Verb 1: kan",
+              "B Verb 2: sova,",
+              "H Verb 1: läser",
+              "H Subjekt: jag",
+              "H Objekt: en bok"
+            ]
+          },
+          {
+            "sv": "Medan jag diskar lyssnar jag på radion.",
+            "en": "While I wash up, I listen to the radio.",
+            "parts": [
+              "B Bisatsord: medan",
+              "B Subjekt: jag",
+              "B Verb 1: diskar",
+              "H Verb 1: lyssnar",
+              "H Subjekt: jag",
+              "H Objekt: på radion"
+            ]
+          },
+          {
+            "sv": "Eftersom jag inte mår bra, stannar jag hemma.",
+            "en": "Because I am not feeling well, I am staying at home.",
+            "parts": [
+              "B Bisatsord: eftersom",
+              "B Subjekt: jag",
+              "B Satsadverbial: inte",
+              "B Verb 1: mår",
+              "B Objekt: bra,",
+              "H Verb 1: stannar",
+              "H Subjekt: jag",
+              "H Plats: hemma"
+            ]
+          }
+        ],
+        "notice": {
+          "question": "Which part comes straight after the bisats, and which part comes after that?",
+          "answer": "Verb 1 of the huvudsats comes first, and then the subject. In a huvudsats verb 1 is the second part. The whole bisats counts as one part, the fundament. So verb 1 comes straight after it. The order inside the bisats stays the same."
+        },
+        "practice": [
+          "s4a",
+          "s4b",
+          "s4c",
+          "s4d",
+          "s4e",
+          "s4f",
+          "s4g",
+          "s4h",
+          "s4i",
+          "s4j",
+          "s4k"
+        ],
+        "write": {
+          "prompt": "These beginnings are from the worksheet. Finish each sentence with a huvudsats.\n\nOm det regnar ...\nNär jag är trött ...\nNär jag är ledig ...\nEftersom jag var sjuk ...",
+          "checklist": [
+            "Is verb 1 the first word after the bisats?",
+            "Does the subject come after verb 1?"
+          ],
+          "model": "Om det regnar tar jag bussen. När jag är trött dricker jag kaffe. När jag är ledig brukar jag laga mat. Eftersom jag var sjuk kunde jag inte jobba."
+        }
+      },
+      {
+        "id": "s5",
+        "title": "Everything together",
+        "body": "Here are two sentences, each written in both orders. In the practice, keep the order of the English sentence.",
+        "examples": [
+          {
+            "sv": "Jag blir ledsen om du inte kommer imorgon.",
+            "en": "I will be sad if you do not come tomorrow.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: blir",
+              "H Objekt: ledsen",
+              "B Bisatsord: om",
+              "B Subjekt: du",
+              "B Satsadverbial: inte",
+              "B Verb 1: kommer",
+              "B Tid: imorgon"
+            ]
+          },
+          {
+            "sv": "Om du inte kommer imorgon blir jag ledsen.",
+            "en": "If you do not come tomorrow, I will be sad.",
+            "parts": [
+              "B Bisatsord: om",
+              "B Subjekt: du",
+              "B Satsadverbial: inte",
+              "B Verb 1: kommer",
+              "B Tid: imorgon",
+              "H Verb 1: blir",
+              "H Subjekt: jag",
+              "H Objekt: ledsen"
+            ]
+          },
+          {
+            "sv": "Jag sover mycket när jag är ledig.",
+            "en": "I sleep a lot when I am off work.",
+            "parts": [
+              "H Fundament: jag",
+              "H Verb 1: sover",
+              "H Objekt: mycket",
+              "B Bisatsord: när",
+              "B Subjekt: jag",
+              "B Verb 1: är",
+              "B Objekt: ledig"
+            ]
+          },
+          {
+            "sv": "När jag är ledig sover jag mycket.",
+            "en": "When I am off work, I sleep a lot.",
+            "parts": [
+              "B Bisatsord: när",
+              "B Subjekt: jag",
+              "B Verb 1: är",
+              "B Objekt: ledig",
+              "H Verb 1: sover",
+              "H Subjekt: jag",
+              "H Objekt: mycket"
+            ]
+          }
+        ],
+        "notice": {
+          "question": "Which parts are in a different position when the bisats comes first?",
+          "answer": "Only jag and verb 1 of the huvudsats: jag blir, but blir jag. In the first pair the bisats is om du inte kommer imorgon in both sentences."
+        },
+        "practice": [
+          "s5a",
+          "s5b",
+          "s5c",
+          "s5d",
+          "s5e",
+          "s5f",
+          "s5g",
+          "s5h",
+          "s5i",
+          "s5j"
+        ],
+        "write": {
+          "prompt": "Write four sentences about your week. Each one has a huvudsats and a bisats. Put the bisats first in two of them, and use inte in at least one bisats.",
+          "checklist": [
+            "Does each bisats have the order bisatsord, subject, inte, verb 1?",
+            "When the bisats is first, is verb 1 the first word after it?",
+            "Is verb 2 an infinitive, or a supine after har?"
+          ],
+          "model": "Jag jobbade hemma i måndags eftersom jag hade många möten. När jag var klar gick jag ut. I onsdags lagade jag mat medan min dotter läste läxor. Eftersom hon inte ville äta fisk gjorde jag pannkakor."
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "s1a",
+      "type": "columns",
+      "question": "He is staying at home because he has a fever.",
+      "answer": {
+        "correct": [
+          "H Fundament: han",
+          "H Verb 1: stannar",
+          "H Plats: hemma",
+          "B Bisatsord: eftersom",
+          "B Subjekt: han",
+          "B Verb 1: har",
+          "B Objekt: feber"
+        ]
+      },
+      "explanation": "In the bisats the subject han comes straight after eftersom. The verb har comes after the subject.",
+      "tags": [
+        "s1",
+        "place"
+      ]
+    },
+    {
+      "id": "s1b",
+      "type": "columns",
+      "question": "I sleep a lot when I am off work.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: sover",
+          "H Objekt: mycket",
+          "B Bisatsord: när",
+          "B Subjekt: jag",
+          "B Verb 1: är",
+          "B Objekt: ledig"
+        ]
+      },
+      "hint": "Ledig means off work.",
+      "explanation": "Mycket is an adverb, so it is in the column Objekt with the adjectives and adverbs. In the bisats the order is när, jag, är.",
+      "tags": [
+        "s1",
+        "place"
+      ]
+    },
+    {
+      "id": "s1c",
+      "type": "columns",
+      "question": "He says that he is tired.",
+      "answer": {
+        "correct": [
+          "H Fundament: han",
+          "H Verb 1: säger",
+          "B Bisatsord: att",
+          "B Subjekt: han",
+          "B Verb 1: är",
+          "B Objekt: trött"
+        ]
+      },
+      "explanation": "The bisats starts with att. The subject comes next, then the verb.",
+      "tags": [
+        "s1",
+        "place"
+      ]
+    },
+    {
+      "id": "s1d",
+      "type": "columns",
+      "question": "I leave my daughter at preschool before I go to school.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: lämnar",
+          "H Objekt: min dotter",
+          "H Plats: på dagis",
+          "B Bisatsord: innan",
+          "B Subjekt: jag",
+          "B Verb 1: går",
+          "B Plats: till skolan"
+        ]
+      },
+      "hint": "Dagis is an everyday word for preschool.",
+      "explanation": "Both clauses have a verb and a place. Innan is the first word of the bisats, and jag comes after it.",
+      "tags": [
+        "s1",
+        "place"
+      ]
+    },
+    {
+      "id": "s1e",
+      "type": "columns",
+      "mode": "write",
+      "question": "I went to work although I was ill.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: åkte|gick",
+          "H Plats: till jobbet|till arbetet",
+          "B Bisatsord: trots att|fast|fastän|även om",
+          "B Subjekt: jag",
+          "B Verb 1: var",
+          "B Objekt: sjuk"
+        ]
+      },
+      "hint": "although: trots att, fast or fastän",
+      "explanation": "Trots att is one bisatsord with two words. Both words are in the same column.",
+      "tags": [
+        "s1",
+        "write"
+      ]
+    },
+    {
+      "id": "s1f",
+      "type": "columns",
+      "mode": "write",
+      "question": "He says that he is tired.",
+      "answer": {
+        "correct": [
+          "H Fundament: han",
+          "H Verb 1: säger",
+          "B Bisatsord: att",
+          "B Subjekt: han",
+          "B Verb 1: är",
+          "B Objekt: trött"
+        ]
+      },
+      "explanation": "Att is the bisatsord. The subject han comes after it.",
+      "tags": [
+        "s1",
+        "write"
+      ]
+    },
+    {
+      "id": "s1g",
+      "type": "columns",
+      "mode": "write",
+      "question": "The children are waiting at home while I study at school.",
+      "answer": {
+        "correct": [
+          "H Fundament: barnen",
+          "H Verb 1: väntar",
+          "H Plats: hemma",
+          "B Bisatsord: medan",
+          "B Subjekt: jag",
+          "B Verb 1: studerar|pluggar",
+          "B Plats: i skolan"
+        ]
+      },
+      "hint": "while: medan",
+      "explanation": "Hemma and i skolan are both places. Each clause has its own Plats column.",
+      "tags": [
+        "s1",
+        "write"
+      ]
+    },
+    {
+      "id": "s1h",
+      "type": "translate",
+      "question": "I sleep a lot when I am off work.",
+      "answer": {
+        "correct": [
+          "Jag sover mycket när jag är ledig."
+        ]
+      },
+      "parts": [
+        "H Fundament: jag",
+        "H Verb 1: sover",
+        "H Objekt: mycket",
+        "B Bisatsord: när",
+        "B Subjekt: jag",
+        "B Verb 1: är",
+        "B Objekt: ledig"
+      ],
+      "hint": "off work: ledig",
+      "explanation": "The huvudsats is jag sover mycket. The bisats is när jag är ledig.",
+      "tags": [
+        "s1",
+        "translate"
+      ]
+    },
+    {
+      "id": "s1i",
+      "type": "translate",
+      "question": "The baby screamed so that everyone woke up.",
+      "answer": {
+        "correct": [
+          "Bebisen skrek så att alla vaknade."
+        ]
+      },
+      "alt_answers": [
+        "Bebisen skrek så alla vaknade.",
+        "Bebisen skrek så att alla vaknade upp."
+      ],
+      "parts": [
+        "H Fundament: bebisen",
+        "H Verb 1: skrek",
+        "B Bisatsord: så att",
+        "B Subjekt: alla",
+        "B Verb 1: vaknade"
+      ],
+      "hint": "screamed: skrek. so that: så att",
+      "explanation": "Så att is the bisatsord. The subject alla comes after it, then the verb vaknade.",
+      "tags": [
+        "s1",
+        "translate"
+      ]
+    },
+    {
+      "id": "s2a",
+      "type": "columns",
+      "question": "I am staying at home because I am not feeling well.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: stannar",
+          "H Plats: hemma",
+          "B Bisatsord: därför att",
+          "B Subjekt: jag",
+          "B Satsadverbial: inte",
+          "B Verb 1: mår",
+          "B Objekt: bra"
+        ]
+      },
+      "explanation": "In the bisats inte comes before the verb mår.",
+      "tags": [
+        "s2",
+        "place"
+      ]
+    },
+    {
+      "id": "s2b",
+      "type": "columns",
+      "question": "The parents did not wake up when the child cried.",
+      "answer": {
+        "correct": [
+          "H Fundament: föräldrarna",
+          "H Verb 1: vaknade",
+          "H Satsadverbial: inte",
+          "B Bisatsord: när",
+          "B Subjekt: barnet",
+          "B Verb 1: grät"
+        ]
+      },
+      "explanation": "Here inte is in the huvudsats, so it comes after the verb vaknade.",
+      "tags": [
+        "s2",
+        "place"
+      ]
+    },
+    {
+      "id": "s2c",
+      "type": "columns",
+      "question": "I think that the new film is not good.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: tror",
+          "B Bisatsord: att",
+          "B Subjekt: den nya filmen",
+          "B Satsadverbial: inte",
+          "B Verb 1: är",
+          "B Objekt: bra"
+        ]
+      },
+      "explanation": "The subject has three words: den nya filmen. Inte comes after the whole subject and before the verb är.",
+      "tags": [
+        "s2",
+        "place"
+      ]
+    },
+    {
+      "id": "s2d",
+      "type": "columns",
+      "question": "I wonder if Maria never eats fish.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: undrar",
+          "B Bisatsord: om",
+          "B Subjekt: Maria",
+          "B Satsadverbial: aldrig",
+          "B Verb 1: äter",
+          "B Objekt: fisk"
+        ]
+      },
+      "explanation": "Aldrig is a satsadverbial, the same as inte. In the bisats it comes before the verb äter.",
+      "tags": [
+        "s2",
+        "place"
+      ]
+    },
+    {
+      "id": "s2e",
+      "type": "columns",
+      "mode": "write",
+      "question": "I will be sad if you do not come tomorrow.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: blir",
+          "H Objekt: ledsen",
+          "B Bisatsord: om|ifall",
+          "B Subjekt: du",
+          "B Satsadverbial: inte",
+          "B Verb 1: kommer",
+          "B Tid: imorgon|i morgon"
+        ]
+      },
+      "hint": "I will be: jag blir",
+      "explanation": "Inte comes after the subject du and before the verb kommer. Swedish uses blir here, where English has will be.",
+      "tags": [
+        "s2",
+        "write"
+      ]
+    },
+    {
+      "id": "s2f",
+      "type": "columns",
+      "mode": "write",
+      "question": "I know that Ali is not coming on Monday.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: vet",
+          "B Bisatsord: att",
+          "B Subjekt: Ali",
+          "B Satsadverbial: inte",
+          "B Verb 1: kommer",
+          "B Tid: på måndag"
+        ]
+      },
+      "explanation": "Inte comes before the verb kommer. The time comes last.",
+      "tags": [
+        "s2",
+        "write"
+      ]
+    },
+    {
+      "id": "s2g",
+      "type": "columns",
+      "mode": "write",
+      "question": "I sleep a lot when I am not at school.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: sover",
+          "H Objekt: mycket",
+          "B Bisatsord: när",
+          "B Subjekt: jag",
+          "B Satsadverbial: inte",
+          "B Verb 1: är",
+          "B Plats: i skolan"
+        ]
+      },
+      "explanation": "Inte comes before the verb är in the bisats.",
+      "tags": [
+        "s2",
+        "write"
+      ]
+    },
+    {
+      "id": "s2h",
+      "type": "translate",
+      "question": "I do it although I do not want to.",
+      "answer": {
+        "correct": [
+          "Jag gör det fast jag inte vill."
+        ]
+      },
+      "alt_answers": [
+        "Jag gör det trots att jag inte vill.",
+        "Jag gör det fastän jag inte vill.",
+        "Jag gör det även om jag inte vill."
+      ],
+      "parts": [
+        "H Fundament: jag",
+        "H Verb 1: gör",
+        "H Objekt: det",
+        "B Bisatsord: fast",
+        "B Subjekt: jag",
+        "B Satsadverbial: inte",
+        "B Verb 1: vill"
+      ],
+      "hint": "although: trots att, fast or fastän",
+      "explanation": "Inte comes before vill, because vill is in the bisats.",
+      "tags": [
+        "s2",
+        "translate"
+      ]
+    },
+    {
+      "id": "s2i",
+      "type": "translate",
+      "question": "She helped me although she did not have time.",
+      "answer": {
+        "correct": [
+          "Hon hjälpte mig fastän hon inte hade tid."
+        ]
+      },
+      "alt_answers": [
+        "Hon hjälpte mig trots att hon inte hade tid.",
+        "Hon hjälpte mig fast hon inte hade tid.",
+        "Hon hjälpte mig även om hon inte hade tid."
+      ],
+      "parts": [
+        "H Fundament: hon",
+        "H Verb 1: hjälpte",
+        "H Objekt: mig",
+        "B Bisatsord: fastän",
+        "B Subjekt: hon",
+        "B Satsadverbial: inte",
+        "B Verb 1: hade",
+        "B Objekt: tid"
+      ],
+      "hint": "although: trots att, fast or fastän",
+      "explanation": "Inte comes before hade in the bisats.",
+      "tags": [
+        "s2",
+        "translate"
+      ]
+    },
+    {
+      "id": "s2j",
+      "type": "translate",
+      "question": "Today I think that she is not watching TV.",
+      "answer": {
+        "correct": [
+          "Idag tror jag att hon inte tittar på tv."
+        ]
+      },
+      "alt_answers": [
+        "Idag tror jag att hon inte tittar på teve.",
+        "I dag tror jag att hon inte tittar på tv.",
+        "I dag tror jag att hon inte tittar på teve.",
+        "Idag tror jag att hon inte ser på tv.",
+        "I dag tror jag att hon inte ser på tv."
+      ],
+      "parts": [
+        "H Fundament (Tid): idag",
+        "H Verb 1: tror",
+        "H Subjekt: jag",
+        "B Bisatsord: att",
+        "B Subjekt: hon",
+        "B Satsadverbial: inte",
+        "B Verb 1: tittar",
+        "B Objekt: på tv"
+      ],
+      "explanation": "Idag is the fundament, so the verb tror comes before jag. In the bisats inte comes before tittar.",
+      "tags": [
+        "s2",
+        "translate"
+      ]
+    },
+    {
+      "id": "s3a",
+      "type": "columns",
+      "question": "I can help you if you are tired.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: kan",
+          "H Verb 2: hjälpa",
+          "H Objekt: dig",
+          "B Bisatsord: om",
+          "B Subjekt: du",
+          "B Verb 1: är",
+          "B Objekt: trött"
+        ]
+      },
+      "explanation": "The huvudsats has two verbs. Kan is verb 1 and hjälpa is verb 2.",
+      "tags": [
+        "s3",
+        "place"
+      ]
+    },
+    {
+      "id": "s3b",
+      "type": "columns",
+      "question": "Per does not live in Lund because he is not going to study.",
+      "answer": {
+        "correct": [
+          "H Fundament: Per",
+          "H Verb 1: bor",
+          "H Satsadverbial: inte",
+          "H Plats: i Lund",
+          "B Bisatsord: eftersom",
+          "B Subjekt: han",
+          "B Satsadverbial: inte",
+          "B Verb 1: ska",
+          "B Verb 2: studera"
+        ]
+      },
+      "explanation": "Inte is in both clauses. In the huvudsats it comes after bor. In the bisats it comes before ska.",
+      "tags": [
+        "s3",
+        "place"
+      ]
+    },
+    {
+      "id": "s3c",
+      "type": "columns",
+      "question": "We do not start eating until everyone has come.",
+      "answer": {
+        "correct": [
+          "H Fundament: vi",
+          "H Verb 1: börjar",
+          "H Satsadverbial: inte",
+          "H Verb 2: äta",
+          "B Bisatsord: förrän",
+          "B Subjekt: alla",
+          "B Verb 1: har",
+          "B Verb 2: kommit"
+        ]
+      },
+      "hint": "until, after a negative: förrän",
+      "explanation": "In the huvudsats inte is between börjar and äta. In the bisats har is verb 1 and kommit is verb 2.",
+      "tags": [
+        "s3",
+        "place"
+      ]
+    },
+    {
+      "id": "s3d",
+      "type": "columns",
+      "question": "I must do the shopping before I take the bus home.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: måste",
+          "H Verb 2: handla",
+          "B Bisatsord: innan",
+          "B Subjekt: jag",
+          "B Verb 1: tar",
+          "B Objekt: bussen",
+          "B Plats: hem"
+        ]
+      },
+      "hint": "do the shopping: handla",
+      "explanation": "Måste is verb 1 and handla is verb 2. The bisats has one verb, tar.",
+      "tags": [
+        "s3",
+        "place"
+      ]
+    },
+    {
+      "id": "s3e",
+      "type": "columns",
+      "mode": "write",
+      "question": "The woman woke up when the child started to cry.",
+      "answer": {
+        "correct": [
+          "H Fundament: kvinnan",
+          "H Verb 1: vaknade",
+          "B Bisatsord: när",
+          "B Subjekt: barnet",
+          "B Verb 1: började",
+          "B Verb 2: gråta|att gråta"
+        ]
+      },
+      "hint": "started: började. cry: gråta",
+      "explanation": "Började is verb 1 because it shows the tense. Gråta is verb 2, in the infinitive.",
+      "tags": [
+        "s3",
+        "write"
+      ]
+    },
+    {
+      "id": "s3f",
+      "type": "columns",
+      "mode": "write",
+      "question": "I think that we should take a break now.",
+      "answer": {
+        "correct": [
+          "H Fundament: jag",
+          "H Verb 1: tycker",
+          "B Bisatsord: att",
+          "B Subjekt: vi",
+          "B Verb 1: ska|borde|bör",
+          "B Verb 2: ta",
+          "B Objekt: en paus",
+          "B Tid: nu"
+        ]
+      },
+      "hint": "think, for an opinion: tycker. a break: en paus",
+      "explanation": "Ska is verb 1 and ta is verb 2. The object en paus comes after both verbs.",
+      "tags": [
+        "s3",
+        "write"
+      ]
+    },
+    {
+      "id": "s3g",
+      "type": "columns",
+      "mode": "write",
+      "question": "You must take your medicine so that you get well.",
+      "answer": {
+        "correct": [
+          "H Fundament: du",
+          "H Verb 1: måste",
+          "H Verb 2: ta",
+          "H Objekt: din medicin",
+          "B Bisatsord: så att",
+          "B Subjekt: du",
+          "B Verb 1: blir",
+          "B Objekt: frisk"
+        ]
+      },
+      "hint": "so that: så att. get well: bli frisk",
+      "explanation": "Måste is verb 1 and ta is verb 2. The bisats starts with så att.",
+      "tags": [
+        "s3",
+        "write"
+      ]
+    },
+    {
+      "id": "s3h",
+      "type": "translate",
+      "question": "Per does not live in Lund because he is not going to study.",
+      "answer": {
+        "correct": [
+          "Per bor inte i Lund eftersom han inte ska studera."
+        ]
+      },
+      "alt_answers": [
+        "Per bor inte i Lund eftersom han inte ska plugga.",
+        "Per bor inte i Lund därför att han inte ska studera.",
+        "Per bor inte i Lund därför att han inte ska plugga.",
+        "Per bor inte i Lund för att han inte ska studera.",
+        "Per bor inte i Lund för att han inte ska plugga.",
+        "Per bor inte i Lund då han inte ska studera.",
+        "Per bor inte i Lund då han inte ska plugga."
+      ],
+      "parts": [
+        "H Fundament: Per",
+        "H Verb 1: bor",
+        "H Satsadverbial: inte",
+        "H Plats: i Lund",
+        "B Bisatsord: eftersom",
+        "B Subjekt: han",
+        "B Satsadverbial: inte",
+        "B Verb 1: ska",
+        "B Verb 2: studera"
+      ],
+      "explanation": "Bor inte in the huvudsats, inte ska in the bisats.",
+      "tags": [
+        "s3",
+        "translate"
+      ]
+    },
+    {
+      "id": "s3i",
+      "type": "translate",
+      "question": "He asks if I can help him.",
+      "answer": {
+        "correct": [
+          "Han frågar om jag kan hjälpa honom."
+        ]
+      },
+      "alt_answers": [
+        "Han frågar ifall jag kan hjälpa honom."
+      ],
+      "parts": [
+        "H Fundament: han",
+        "H Verb 1: frågar",
+        "B Bisatsord: om",
+        "B Subjekt: jag",
+        "B Verb 1: kan",
+        "B Verb 2: hjälpa",
+        "B Objekt: honom"
+      ],
+      "explanation": "Om is the bisatsord. The subject jag comes after it, then kan and hjälpa.",
+      "tags": [
+        "s3",
+        "translate"
+      ]
+    },
+    {
+      "id": "s3j",
+      "type": "translate",
+      "question": "Sandra said that she would come.",
+      "answer": {
+        "correct": [
+          "Sandra sa att hon skulle komma."
+        ]
+      },
+      "alt_answers": [
+        "Sandra sade att hon skulle komma."
+      ],
+      "parts": [
+        "H Fundament: Sandra",
+        "H Verb 1: sa",
+        "B Bisatsord: att",
+        "B Subjekt: hon",
+        "B Verb 1: skulle",
+        "B Verb 2: komma"
+      ],
+      "explanation": "Skulle is verb 1 and komma is verb 2.",
+      "tags": [
+        "s3",
+        "translate"
+      ]
+    },
+    {
+      "id": "s4a",
+      "type": "columns",
+      "question": "If you do not come tomorrow, I will be sad.",
+      "start": [
+        "H Fundament: jag",
+        "H Verb 1: blir",
+        "H Objekt: ledsen",
+        "B Bisatsord: om",
+        "B Subjekt: du",
+        "B Satsadverbial: inte",
+        "B Verb 1: kommer",
+        "B Tid: imorgon"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: om du inte kommer imorgon",
+          "H Verb 1: blir",
+          "H Subjekt: jag",
+          "H Objekt: ledsen"
+        ]
+      },
+      "explanation": "The whole bisats is the fundament. The verb blir comes next, and then jag.",
+      "tags": [
+        "s4",
+        "flip"
+      ]
+    },
+    {
+      "id": "s4b",
+      "type": "columns",
+      "question": "When I am off work, I sleep a lot.",
+      "start": [
+        "H Fundament: jag",
+        "H Verb 1: sover",
+        "H Objekt: mycket",
+        "B Bisatsord: när",
+        "B Subjekt: jag",
+        "B Verb 1: är",
+        "B Objekt: ledig"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: när jag är ledig",
+          "H Verb 1: sover",
+          "H Subjekt: jag",
+          "H Objekt: mycket"
+        ]
+      },
+      "explanation": "After the bisats comes the verb sover, and then jag. Nothing changes inside the bisats.",
+      "tags": [
+        "s4",
+        "flip"
+      ]
+    },
+    {
+      "id": "s4c",
+      "type": "columns",
+      "question": "If the weather is nice, we can go to the forest tomorrow.",
+      "start": [
+        "H Fundament: vi",
+        "H Verb 1: kan",
+        "H Verb 2: åka",
+        "H Plats: till skogen",
+        "H Tid: i morgon",
+        "B Bisatsord: ifall",
+        "B Subjekt: vädret",
+        "B Verb 1: är",
+        "B Objekt: fint"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: ifall vädret är fint",
+          "H Verb 1: kan",
+          "H Subjekt: vi",
+          "H Verb 2: åka",
+          "H Plats: till skogen",
+          "H Tid: i morgon"
+        ]
+      },
+      "explanation": "Verb 1 is kan, so kan comes straight after the bisats. Vi is between kan and åka.",
+      "tags": [
+        "s4",
+        "flip"
+      ]
+    },
+    {
+      "id": "s4d",
+      "type": "columns",
+      "question": "Although he was ill, he went to the shop.",
+      "answer": {
+        "correct": [
+          "B Bisatsord: trots att",
+          "B Subjekt: han",
+          "B Verb 1: var",
+          "B Objekt: sjuk",
+          "H Verb 1: gick",
+          "H Subjekt: han",
+          "H Plats: till affären"
+        ]
+      },
+      "explanation": "The bisats fills the fundament. Gick comes next, and then han.",
+      "tags": [
+        "s4",
+        "place"
+      ]
+    },
+    {
+      "id": "s4e",
+      "type": "columns",
+      "mode": "write",
+      "question": "Because he has a fever, he is staying at home.",
+      "start": [
+        "H Fundament: han",
+        "H Verb 1: stannar",
+        "H Plats: hemma",
+        "B Bisatsord: eftersom",
+        "B Subjekt: han",
+        "B Verb 1: har",
+        "B Objekt: feber"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: eftersom han har feber",
+          "H Verb 1: stannar",
+          "H Subjekt: han",
+          "H Plats: hemma"
+        ]
+      },
+      "explanation": "Stannar comes straight after the bisats, and han comes after stannar.",
+      "tags": [
+        "s4",
+        "flip"
+      ]
+    },
+    {
+      "id": "s4f",
+      "type": "columns",
+      "mode": "write",
+      "question": "Although she did not have time, she helped me.",
+      "start": [
+        "H Fundament: hon",
+        "H Verb 1: hjälpte",
+        "H Objekt: mig",
+        "B Bisatsord: fastän",
+        "B Subjekt: hon",
+        "B Satsadverbial: inte",
+        "B Verb 1: hade",
+        "B Objekt: tid"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: fastän hon inte hade tid",
+          "H Verb 1: hjälpte",
+          "H Subjekt: hon",
+          "H Objekt: mig"
+        ]
+      },
+      "explanation": "Hjälpte comes straight after the bisats, and hon comes after hjälpte.",
+      "tags": [
+        "s4",
+        "flip"
+      ]
+    },
+    {
+      "id": "s4g",
+      "type": "columns",
+      "mode": "write",
+      "question": "While I cook, I usually listen to the radio.",
+      "start": [
+        "H Fundament: jag",
+        "H Verb 1: brukar",
+        "H Verb 2: lyssna",
+        "H Objekt: på radio",
+        "B Bisatsord: medan",
+        "B Subjekt: jag",
+        "B Verb 1: lagar",
+        "B Objekt: mat"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: medan jag lagar mat",
+          "H Verb 1: brukar",
+          "H Subjekt: jag",
+          "H Verb 2: lyssna",
+          "H Objekt: på radio|på radion"
+        ]
+      },
+      "explanation": "Verb 1 is brukar. Jag is between brukar and lyssna.",
+      "tags": [
+        "s4",
+        "flip"
+      ]
+    },
+    {
+      "id": "s4h",
+      "type": "columns",
+      "mode": "write",
+      "question": "If the sun shines, Kalle plays football outdoors.",
+      "answer": {
+        "correct": [
+          "B Bisatsord: om|ifall",
+          "B Subjekt: solen",
+          "B Verb 1: skiner",
+          "H Verb 1: spelar",
+          "H Subjekt: Kalle",
+          "H Objekt: fotboll",
+          "H Plats: ute|utomhus"
+        ]
+      },
+      "hint": "outdoors: ute",
+      "explanation": "The bisats is om solen skiner. The verb spelar comes next, then the subject Kalle.",
+      "tags": [
+        "s4",
+        "write"
+      ]
+    },
+    {
+      "id": "s4i",
+      "type": "translate",
+      "question": "Because I am not feeling well, I am staying at home.",
+      "answer": {
+        "correct": [
+          "Eftersom jag inte mår bra, stannar jag hemma."
+        ]
+      },
+      "alt_answers": [
+        "Då jag inte mår bra, stannar jag hemma."
+      ],
+      "parts": [
+        "B Bisatsord: eftersom",
+        "B Subjekt: jag",
+        "B Satsadverbial: inte",
+        "B Verb 1: mår",
+        "B Objekt: bra,",
+        "H Verb 1: stannar",
+        "H Subjekt: jag",
+        "H Plats: hemma"
+      ],
+      "explanation": "Stannar comes straight after the bisats. Inside the bisats, inte still comes before mår.",
+      "tags": [
+        "s4",
+        "translate"
+      ]
+    },
+    {
+      "id": "s4j",
+      "type": "translate",
+      "question": "When it is five o'clock, we get up.",
+      "answer": {
+        "correct": [
+          "När klockan är fem går vi upp."
+        ]
+      },
+      "alt_answers": [
+        "När klockan är fem stiger vi upp.",
+        "När klockan är fem kliver vi upp."
+      ],
+      "parts": [
+        "B Bisatsord: när",
+        "B Subjekt: klockan",
+        "B Verb 1: är",
+        "B Objekt: fem",
+        "H Verb 1: går",
+        "H Subjekt: vi",
+        "H Objekt: upp"
+      ],
+      "hint": "it is five o'clock: klockan är fem. get up: gå upp",
+      "explanation": "Går comes straight after the bisats, and vi comes after går.",
+      "tags": [
+        "s4",
+        "translate"
+      ]
+    },
+    {
+      "id": "s4k",
+      "type": "translate",
+      "question": "While I wash up, I listen to the radio.",
+      "answer": {
+        "correct": [
+          "Medan jag diskar lyssnar jag på radion."
+        ]
+      },
+      "alt_answers": [
+        "Medan jag diskar lyssnar jag på radio.",
+        "Medan jag diskar så lyssnar jag på radion."
+      ],
+      "parts": [
+        "B Bisatsord: medan",
+        "B Subjekt: jag",
+        "B Verb 1: diskar",
+        "H Verb 1: lyssnar",
+        "H Subjekt: jag",
+        "H Objekt: på radion"
+      ],
+      "hint": "wash up: diska",
+      "explanation": "Lyssnar comes straight after the bisats, and jag comes after lyssnar.",
+      "tags": [
+        "s4",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5a",
+      "type": "columns",
+      "question": "In the evening he often works at home because the children are asleep.",
+      "answer": {
+        "correct": [
+          "H Fundament (Tid): på kvällen",
+          "H Verb 1: arbetar",
+          "H Subjekt: han",
+          "H Satsadverbial: ofta",
+          "H Plats: hemma",
+          "B Bisatsord: eftersom",
+          "B Subjekt: barnen",
+          "B Verb 1: sover"
+        ]
+      },
+      "explanation": "På kvällen is the fundament, so arbetar comes before han. In the bisats the order is eftersom, barnen, sover.",
+      "tags": [
+        "s5",
+        "place"
+      ]
+    },
+    {
+      "id": "s5b",
+      "type": "columns",
+      "mode": "write",
+      "question": "When I cannot sleep, I read a book.",
+      "answer": {
+        "correct": [
+          "B Bisatsord: när",
+          "B Subjekt: jag",
+          "B Satsadverbial: inte",
+          "B Verb 1: kan",
+          "B Verb 2: sova,",
+          "H Verb 1: läser",
+          "H Subjekt: jag",
+          "H Objekt: en bok"
+        ]
+      },
+      "explanation": "In the bisats inte comes before both verbs. After the bisats comes the verb läser, and then jag.",
+      "tags": [
+        "s5",
+        "write"
+      ]
+    },
+    {
+      "id": "s5c",
+      "type": "columns",
+      "mode": "write",
+      "question": "If I win money, we can travel to India.",
+      "start": [
+        "H Fundament: vi",
+        "H Verb 1: kan",
+        "H Verb 2: resa",
+        "H Plats: till Indien",
+        "B Bisatsord: om",
+        "B Subjekt: jag",
+        "B Verb 1: vinner",
+        "B Objekt: pengar"
+      ],
+      "answer": {
+        "correct": [
+          "H Fundament: om jag vinner pengar",
+          "H Verb 1: kan",
+          "H Subjekt: vi",
+          "H Verb 2: resa|åka",
+          "H Plats: till Indien"
+        ]
+      },
+      "explanation": "Kan comes straight after the bisats. Vi is between kan and resa.",
+      "tags": [
+        "s5",
+        "flip"
+      ]
+    },
+    {
+      "id": "s5d",
+      "type": "translate",
+      "question": "I will be sad if you do not come tomorrow.",
+      "answer": {
+        "correct": [
+          "Jag blir ledsen om du inte kommer imorgon."
+        ]
+      },
+      "alt_answers": [
+        "Jag blir ledsen om du inte kommer i morgon.",
+        "Jag blir ledsen ifall du inte kommer imorgon.",
+        "Jag blir ledsen ifall du inte kommer i morgon.",
+        "Jag kommer att bli ledsen om du inte kommer imorgon.",
+        "Jag kommer bli ledsen om du inte kommer imorgon.",
+        "Jag kommer att bli ledsen om du inte kommer i morgon."
+      ],
+      "parts": [
+        "H Fundament: jag",
+        "H Verb 1: blir",
+        "H Objekt: ledsen",
+        "B Bisatsord: om",
+        "B Subjekt: du",
+        "B Satsadverbial: inte",
+        "B Verb 1: kommer",
+        "B Tid: imorgon"
+      ],
+      "explanation": "Inte comes before kommer in the bisats.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5e",
+      "type": "translate",
+      "question": "If you do not come tomorrow, I will be sad.",
+      "answer": {
+        "correct": [
+          "Om du inte kommer imorgon blir jag ledsen."
+        ]
+      },
+      "alt_answers": [
+        "Om du inte kommer i morgon blir jag ledsen.",
+        "Ifall du inte kommer imorgon blir jag ledsen.",
+        "Ifall du inte kommer i morgon blir jag ledsen.",
+        "Om du inte kommer imorgon kommer jag att bli ledsen.",
+        "Om du inte kommer i morgon kommer jag att bli ledsen."
+      ],
+      "parts": [
+        "B Bisatsord: om",
+        "B Subjekt: du",
+        "B Satsadverbial: inte",
+        "B Verb 1: kommer",
+        "B Tid: imorgon",
+        "H Verb 1: blir",
+        "H Subjekt: jag",
+        "H Objekt: ledsen"
+      ],
+      "explanation": "The same sentence, now with the bisats first. Blir comes before jag.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5f",
+      "type": "translate",
+      "question": "Although he was ill, he went to the shop.",
+      "answer": {
+        "correct": [
+          "Trots att han var sjuk gick han till affären."
+        ]
+      },
+      "alt_answers": [
+        "Trots att han var sjuk gick han till butiken.",
+        "Trots att han var sjuk åkte han till affären.",
+        "Trots att han var sjuk åkte han till butiken.",
+        "Fast han var sjuk gick han till affären.",
+        "Fast han var sjuk gick han till butiken.",
+        "Fast han var sjuk åkte han till affären.",
+        "Fast han var sjuk åkte han till butiken.",
+        "Fastän han var sjuk gick han till affären.",
+        "Fastän han var sjuk gick han till butiken.",
+        "Fastän han var sjuk åkte han till affären.",
+        "Fastän han var sjuk åkte han till butiken.",
+        "Även om han var sjuk gick han till affären.",
+        "Även om han var sjuk gick han till butiken.",
+        "Även om han var sjuk åkte han till affären.",
+        "Även om han var sjuk åkte han till butiken."
+      ],
+      "parts": [
+        "B Bisatsord: trots att",
+        "B Subjekt: han",
+        "B Verb 1: var",
+        "B Objekt: sjuk",
+        "H Verb 1: gick",
+        "H Subjekt: han",
+        "H Plats: till affären"
+      ],
+      "hint": "although: trots att, fast or fastän",
+      "explanation": "Gick comes straight after the bisats, and han comes after gick.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5g",
+      "type": "translate",
+      "question": "We do not start eating until everyone has come.",
+      "answer": {
+        "correct": [
+          "Vi börjar inte äta förrän alla har kommit."
+        ]
+      },
+      "alt_answers": [
+        "Vi börjar inte att äta förrän alla har kommit."
+      ],
+      "parts": [
+        "H Fundament: vi",
+        "H Verb 1: börjar",
+        "H Satsadverbial: inte",
+        "H Verb 2: äta",
+        "B Bisatsord: förrän",
+        "B Subjekt: alla",
+        "B Verb 1: har",
+        "B Verb 2: kommit"
+      ],
+      "hint": "until, after a negative: förrän",
+      "explanation": "Inte is in the huvudsats, between börjar and äta. The bisats starts with förrän.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5h",
+      "type": "translate",
+      "question": "Before Aisha left, she said goodbye to everyone.",
+      "answer": {
+        "correct": [
+          "Innan Aisha reste, sa hon adjö åt alla."
+        ]
+      },
+      "alt_answers": [
+        "Innan Aisha reste, sa hon adjö till alla.",
+        "Innan Aisha reste, sa hon hej då till alla.",
+        "Innan Aisha reste, sa hon hejdå till alla.",
+        "Innan Aisha reste, sade hon adjö åt alla.",
+        "Innan Aisha reste, sade hon adjö till alla.",
+        "Innan Aisha reste, sade hon hej då till alla.",
+        "Innan Aisha reste, sade hon hejdå till alla.",
+        "Innan Aisha åkte, sa hon adjö åt alla.",
+        "Innan Aisha åkte, sa hon adjö till alla.",
+        "Innan Aisha åkte, sa hon hej då till alla.",
+        "Innan Aisha åkte, sa hon hejdå till alla.",
+        "Innan Aisha åkte, sade hon adjö åt alla.",
+        "Innan Aisha åkte, sade hon adjö till alla.",
+        "Innan Aisha åkte, sade hon hej då till alla.",
+        "Innan Aisha åkte, sade hon hejdå till alla."
+      ],
+      "parts": [
+        "B Bisatsord: innan",
+        "B Subjekt: Aisha",
+        "B Verb 1: reste,",
+        "H Verb 1: sa",
+        "H Subjekt: hon",
+        "H Objekt: adjö åt alla"
+      ],
+      "hint": "left: reste. goodbye: adjö",
+      "explanation": "Sa comes straight after the bisats, and hon comes after sa.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5i",
+      "type": "translate",
+      "question": "Can you lay the table while I cook?",
+      "answer": {
+        "correct": [
+          "Kan du duka bordet medan jag lagar mat?"
+        ]
+      },
+      "alt_answers": [
+        "Kan du duka bord medan jag lagar mat?"
+      ],
+      "parts": [
+        "H Verb 1: kan",
+        "H Subjekt: du",
+        "H Verb 2: duka",
+        "H Objekt: bordet",
+        "B Bisatsord: medan",
+        "B Subjekt: jag",
+        "B Verb 1: lagar",
+        "B Objekt: mat?"
+      ],
+      "hint": "lay the table: duka bordet",
+      "explanation": "A yes/no question has no fundament. Verb 1 is the first word. The word order in the bisats does not change.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    },
+    {
+      "id": "s5j",
+      "type": "translate",
+      "question": "I do not wake up properly until I have had coffee.",
+      "answer": {
+        "correct": [
+          "Jag vaknar inte ordentligt, förrän jag har fått kaffe."
+        ]
+      },
+      "alt_answers": [
+        "Jag vaknar inte ordentligt, förrän jag har druckit kaffe.",
+        "Jag vaknar inte riktigt förrän jag har fått kaffe.",
+        "Jag vaknar inte riktigt förrän jag har druckit kaffe."
+      ],
+      "parts": [
+        "H Fundament: jag",
+        "H Verb 1: vaknar",
+        "H Satsadverbial: inte",
+        "H Objekt: ordentligt,",
+        "B Bisatsord: förrän",
+        "B Subjekt: jag",
+        "B Verb 1: har",
+        "B Verb 2: fått",
+        "B Objekt: kaffe"
+      ],
+      "hint": "have had coffee: har fått kaffe",
+      "explanation": "Vaknar inte in the huvudsats. The bisats starts with förrän, then the subject, then har fått.",
+      "tags": [
+        "s5",
+        "translate"
+      ]
+    }
+  ]
+}
