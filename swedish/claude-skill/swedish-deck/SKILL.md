@@ -15,7 +15,7 @@ If the user describes a different student in the conversation, use that descript
 
 The method: the student understands rather than memorises. One small step at a time. Give reasons for rules. Teach with example sentences, not grammar tables.
 
-The student learns a new word from many examples in different contexts, followed by a lot of writing. **The default output is a lesson**: examples first, then English sentences to translate, from simple to complex. Make a plain mixed deck, without `lesson`, only when the user asks for revision or quick questions on something the student already knows. A plain deck uses all seven question types and has 15 to 25 questions.
+The student learns a new word from many examples in different contexts, followed by a lot of writing. **The default output is a lesson**: examples first, then English sentences to translate, from simple to complex. Make a plain mixed deck, without `lesson`, only when the user asks for revision or quick questions on something the student already knows. A plain deck uses all eight question types and has 15 to 25 questions.
 
 Match the level.
 - **A1 to A2:** one clause in most sentences, common words, 4 to 6 questions in each step.
@@ -77,7 +77,7 @@ The app shows the examples and the `notice` question, then the practice question
 ```json
 {
   "id": "unique-within-the-deck",
-  "type": "flashcard | mc | translate | cloze | build | correct | inflect",
+  "type": "flashcard | mc | translate | cloze | build | columns | correct | inflect",
   "question": "what the student is shown",
   "answer": { "correct": ["the right answer"], "other_options": ["decoys"] },
   "alt_answers": ["other wordings that should also pass"],
@@ -90,9 +90,9 @@ The app shows the examples and the `notice` question, then the practice question
 }
 ```
 
-**`answer` is always an object.** `correct` holds the pieces of the right answer *in order*: one piece for most types, one per gap for `cloze`, one per tile for `build`. `other_options` holds decoys, and whatever the student picks from is simply `correct` + `other_options`, shuffled. Nothing may appear in both lists. Keep `alt_answers` distinct: alternatives are *also right*, options are *also offered*.
+**`answer` is always an object.** `correct` holds the pieces of the right answer *in order*: one piece for most types, one per gap for `cloze`, one per tile for `build`, one per column for `columns`. `other_options` holds decoys, and whatever the student picks from is simply `correct` + `other_options`, shuffled. Nothing may appear in both lists. Keep `alt_answers` distinct: alternatives are *also right*, options are *also offered*.
 
-Only `id`, `type`, `question` and `answer` are required. `question_lang` / `answer_lang` are `sv` or `en` and default sensibly per type (`flashcard` sv to en; `translate`, `build` and `inflect` en to sv; the rest sv to sv): set them explicitly for the other direction. Swedish text gets a speak button and a `lang` attribute automatically based on those two fields, so getting them right is what makes audio and dictionary lookups work.
+Only `id`, `type`, `question` and `answer` are required. `question_lang` / `answer_lang` are `sv` or `en` and default sensibly per type (`flashcard` sv to en; `translate`, `build`, `columns` and `inflect` en to sv; the rest sv to sv): set them explicitly for the other direction. Swedish text gets a speak button and a `lang` attribute automatically based on those two fields, so getting them right is what makes audio and dictionary lookups work.
 
 ## What each type adds
 
@@ -119,6 +119,31 @@ Only `id`, `type`, `question` and `answer` are required. `question_lang` / `answ
   "answer": { "correct": ["Igår","gick","jag","till","affären"], "other_options": ["jag gick"] },
   "alt_answers": ["Jag gick till affären igår"] }
 ```
+
+**`columns`**: the student puts each part of the sentence in its column. Use it for the word order of a huvudsats with a bisats. Each entry in `correct` names its column.
+
+```json
+{ "id": "k1", "type": "columns",
+  "question": "I will be sad if you do not come tomorrow.",
+  "answer": { "correct": ["H Fundament: jag", "H Verb 1: blir", "H Objekt: ledsen",
+    "B Bisatsord: om|ifall", "B Subjekt: du", "B Satsadverbial: inte", "B Verb 1: kommer", "B Tid: imorgon|i morgon"] } }
+```
+
+H is the huvudsats (main clause) and B is the bisats (subordinate clause). The columns are:
+
+- H: `Fundament`, `Verb 1`, `Subjekt`, `Satsadverbial`, `Verb 2`, `Objekt`, `Plats`, `Tid`
+- B: `Bisatsord`, `Subjekt`, `Satsadverbial`, `Verb 1`, `Verb 2`, `Objekt`, `Plats`, `Tid`
+
+- Write the parts in the order of the sentence, in lower case except for names. The page adds the capital letter and the full stop.
+- Use each column once in a clause. Put adjectives and other adverbs in `Objekt`.
+- Separate two right wordings with a bar: `om|ifall`.
+- If the bisats is first, leave out `H Fundament`. The whole bisats is the fundament.
+- If the fundament is not the subject, name what it is, so that it gets the right colour: `H Fundament (Tid): idag`.
+- `"mode": "write"` makes the student type in the columns. Without it the student places tiles.
+- `"start"` holds the parts of a sentence that ends with a bisats. The student rewrites it with the bisats first. `answer.correct` then has only H parts, and `H Fundament` is the whole bisats: `"H Fundament: om du inte kommer imorgon"`.
+- `"parts"` is the same list on a `translate` question or on an example. The sentence is then shown in colour. The parts must make the same sentence as the answer or the `sv` text.
+
+Use the same sentence several times in a lesson: first `columns` with tiles, then `"mode": "write"`, then `translate` with `parts`. If the sentences come from another author, name the author in `deck.credit`.
 
 **`correct`**: `question` is the faulty sentence, `correct[0]` the fixed one. Make them identical for a decoy with nothing wrong; include roughly one in four, or the student stops reading and just hunts for something to change.
 

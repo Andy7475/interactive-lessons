@@ -55,6 +55,13 @@
       "title": "Lesson: word order in practice",
       "description": "Practice on Swedish word order: long first elements, fronted clauses, conjunctions that do not count, indirect questions, inte in subordinate clauses, and pronouns before inte.",
       "level": "B1"
+    },
+    {
+      "file": "bisats-columns.json",
+      "id": "lesson-bisats-columns",
+      "title": "Lesson: bisats in columns",
+      "description": "Swedish word order with a colour and a column for each part of the sentence. Place the parts, write in the columns, turn sentences round, then translate. Example sentences by Aso Asinger.",
+      "level": "B1"
     }
   ]
 }
