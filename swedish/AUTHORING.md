@@ -40,6 +40,13 @@ Each step has three parts:
 2. **Practise.** The questions of the step, in the order given. The questions the student missed come once more at the end of the step.
 3. **Write** (optional). The student writes sentences of their own and compares them with a checklist and an example answer. The page cannot correct free writing. The student can copy the text and send it to a teacher or to Claude.
 
+Every lesson has these buttons. A lesson file does not need anything for them.
+
+- **Previous** goes back one question, or from the first question to the examples.
+- **Skip** goes on without an answer. The step stays incomplete, and the lesson page offers the skipped questions later.
+- **I know this** goes on and marks the question, or the whole step, as complete. It is not counted as a right answer in the score. It can be undone for a step on the lesson page.
+- Skipping the writing task does not make a step incomplete.
+
 ## File structure
 
 ```json
